@@ -529,3 +529,40 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179
   .places a { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .button { padding: 1.25rem 2.2rem; }
 }
+
+/* 20 Private office pass ---------------------------------------------------
+   Credentials, the private process, the guide volumes and a signature. */
+
+/* About: credentials set as a row of three, label above value */
+.about-words { gap: 2rem; }
+.about-words > p:not(.actions):not(.eyebrow) { font-size: 1.1875rem; line-height: 1.75; color: rgba(239, 232, 220, .9); }
+.facts.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(201, 171, 124, .45); margin-top: 2rem; }
+.facts.facts div { display: flex; flex-direction: column; gap: .55rem; padding: 1.5rem 1.5rem 0 0; border-bottom: 0; }
+.facts.facts div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.facts dt { font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+.facts dd { font: 400 1.15rem/1.4 var(--serif); letter-spacing: .02em; }
+@media (max-width: 40rem) {
+  .facts.facts { grid-template-columns: minmax(0, 1fr); }
+  .facts.facts div, .facts.facts div + div { padding: 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+}
+
+/* The plan: each side is a private three-part process, marked I, II, III */
+.sides ol { counter-reset: step; }
+.sides li { grid-template-columns: 3rem 9rem minmax(0, 1fr); align-items: baseline; padding-block: 2.25rem; }
+.sides li::before { counter-increment: step; content: counter(step, upper-roman); font: 400 1rem/1 var(--serif); letter-spacing: .1em; color: var(--gold); }
+.sides h3 { font-size: .78rem; font-family: var(--sans); letter-spacing: .3em; text-transform: uppercase; margin-bottom: 1.5rem; }
+@media (max-width: 68rem) { .sides li { grid-template-columns: 2.5rem minmax(0, 1fr); } .sides li span { grid-column: 2; } }
+
+/* Guides: six volumes, numbered like a private library */
+.guides fieldset { counter-reset: volume; }
+.guide strong::before { counter-increment: volume; content: "Vol. " counter(volume, upper-roman); display: block; margin-bottom: .5rem;
+  font: 500 .68rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); opacity: .85; }
+.guides .form > p:not(.eyebrow):not(.status):not(.fine) { font: 400 clamp(1.25rem, 1.7vw, 1.55rem)/1.5 var(--serif); letter-spacing: .015em; }
+
+/* Contact: a quiet signature under the promise */
+.sign { font: italic 400 clamp(1.8rem, 2.6vw, 2.5rem)/1 var(--serif); letter-spacing: .02em; color: var(--gold); margin-top: .25rem; }
+.ways a { transition: color .5s, padding-left .6s var(--ease); }
+@media (hover: hover) { .ways a:hover { color: var(--gold); padding-left: .35rem; } }
+
+/* Hero: a hairline frames the opening shot */
+.hero-foot { border-top: 1px solid rgba(201, 171, 124, .35); padding-top: clamp(1.5rem, 3vh, 2.25rem); }

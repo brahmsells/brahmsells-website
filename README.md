@@ -77,3 +77,12 @@ caption-style field labels, taller neighbourhood photographs, a numbered index f
 twelve communities and the services, champagne calculator figures, and the guides and
 valuation forms framed by a single gold line instead of a box.
 A custom cursor was considered and left out: it slows touch and keyboard users and reads as a template trick.
+
+## Private office pass (December 2026)
+
+Section 20 of css/site.css plus two small additions in index.html:
+- About: licensing and brokerage set as a three-part credentials row (gold labels, serif values).
+- The plan: each side's steps marked I, II, III as a private three-part process.
+- Guides: numbered as volumes (Vol. I to VI); the sign-up opens with "The Insider list".
+- Contact: Brahm's name set as a quiet gold signature under the promise; contact rows ease on hover.
+- Hero: a thin gold line frames the introduction and calls to action.
