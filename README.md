@@ -3,6 +3,7 @@
 Plain HTML, CSS and JavaScript. No build step, no libraries, no dependencies.
 
     index.html        the site
+    house.html        The House: home ideas, room by room
     legal.html        terms, privacy and disclosures (wording unchanged)
     css/site.css      all styles, with a numbered contents list at the top
     js/site.js        all behaviour, with settings at the top

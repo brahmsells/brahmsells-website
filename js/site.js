@@ -291,3 +291,16 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
   if (contact) new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(contact);
 })();
+
+/* Video feed: TikTok's own script, loaded only when the section is near ----------- */
+const feed = $(".feed");
+if (feed) new IntersectionObserver((entries, o) => {
+  if (!entries.some(e => e.isIntersecting)) return;
+  o.disconnect();
+  const s = document.createElement("script");
+  s.src = feed.dataset.src; s.async = true;
+  document.body.append(s);
+}, { rootMargin: "600px" }).observe(feed);
+
+/* The House: "Ask me about this" picks the room in the form -------------------------- */
+$$("[data-room]").forEach(a => a.addEventListener("click", () => { $("#h-room").value = a.dataset.room; }));
