@@ -550,3 +550,10 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179
 .lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.75rem; }
 .plain { appearance: none; border: 0; color: var(--ash); font-family: inherit; cursor: pointer; justify-self: start; }
 [hidden] { display: none !important; }
+
+/* 22 Background: three working habits, set as open columns */
+#background h2 { max-width: 16em; }
+.habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5.5rem); margin-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.5rem); }
+.habits li { border-top: 1px solid rgba(201, 171, 124, .45); padding-top: 1.5rem; }
+.habits p { margin-top: .6rem; color: var(--ash); }
+@media (max-width: 56rem) { .habits { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; } }
