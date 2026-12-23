@@ -68,3 +68,12 @@ The river line is traced from OpenStreetMap (ODbL). Keep the credit under the ma
 - Phone: a fixed Call / Text / Book a call bar appears after the hero and steps aside at Contact.
 - Everything new switches off under "reduce motion". New styles are section 18 of css/site.css;
   the dock script is at the end of js/site.js.
+
+## Couture pass (December 2026)
+
+Section 19 of css/site.css, styles only, no content changes:
+more space between sections, wider headline tracking, small uppercase button labels,
+caption-style field labels, taller neighbourhood photographs, a numbered index for the
+twelve communities and the services, champagne calculator figures, and the guides and
+valuation forms framed by a single gold line instead of a box.
+A custom cursor was considered and left out: it slows touch and keyboard users and reads as a template trick.

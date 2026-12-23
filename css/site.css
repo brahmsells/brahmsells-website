@@ -463,3 +463,69 @@ input[type="checkbox"]:checked { border-color: var(--gold); background: url("dat
 .eyebrow { white-space: nowrap; }
 .valley .eyebrow { grid-column: 1 / -1; color: var(--bone); opacity: .85; }
 @media (max-width: 30rem) { .eyebrow { letter-spacing: .24em; gap: .7rem; } .eyebrow .rule { width: 2rem; } }
+
+/* 19 Couture pass ----------------------------------------------------------
+   More air, wider tracking, quieter UI. Overrides earlier rules on purpose,
+   so the original sections above stay readable on their own. */
+:root { --section: clamp(7rem, 15vw, 15rem); }
+
+/* Type: more tracking on display lines, a calmer secondary voice */
+h1 { font-size: clamp(2.6rem, 6.2vw, 7rem); letter-spacing: .03em; line-height: 1.04; }
+h2 { letter-spacing: .028em; }
+h3 { letter-spacing: .03em; }
+.quiet, .fine { letter-spacing: .01em; }
+
+/* Buttons: couture labels, small and widely spaced, inside a hairline frame */
+.button { font: 500 .78rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; padding: 1.35rem 2.8rem; border-color: rgba(201, 171, 124, .8); }
+.link { font-size: .95rem; letter-spacing: .08em; }
+
+/* Field labels read as small captions */
+.field label, .knob label, .legend { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+.knob output { letter-spacing: .04em; text-transform: none; font-size: 1rem; }
+.field input, .field select { border-bottom-color: rgba(239, 232, 220, .24); transition: border-color .6s var(--ease), box-shadow .6s var(--ease); }
+
+/* Hero: more room around the line and the call to action */
+.hero-words { padding-top: clamp(8rem, 20vh, 12rem); }
+.hero-foot p { color: rgba(239, 232, 220, .86); max-width: 26em; }
+.hero .actions { gap: 1.25rem 3rem; }
+
+/* Neighbourhood plates: taller, closer to full-bleed */
+.plate img { height: clamp(26rem, 78vh, 52rem); }
+.plate h3 { margin-top: 1.75rem; }
+.plate p { max-width: 26em; }
+
+/* The twelve communities read as a numbered index */
+.places { counter-reset: place; }
+.places a { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding: 1.5rem 0; }
+.places a::before { counter-increment: place; content: counter(place, decimal-leading-zero); grid-row: span 2; padding-top: .55rem;
+  font: 400 .9rem/1 var(--serif); letter-spacing: .08em; color: var(--gold); opacity: .75; }
+
+/* Services and the plan: numbered, heavier, more space between entries */
+.services > div { counter-reset: service; }
+.service { position: relative; padding-block: clamp(3rem, 5vw, 4.75rem); padding-left: clamp(3rem, 5vw, 4.5rem); }
+.service::before { counter-increment: service; content: counter(service, decimal-leading-zero); position: absolute; left: 0; top: calc(clamp(3rem, 5vw, 4.75rem) + .7rem);
+  font: 400 .9rem/1 var(--serif); letter-spacing: .08em; color: var(--gold); }
+.service p { max-width: 30em; }
+.sides li { padding-block: 2rem; }
+.sides li b { font-family: var(--serif); font-size: 1.2rem; letter-spacing: .03em; }
+
+/* Guides: the panel is part of the page, framed by one gold line */
+.guide { padding: 1.9rem 0; transition: padding-left .6s var(--ease); }
+@media (hover: hover) { .guide:hover { padding-left: .5rem; } }
+.guides .form { border-top: 1px solid var(--gold); padding-top: 2.25rem; }
+input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179, 170, 156, .7); }
+
+/* Calculators: same ground as the page, separated by hairlines, numbers in champagne */
+#tools.charcoal { background: linear-gradient(var(--ink), var(--charcoal) 18%, var(--charcoal) 82%, var(--ink)); }
+.big { color: var(--gold); letter-spacing: .01em; }
+.sums div { padding-block: 1rem; }
+
+/* Forms: the valuation card loses its box and keeps a single top line */
+.value .form { background: rgba(16, 15, 14, .82); border-top: 1px solid var(--gold); }
+.form { gap: 2.25rem; }
+
+@media (max-width: 56rem) {
+  .service { padding-left: 2.75rem; }
+  .places a { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .button { padding: 1.25rem 2.2rem; }
+}
