@@ -389,47 +389,19 @@ input[type="checkbox"]:checked { border-color: var(--gold); background: url("dat
 @media print { .head, .menu, .hero picture, .form { display: none; } body { background: #fff; color: #000; } }
 
 /* 18 Elevation pass --------------------------------------------------------
-   Editorial markers, hero framing, the practice statement, image motion and
+   Hero framing, image motion and
    the phone contact dock. Every animation here stops under reduced motion. */
 ::selection { background: var(--gold); color: var(--ink); }
-
-/* Section markers: number, a thin gold rule, a small-caps label */
-.eyebrow { display: flex; align-items: center; gap: .9rem; margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
-  font: 500 .75rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--ash); }
-.eyebrow .num { font-family: var(--serif); font-size: .95rem; letter-spacing: .08em; color: var(--gold); }
-.eyebrow .rule { width: clamp(2.5rem, 5vw, 4.5rem); height: 1px; background: var(--gold); opacity: .7;
-  transform-origin: left; transition: transform 1.6s var(--ease) .2s; }
-.js .eyebrow.reveal:not(.seen) .rule { transform: scaleX(0); }
 
 /* Reveal: keep the slow fade, add a short rise */
 .js .reveal { transform: translateY(1.25rem); transition: opacity 1.5s ease, transform 1.6s var(--ease); }
 .js .reveal.seen { transform: none; }
 
-/* Hero: an eyebrow above the line, wider tracking, a slow settle, a scroll cue */
+/* Hero: a slow settle */
 .hero-top { display: grid; }
 .hero h1 { letter-spacing: .02em; max-width: 14em; }
-.hero .eyebrow { color: var(--bone); opacity: .82; }
 .hero picture img { animation: settle 14s var(--ease) both; }
 @keyframes settle { from { transform: scale(1.07); } to { transform: none; } }
-.cue { position: absolute; left: 50%; bottom: clamp(1.25rem, 4vh, 2.5rem); translate: -50% 0; display: grid; justify-items: center; gap: .7rem;
-  color: var(--ash); text-decoration: none; font-size: .68rem; letter-spacing: .34em; text-transform: uppercase; }
-.cue i { width: 1px; height: 3.25rem; background: linear-gradient(var(--gold), transparent); transform-origin: top; animation: draw 2.8s var(--ease) infinite; }
-@keyframes draw { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-@media (max-width: 56rem) { .cue { display: none; } }
-
-/* The practice: one statement on near-black, a monogram watermark, three figures */
-.statement { position: relative; overflow: clip; padding-block: var(--section); border-top: 1px solid var(--line); }
-.statement h2 { max-width: 22em; font-size: clamp(1.8rem, 3.4vw, 3.6rem); line-height: 1.22; }
-.statement .watermark { position: absolute; right: -4vw; top: 50%; translate: 0 -50%; width: clamp(16rem, 34vw, 34rem); opacity: .05; pointer-events: none; }
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--line); }
-.figures div { display: flex; flex-direction: column-reverse; gap: .6rem; padding: 1.75rem 2rem 0 0; }
-.figures div + div { padding-left: 2rem; border-left: 1px solid var(--line); }
-.figures dd { font: 400 clamp(3rem, 6vw, 5.5rem)/1 var(--serif); color: var(--gold); font-variation-settings: "opsz" 28; }
-.figures dt { color: var(--ash); font-size: .95rem; max-width: 16em; }
-@media (max-width: 40rem) {
-  .figures { grid-template-columns: minmax(0, 1fr); }
-  .figures div, .figures div + div { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
-}
 
 /* Images breathe under the pointer, inside their frames */
 .plate { overflow: clip; }
@@ -455,14 +427,10 @@ input[type="checkbox"]:checked { border-color: var(--gold); background: url("dat
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero picture img, .cue i { animation: none; }
+  .hero picture img { animation: none; }
   .js .reveal, .js .reveal.seen { transform: none; }
-  .js .eyebrow.reveal:not(.seen) .rule { transform: none; }
   .plate img, .about figure img, .dock { transition: none; }
 }
-.eyebrow { white-space: nowrap; }
-.valley .eyebrow { grid-column: 1 / -1; color: var(--bone); opacity: .85; }
-@media (max-width: 30rem) { .eyebrow { letter-spacing: .24em; gap: .7rem; } .eyebrow .rule { width: 2rem; } }
 
 /* 19 Couture pass ----------------------------------------------------------
    More air, wider tracking, quieter UI. Overrides earlier rules on purpose,
@@ -494,17 +462,8 @@ h3 { letter-spacing: .03em; }
 .plate h3 { margin-top: 1.75rem; }
 .plate p { max-width: 26em; }
 
-/* The twelve communities read as a numbered index */
-.places { counter-reset: place; }
-.places a { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding: 1.5rem 0; }
-.places a::before { counter-increment: place; content: counter(place, decimal-leading-zero); grid-row: span 2; padding-top: .55rem;
-  font: 400 .9rem/1 var(--serif); letter-spacing: .08em; color: var(--gold); opacity: .75; }
-
-/* Services and the plan: numbered, heavier, more space between entries */
-.services > div { counter-reset: service; }
-.service { position: relative; padding-block: clamp(3rem, 5vw, 4.75rem); padding-left: clamp(3rem, 5vw, 4.5rem); }
-.service::before { counter-increment: service; content: counter(service, decimal-leading-zero); position: absolute; left: 0; top: calc(clamp(3rem, 5vw, 4.75rem) + .7rem);
-  font: 400 .9rem/1 var(--serif); letter-spacing: .08em; color: var(--gold); }
+/* Services and the plan: heavier, more space between entries */
+.service { position: relative; padding-block: clamp(2.75rem, 4.4vw, 4.25rem); }
 .service p { max-width: 30em; }
 .sides li { padding-block: 2rem; }
 .sides li b { font-family: var(--serif); font-size: 1.2rem; letter-spacing: .03em; }
@@ -525,17 +484,15 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179
 .form { gap: 2.25rem; }
 
 @media (max-width: 56rem) {
-  .service { padding-left: 2.75rem; }
-  .places a { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .button { padding: 1.25rem 2.2rem; }
 }
 
 /* 20 Private office pass ---------------------------------------------------
-   Credentials, the private process, the guide volumes and a signature. */
+   Credentials, the process and the guides. */
 
 /* About: credentials set as a row of three, label above value */
 .about-words { gap: 2rem; }
-.about-words > p:not(.actions):not(.eyebrow) { font-size: 1.1875rem; line-height: 1.75; color: rgba(239, 232, 220, .9); }
+.about-words > p:not(.actions) { font-size: 1.1875rem; line-height: 1.75; color: rgba(239, 232, 220, .9); }
 .facts.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(201, 171, 124, .45); margin-top: 2rem; }
 .facts.facts div { display: flex; flex-direction: column; gap: .55rem; padding: 1.5rem 1.5rem 0 0; border-bottom: 0; }
 .facts.facts div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
@@ -553,16 +510,43 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179
 .sides h3 { font-size: .78rem; font-family: var(--sans); letter-spacing: .3em; text-transform: uppercase; margin-bottom: 1.5rem; }
 @media (max-width: 68rem) { .sides li { grid-template-columns: 2.5rem minmax(0, 1fr); } .sides li span { grid-column: 2; } }
 
-/* Guides: six volumes, numbered like a private library */
-.guides fieldset { counter-reset: volume; }
-.guide strong::before { counter-increment: volume; content: "Vol. " counter(volume, upper-roman); display: block; margin-bottom: .5rem;
-  font: 500 .68rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); opacity: .85; }
-.guides .form > p:not(.eyebrow):not(.status):not(.fine) { font: 400 clamp(1.25rem, 1.7vw, 1.55rem)/1.5 var(--serif); letter-spacing: .015em; }
+/* Guides */
+.guides .form > p:not(.status):not(.fine) { font: 400 clamp(1.25rem, 1.7vw, 1.55rem)/1.5 var(--serif); letter-spacing: .015em; }
 
-/* Contact: a quiet signature under the promise */
-.sign { font: italic 400 clamp(1.8rem, 2.6vw, 2.5rem)/1 var(--serif); letter-spacing: .02em; color: var(--gold); margin-top: .25rem; }
+/* Contact */
 .ways a { transition: color .5s, padding-left .6s var(--ease); }
 @media (hover: hover) { .ways a:hover { color: var(--gold); padding-left: .35rem; } }
 
 /* Hero: a hairline frames the opening shot */
 .hero-foot { border-top: 1px solid rgba(201, 171, 124, .35); padding-top: clamp(1.5rem, 3vh, 2.25rem); }
+
+/* 21 Clarity pass -----------------------------------------------------------
+   The first screen always fits, labels are large enough to read, and a
+   finished form offers one-tap ways to reach Brahm. */
+.hero h1 { font-size: clamp(2.3rem, 1.4rem + 3.55vw, 6rem); line-height: 1.08; letter-spacing: .015em; max-width: none; }
+.hero-words { gap: 3rem; padding-top: clamp(6rem, 14vh, 9rem); }
+@media (min-width: 56.01rem) { .hero picture { inset: 0 0 -20%; } .hero picture img { object-position: 40% 20%; } }
+@media (max-width: 56rem) {
+  .hero-foot p { font-size: 1.0625rem; line-height: 1.55; }
+  .hero-words { padding-bottom: 1.75rem; }
+}
+.button { font-size: .9rem; letter-spacing: .14em; }
+.field label, .knob label, .legend { font-size: .95rem; letter-spacing: .02em; text-transform: none; }
+.facts dt { font-size: .9rem; letter-spacing: .04em; text-transform: none; }
+.sides h3 { font: 400 clamp(1.45rem, 2.1vw, 2rem)/1.25 var(--serif); letter-spacing: .02em; text-transform: none; }
+.dock a { font-size: .95rem; letter-spacing: .05em; text-transform: none; }
+.lead { margin-top: 1.5rem; color: var(--ash); max-width: 36em; }
+.sums .total dt { color: var(--bone); }
+.sums .total dd { color: var(--gold); }
+
+/* Send panel: replaces the form's button once the details are complete */
+.send { display: grid; gap: 1.5rem; border-top: 1px solid var(--gold); padding-top: 1.75rem; }
+.send[hidden] { display: none; }
+.send strong { font: 400 clamp(1.45rem, 2vw, 1.9rem)/1.25 var(--serif); letter-spacing: .02em; }
+.send .actions { gap: 1rem 2rem; }
+.send .button { margin: 0; }
+
+/* Page not found */
+.lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.75rem; }
+.plain { appearance: none; border: 0; color: var(--ash); font-family: inherit; cursor: pointer; justify-self: start; }
+[hidden] { display: none !important; }
