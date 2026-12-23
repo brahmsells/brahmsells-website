@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=202612231130">
   <link rel="icon" href="assets/favicon.png">
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
@@ -66,7 +66,7 @@
       <img src="assets/hero-1600.jpg" srcset="assets/hero-1600.jpg 1600w, assets/hero.jpg 2400w" sizes="100vw" width="2400" height="1500" alt="Downtown Edmonton and the Walterdale Bridge at night" fetchpriority="high">
     </picture>
     <div class="wrap hero-words">
-      <div class="hero-top"><p class="eyebrow"><span class="rule" aria-hidden="true"></span>Brahm Josan · LPT Realty</p>
+      <div class="hero-top">
       <h1>Edmonton's middle market, handled like the top of&nbsp;it.</h1></div>
       <div class="hero-foot">
         <p>I'm Brahm Josan, real estate associate with LPT Realty. Buying, selling, investing or moving here, you work with me directly, start to finish.</p>
@@ -79,7 +79,6 @@
   <section class="section" id="search">
     <div class="wrap">
       <h2 class="sr">Search homes</h2>
-      <p class="eyebrow reveal"><span class="num">01</span><span class="rule" aria-hidden="true"></span>Search</p>
       <form id="search-form">
         <p class="say">I'm looking for
           <select aria-label="Type of home" id="s-type">
@@ -118,25 +117,10 @@
     </div>
   </section>
 
-  <!-- POSITION: one statement, three true figures -->
-  <section class="statement" aria-labelledby="statement-title">
-    <img decoding="async" class="watermark" src="assets/monogram.png" alt="" width="320" height="340" loading="lazy">
-    <div class="wrap">
-      <p class="eyebrow reveal"><span class="num">02</span><span class="rule" aria-hidden="true"></span>The practice</p>
-      <h2 id="statement-title" class="reveal">Most of Edmonton buys and sells in the middle of the market. I built my practice there, and I run it like a private office.</h2>
-      <dl class="figures reveal">
-        <div><dt>Communities I know street by street</dt><dd>12</dd></div>
-        <div><dt>Client guides, free on request</dt><dd>6</dd></div>
-        <div><dt>Person, from first call to keys</dt><dd>1</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section class="about" id="about">
     <figure><img decoding="async" src="assets/headshot.jpg" width="900" height="900" alt="Brahm Josan" loading="lazy"></figure>
     <div class="about-words reveal">
-      <p class="eyebrow"><span class="num">03</span><span class="rule" aria-hidden="true"></span>Brahm Josan</p>
       <h2>You'll always have me, not an assistant.</h2>
       <p>I work in Edmonton's middle market: the first home, the next size up, the next size down, the first rental. These are the homes most people here actually buy and sell, and they deserve the same care as the most expensive house in the city.</p>
       <p>The brand is my own. The brokerage behind it is LPT Realty. The person who answers your first message is the one who walks through the homes with you, writes the offer and handles every condition through to keys.</p>
@@ -154,7 +138,6 @@
     <div class="valley">
       <img decoding="async" src="assets/river-valley-1200.jpg" srcset="assets/river-valley-1200.jpg 1200w, assets/river-valley.jpg 2400w" sizes="(max-width: 56rem) 240vw, 100vw" width="2400" height="990" alt="The North Saskatchewan River bending through Edmonton's river valley in autumn" loading="lazy">
       <div class="wrap">
-        <p class="eyebrow reveal"><span class="num">04</span><span class="rule" aria-hidden="true"></span>Neighbourhoods</p>
         <h2 class="reveal">Start with where. The house comes after.</h2>
         <p class="reveal">Not sure where to begin? Tell me how you live, and I'll shortlist the areas for you.</p>
       </div>
@@ -212,7 +195,6 @@
   <section class="section" id="services">
     <div class="wrap services">
       <div>
-        <p class="eyebrow reveal"><span class="num">05</span><span class="rule" aria-hidden="true"></span>Services</p>
         <h2 class="reveal">What I take off your hands.</h2>
         <article class="service" data-frame="0"><h3>Instant listing alerts</h3><p>New listings that match what you want, sent to you as soon as they're on the MLS® System.</p></article>
         <article class="service" data-frame="0"><h3>Investment property guidance</h3><p>Rental numbers, suite potential and area strategy for every property you look at.</p></article>
@@ -234,7 +216,6 @@
   <section class="table" id="plan">
     <img decoding="async" src="assets/interior-dining.jpg" width="1510" height="792" alt="A dining room set for ten, seen from the stairs" loading="lazy">
     <div class="wrap plan">
-      <p class="eyebrow reveal"><span class="num">06</span><span class="rule" aria-hidden="true"></span>The plan</p>
       <h2 class="reveal">A clear plan, whichever side you're on.</h2>
       <div class="sides">
         <div>
@@ -262,8 +243,8 @@
   <!-- CALCULATORS -->
   <section class="section charcoal" id="tools">
     <form class="wrap" id="calc" onsubmit="return false">
-      <p class="eyebrow reveal"><span class="num">07</span><span class="rule" aria-hidden="true"></span>Numbers</p>
       <h2 class="reveal">What can you afford in Edmonton?</h2>
+      <p class="lead">Alberta has no land transfer tax. This shows the payment, and what it costs to register the home in your name.</p>
       <div class="calc">
         <div class="knobs">
           <div class="knob"><label for="c-price">Home price <output id="o-price" for="c-price">$550,000</output></label><input id="c-price" type="range" min="150000" max="1500000" step="5000" value="550000"></div>
@@ -278,10 +259,12 @@
             <div><dt>Down payment</dt><dd id="r-down">$55,000</dd></div>
             <div><dt>CMHC insurance</dt><dd id="r-insurance">$15,345</dd></div>
             <div><dt>Total mortgage</dt><dd id="r-loan">$510,345</dd></div>
+            <div><dt>Alberta land title registration</dt><dd id="r-title">$1,165</dd></div>
+            <div class="total"><dt>Down payment and registration</dt><dd id="r-close">$56,165</dd></div>
           </dl>
           <p id="c-note" role="status"></p>
           <a class="link" id="budget-link" href="#contact">See homes in my budget</a>
-          <p class="fine">For general information only, not mortgage, financial or legal advice. Brahm Josan and LPT Realty are not mortgage brokers or lenders. Uses Canadian semi-annual compounding; CMHC premiums and down payment rules are estimates and may change. Property tax, insurance and fees not included. Speak with a licensed mortgage professional.</p>
+          <p class="fine">For general information only, not mortgage, financial or legal advice. Brahm Josan and LPT Realty are not mortgage brokers or lenders. Uses Canadian semi-annual compounding; CMHC premiums and down payment rules are estimates and may change. Land title registration is estimated at $50 plus $5 per $5,000, on both the purchase price and the mortgage. Legal fees, inspection, property tax, insurance and other fees not included. Speak with a licensed mortgage professional.</p>
         </div>
       </div>
       <div class="calc" id="invest">
@@ -299,10 +282,10 @@
           <dl class="sums">
             <div><dt>Cap rate</dt><dd id="r-cap">4.3%</dd></div>
             <div><dt>Gross yield</dt><dd id="r-yield">5.7%</dd></div>
-            <div><dt>Cash to close, down payment only</dt><dd id="r-cash">$55,000</dd></div>
+            <div><dt>Down payment and registration</dt><dd id="r-cash">$56,165</dd></div>
           </dl>
           <a class="link" id="invest-link" href="#contact">Talk investments with me</a>
-          <p class="fine">Closing costs are extra. Estimates for comparison, not financial advice. I'll run real numbers on any property with you.</p>
+          <p class="fine">Legal fees and other closing costs are extra. Estimates for comparison, not financial advice. I'll run real numbers on any property with you.</p>
         </div>
       </div>
     </form>
@@ -311,7 +294,6 @@
   <!-- GUIDES -->
   <section class="section" id="guides">
     <div class="wrap">
-      <p class="eyebrow reveal"><span class="num">08</span><span class="rule" aria-hidden="true"></span>Guides</p>
       <h2 class="reveal">Six free guides. Choose the ones you need.</h2>
       <div class="guides">
         <fieldset>
@@ -324,7 +306,6 @@
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Moving to Edmonton" form="guides-form" id="g5"><strong>Moving to Edmonton</strong><span>Neighbourhoods, schools and what to know before you relocate.</span></label>
         </fieldset>
         <form class="form" id="guides-form" data-send="Free guides request" data-done="Thank you. Your guides are on their way." novalidate>
-          <p class="eyebrow"><span class="rule" aria-hidden="true"></span>The Insider list</p>
           <p>The same playbook I give my clients. Members also get matching new listings by email as soon as they're listed, and a short monthly Edmonton market update.</p>
           <div class="field"><label for="g-name">First name</label><input id="g-name" name="name" data-label="First name" type="text" required autocomplete=given-name data-need="Add your first name."></div>
           <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" data-label="Email" type="email" required autocomplete=email data-need="Add an email address so the guides can reach you."></div>
@@ -343,7 +324,6 @@
     <img decoding="async" src="assets/skyline-autumn.jpg" width="1510" height="792" alt="" loading="lazy">
     <div class="wrap split">
       <div class="words reveal">
-        <p class="eyebrow"><span class="num">09</span><span class="rule" aria-hidden="true"></span>Home value</p>
         <h2>What is your home worth today?</h2>
         <p>I prepare every evaluation personally from recent sales near you. Curious what a home on your street sold for? Ask that here too, and I'll send the sold price and days on market. No obligation.</p>
         <p class="fine">A market evaluation is a licensee's opinion of market value, not an appraisal.</p>
@@ -370,10 +350,8 @@
     <div class="contact">
       <div class="wrap split">
         <div class="words">
-          <p class="eyebrow reveal"><span class="num">10</span><span class="rule" aria-hidden="true"></span>Contact</p>
           <h2 class="reveal">Let's talk about your next move.</h2>
           <p>One conversation is enough to get a plan. I reply to every message personally.</p>
-          <p class="sign" aria-hidden="true">Brahm Josan</p>
           <ul class="ways">
             <li><a href="tel:+15879870803"><span>Call</span>587-987-0803</a></li>
             <li><a href="sms:+15879870803"><span>Text</span>587-987-0803</a></li>
@@ -439,6 +417,6 @@
   <a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a href="#contact">Book a call</a>
 </nav>
 
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=202612231130" defer></script>
 </body>
 </html>

@@ -8,19 +8,15 @@ Plain HTML, CSS and JavaScript. No build step, no libraries, no dependencies.
     js/site.js        all behaviour, with settings at the top
     assets/           photographs, portrait, monogram
 
-## Go live
+## Publishing
 
-1. Back up the current site.
-2. Set `formEndpoint` in `js/site.js` (see below) and send yourself one test from each form.
-3. Upload everything in this folder to the site root, replacing `index.html` and `legal.html`.
-   If your original files are to hand, use your own `logo.png` (as `assets/monogram.png`)
-   and `headshot.jpg`. The copies here were captured from the live site.
-4. Ask LPT Realty to approve the page before it is public, as with any advertising.
+GitHub Pages serves `main` at brahmsells.com. Anything pushed to `main` is live within minutes.
+Have LPT Realty approve new wording first, as with any advertising.
 
 ## Settings (top of js/site.js)
 
 - `formEndpoint`: URL from your form service or CRM. It receives a standard form POST.
-  While empty, forms open the visitor's email app with the message already written.
+  While empty, a finished form offers text, WhatsApp or email, each already written.
 - `idxUrl`: your live IDX results page. When set, the search sentence sends visitors there with
   `?type=&area=&max=`. Rename those in the search handler to match your provider.
   Then remove the "Live MLS search is coming" line in `index.html`.

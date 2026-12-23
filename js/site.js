@@ -6,13 +6,15 @@
 const SITE = {
   // Where forms are delivered. Paste the URL from your form service or CRM
   // (Formspree, Basin, Follow Up Boss via Zapier, and so on).
-  // While this is empty, forms open the visitor's email app, already written.
+  // While this is empty, a finished form offers text, WhatsApp or email,
+  // each with the message already written.
   formEndpoint: "",
 
   // Your live IDX results page. When set, the search sentence sends visitors
   // there with ?type=&area=&max= added. While empty, it becomes a request to you.
   idxUrl: "",
 
+  phone: "+15879870803",
   email: "brahmsells@gmail.com"
 };
 
@@ -171,6 +173,9 @@ if (calc) {
     const down = Math.max(asked, minimumDown(price));
     const insurance = (price - down) * premiumRate(down / price, years);
     const loan = price - down + insurance;
+    // Alberta Land Titles: $50 plus $5 per $5,000, for the transfer and for the mortgage
+    const register = n => 50 + Math.ceil(n / 5000) * 5;
+    const title = register(price) + register(loan);
     const monthly = Math.pow(1 + rate / 2, 1 / 6) - 1;
     const payment = loan * monthly / (1 - Math.pow(1 + monthly, -years * 12));
     const rent = +f("c-rent").value, costs = f("c-costs").value / 100, net = rent * (1 - costs);
@@ -187,7 +192,8 @@ if (calc) {
     f("r-flow").textContent = money(net - payment);
     f("r-cap").textContent = (net * 12 / price * 100).toFixed(1) + "%";
     f("r-yield").textContent = (rent * 12 / price * 100).toFixed(1) + "%";
-    f("r-cash").textContent = money(down);
+    f("r-title").textContent = money(title);
+    f("r-close").textContent = f("r-cash").textContent = money(down + title);
     f("c-note").textContent = down > asked + 1 ? `The minimum down payment at this price is ${money(down)}, so that is what we used.` : "";
     $$("input[type=range]", calc).forEach(r => r.style.setProperty("--fill", (r.value - r.min) / (r.max - r.min) * 100 + "%"));
   };
@@ -195,6 +201,35 @@ if (calc) {
   run();
   $("#budget-link").addEventListener("click", () => brief(`Homes around ${money(+f("c-price").value)}, about ${f("r-payment").textContent} a month.`, "Buy a home"));
   $("#invest-link").addEventListener("click", () => brief(`Investment property around ${money(+f("c-price").value)}, renting near ${money(+f("c-rent").value)} a month.`, "Invest"));
+}
+
+/* Send panel: the details are complete, so let the visitor pick the app they
+   already use. Nothing is sent, or claimed to be sent, until they press send. */
+function offerSend(form, message) {
+  let panel = $(".send", form);
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.className = "send";
+    panel.tabIndex = -1;
+    panel.innerHTML = `<strong>Your message to me is ready.</strong>
+      <p>Choose how to send it. It opens already written, so you only press send.</p>
+      <div class="actions"><a class="button" data-way="text">Text it to me</a><a class="button" data-way="whatsapp" target="_blank" rel="noopener">WhatsApp</a><a class="link" data-way="email">Email</a></div>
+      <button class="link plain" type="button">Change my details</button>`;
+    $("button:not([type]), button[type=submit]", form).after(panel);
+    $("button", panel).addEventListener("click", () => {
+      panel.hidden = true;
+      $("button:not([type]), button[type=submit]", form).hidden = false;
+      $("input:not([type=hidden]), select", form).focus();
+    });
+  }
+  const text = encodeURIComponent(message);
+  $("[data-way=text]", panel).href = `sms:${SITE.phone}?&body=${text}`;
+  $("[data-way=whatsapp]", panel).href = `https://wa.me/${SITE.phone.replace("+", "")}?text=${text}`;
+  $("[data-way=email]", panel).href = `mailto:${SITE.email}?subject=${encodeURIComponent(form.dataset.send)}&body=${text}`;
+  panel.hidden = false;
+  $("button:not([type]), button[type=submit]", form).hidden = true;
+  panel.focus({ preventScroll: true });
+  panel.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
 }
 
 /* Forms -------------------------------------------------------------------------- */
@@ -224,8 +259,8 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   }
 
   if (!SITE.formEndpoint) {
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(form.dataset.send)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    return say("Your email app should now be open with everything filled in. Press send there. If it didn't open, text 587-987-0803.");
+    say("");
+    return offerSend(form, `${form.dataset.send}\n${lines.join("\n")}`);
   }
   const button = $("button[type=submit], button:not([type])", form);
   button.disabled = true;
