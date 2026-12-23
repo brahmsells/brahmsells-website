@@ -249,8 +249,10 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   const hero = document.querySelector(".hero");
   const contact = document.querySelector("#contact");
   if (!dock || !hero || !("IntersectionObserver" in window)) return;
-  let pastHero = false, atContact = false;
-  const update = () => dock.classList.toggle("on", pastHero && !atContact);
+  let pastHero = false, atContact = false, atFoot = false;
+  const update = () => dock.classList.toggle("on", pastHero && !atContact && !atFoot);
+  const foot = document.querySelector(".foot");
+  if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; update(); }, { threshold: 0 }).observe(foot);
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
   if (contact) new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(contact);
 })();

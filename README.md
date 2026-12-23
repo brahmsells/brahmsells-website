@@ -86,3 +86,9 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Guides: numbered as volumes (Vol. I to VI); the sign-up opens with "The Insider list".
 - Contact: Brahm's name set as a quiet gold signature under the promise; contact rows ease on hover.
 - Hero: a thin gold line frames the introduction and calls to action.
+
+## Final finishing pass (December 2026)
+
+- Hero: removed the scroll cue; the gold rule over the introduction already leads the eye. The small label above the headline now reads "Brahm Josan · LPT Realty" instead of repeating "Edmonton".
+- Phone bar: also steps aside over the footer, so the legal text ends cleanly.
+- Images: lazy images decode off the main thread (decoding="async"). The JPEGs were already well compressed, so they are unchanged.

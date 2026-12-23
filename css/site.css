@@ -451,7 +451,7 @@ input[type="checkbox"]:checked { border-color: var(--gold); background: url("dat
     font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; }
   .dock a + a { border-left: 1px solid var(--line); }
   .dock a:last-child { color: var(--gold); }
-  .foot { padding-bottom: 4.5rem; }
+  .foot { padding-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
