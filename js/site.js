@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Brahm Sells: site behaviour. No libraries, no build step.
+
+   SETUP: the three values below are the only things you need to edit.
+   ========================================================================== */
+const SITE = {
+  // Where forms are delivered. Paste the URL from your form service or CRM
+  // (Formspree, Basin, Follow Up Boss via Zapier, and so on).
+  // While this is empty, forms open the visitor's email app, already written.
+  formEndpoint: "",
+
+  // Your live IDX results page. When set, the search sentence sends visitors
+  // there with ?type=&area=&max= added. While empty, it becomes a request to you.
+  idxUrl: "",
+
+  email: "brahmsells@gmail.com"
+};
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Header: becomes solid once the page moves -------------------------------- */
+const head = $(".head");
+const heroImage = $(".hero picture");
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  head.classList.toggle("solid", scrollY > 40 || !heroImage);
+  // Gentle parallax: the city drifts at a tenth of the scroll speed
+  if (heroImage && !calm && innerWidth > 896 && scrollY < innerHeight) {
+    heroImage.style.transform = `translate3d(0, ${scrollY * 0.1}px, 0)`;
+  }
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* Mobile menu: a native dialog, so focus and Escape are handled ------------ */
+const menu = $(".menu");
+if (menu) {
+  $(".head .menu-open").addEventListener("click", () => menu.showModal());
+  $(".menu .menu-open").addEventListener("click", () => menu.close());
+  $$("a", menu).forEach(a => a.addEventListener("click", () => menu.close()));
+}
+
+/* Slow, one-time reveals ---------------------------------------------------- */
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
+}), { rootMargin: "0px 0px -12% 0px" });
+$$(".reveal, .map").forEach(el => seen.observe(el));
+
+/* Current section in the header --------------------------------------------- */
+const navLinks = $$(".head nav a[href^='#']");
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}), { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach(s => spy.observe(s));
+
+/* Contact brief: carries what someone chose elsewhere into the form ---------- */
+const contactForm = $("#contact-form");
+function brief(text, intent) {
+  if (!contactForm) return;
+  contactForm.elements.details.value = text;
+  const note = $(".brief");
+  note.hidden = !text;
+  note.textContent = text;
+  if (intent) contactForm.elements.intent.value = intent;
+}
+$$("[data-brief]").forEach(a => a.addEventListener("click", () => brief(a.dataset.brief, a.dataset.intent)));
+
+/* Home search: a sentence whose blanks resize to fit the words --------------- */
+const say = $("#search-form");
+if (say) {
+  const ruler = document.createElement("span");
+  ruler.style.cssText = "position:fixed;top:0;left:0;visibility:hidden;white-space:pre;pointer-events:none";
+  ruler.setAttribute("aria-hidden", "true");
+  $(".say").append(ruler);
+  const size = s => {
+    ruler.textContent = s.selectedOptions[0].text;
+    s.style.width = `calc(${Math.ceil(ruler.getBoundingClientRect().width)}px + 1.5em)`;
+  };
+  const selects = $$("select", say);
+  const sizeAll = () => selects.forEach(size);
+  selects.forEach(s => s.addEventListener("change", () => size(s)));
+  addEventListener("resize", sizeAll);
+  document.fonts?.ready.then(sizeAll);
+  sizeAll();
+
+  say.addEventListener("submit", e => {
+    e.preventDefault();
+    const [type, area, max] = selects;
+    if (SITE.idxUrl) {
+      const u = new URL(SITE.idxUrl, location.href);
+      u.searchParams.set("type", type.value); u.searchParams.set("area", area.value); u.searchParams.set("max", max.value);
+      location.href = u;
+      return;
+    }
+    const pick = s => s.selectedOptions[0].text;
+    brief(`Looking for ${pick(type)} in ${pick(area)}, ${pick(max)}.`, type.value === "investment" ? "Invest" : "Buy a home");
+    $("#contact-form-start").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    contactForm.elements.name.focus({ preventScroll: true });
+  });
+}
+
+/* Neighbourhood plates: native scrolling with previous and next -------------- */
+const rail = $(".plates");
+if (rail) {
+  const [prev, next] = $$(".plate-nav button");
+  const plates = $$(".plate", rail);
+  const pad = () => parseFloat(getComputedStyle(rail).paddingLeft);
+  const nearest = () => plates.reduce((best, p, i) =>
+    Math.abs(p.offsetLeft - rail.offsetLeft - pad() - rail.scrollLeft) < Math.abs(plates[best].offsetLeft - rail.offsetLeft - pad() - rail.scrollLeft) ? i : best, 0);
+  const go = step => {
+    const p = plates[Math.min(plates.length - 1, Math.max(0, nearest() + step))];
+    rail.scrollTo({ left: p.offsetLeft - rail.offsetLeft - pad(), behavior: calm ? "auto" : "smooth" });
+  };
+  const ends = () => {
+    prev.disabled = rail.scrollLeft < 8;
+    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  rail.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); }
+  });
+  rail.addEventListener("scroll", ends, { passive: true });
+  addEventListener("resize", ends);
+  ends();
+}
+
+/* River map: the list lights the map, and the map answers back ---------------- */
+const places = $$(".places a");
+const light = id => {
+  places.forEach(a => a.classList.toggle("on", a.dataset.place === id));
+  $$(".dot").forEach(d => d.classList.toggle("on", d.dataset.place === id));
+};
+places.forEach(a => {
+  a.addEventListener("pointerenter", () => light(a.dataset.place));
+  a.addEventListener("focus", () => light(a.dataset.place));
+});
+$$(".dot").forEach(d => d.addEventListener("pointerenter", () => light(d.dataset.place)));
+if (matchMedia("(hover: none)").matches) { // touch: follow the scroll instead
+  const follow = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && light(e.target.dataset.place)), { rootMargin: "-48% 0px -48% 0px" });
+  places.forEach(a => follow.observe(a));
+}
+
+/* Services: the photograph changes with the paragraph being read --------------- */
+const frames = $$(".frame img");
+if (frames.length) {
+  const reading = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) frames.forEach((f, i) => f.classList.toggle("on", i === +e.target.dataset.frame));
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  $$(".service").forEach(s => reading.observe(s));
+}
+
+/* Calculators ------------------------------------------------------------------
+   Canadian mortgage maths: rates compound twice a year. Default insurance uses
+   the standard premium tiers, plus 0.20% for a 30-year amortization. Check the
+   premium and minimum down payment rules once a year. */
+const calc = $("#calc");
+if (calc) {
+  const f = id => $("#" + id);
+  const money = n => (n < 0 ? "−" : "") + "$" + Math.abs(Math.round(n)).toLocaleString("en-CA");
+  const minimumDown = p => p >= 1500000 ? p * .2 : p <= 500000 ? p * .05 : 25000 + (p - 500000) * .1;
+  const premiumRate = (share, years) => share >= .2 ? 0 : (share >= .15 ? .028 : share >= .1 ? .031 : .04) + (years === 30 ? .002 : 0);
+
+  const run = () => {
+    const price = +f("c-price").value, years = +f("c-years").value, rate = +f("c-rate").value / 100;
+    const asked = price * f("c-down").value / 100;
+    const down = Math.max(asked, minimumDown(price));
+    const insurance = (price - down) * premiumRate(down / price, years);
+    const loan = price - down + insurance;
+    const monthly = Math.pow(1 + rate / 2, 1 / 6) - 1;
+    const payment = loan * monthly / (1 - Math.pow(1 + monthly, -years * 12));
+    const rent = +f("c-rent").value, costs = f("c-costs").value / 100, net = rent * (1 - costs);
+
+    f("o-price").textContent = money(price);
+    f("o-down").textContent = f("c-down").value + "%";
+    f("o-rate").textContent = (+f("c-rate").value).toFixed(2) + "%";
+    f("o-rent").textContent = money(rent);
+    f("o-costs").textContent = f("c-costs").value + "% of rent";
+    f("r-payment").textContent = money(payment);
+    f("r-down").textContent = money(down);
+    f("r-insurance").textContent = money(insurance);
+    f("r-loan").textContent = money(loan);
+    f("r-flow").textContent = money(net - payment);
+    f("r-cap").textContent = (net * 12 / price * 100).toFixed(1) + "%";
+    f("r-yield").textContent = (rent * 12 / price * 100).toFixed(1) + "%";
+    f("r-cash").textContent = money(down);
+    f("c-note").textContent = down > asked + 1 ? `The minimum down payment at this price is ${money(down)}, so that is what we used.` : "";
+    $$("input[type=range]", calc).forEach(r => r.style.setProperty("--fill", (r.value - r.min) / (r.max - r.min) * 100 + "%"));
+  };
+  calc.addEventListener("input", run);
+  run();
+  $("#budget-link").addEventListener("click", () => brief(`Homes around ${money(+f("c-price").value)}, about ${f("r-payment").textContent} a month.`, "Buy a home"));
+  $("#invest-link").addEventListener("click", () => brief(`Investment property around ${money(+f("c-price").value)}, renting near ${money(+f("c-rent").value)} a month.`, "Invest"));
+}
+
+/* Forms -------------------------------------------------------------------------- */
+$$("form[data-send]").forEach(form => form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = $(".status", form);
+  const say = (text, tone = "ok") => { status.dataset.tone = tone; status.textContent = text; };
+  if (form.elements.company?.value) return; // spam trap
+
+  // Validate with clear words, and move to the first field that needs attention
+  $$("[aria-invalid]", form).forEach(i => i.removeAttribute("aria-invalid"));
+  const bad = $$("input, select", form).find(i => !i.checkValidity());
+  if (bad) {
+    bad.setAttribute("aria-invalid", "true");
+    bad.focus();
+    return say(bad.dataset.need || "Please check this field.", "error");
+  }
+  const picks = $$("input[name=guide]", form);
+  if (picks.length && !picks.some(p => p.checked)) return say("Choose at least one guide from the list.", "error");
+
+  const data = new FormData(form);
+  data.delete("company");
+  const lines = [];
+  for (const key of new Set(data.keys())) {
+    const v = data.getAll(key).filter(Boolean).join(", ");
+    if (v) lines.push(`${form.querySelector(`[name="${key}"]`).dataset.label || key}: ${v}`);
+  }
+
+  if (!SITE.formEndpoint) {
+    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(form.dataset.send)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    return say("Your email app should now be open with everything filled in. Press send there. If it didn't open, text 587-987-0803.");
+  }
+  const button = $("button[type=submit], button:not([type])", form);
+  button.disabled = true;
+  say("Sending…");
+  try {
+    data.append("subject", form.dataset.send);
+    const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    if (form === contactForm) brief("");
+    say(form.dataset.done);
+  } catch {
+    say("That didn't go through. Try again, or text 587-987-0803.", "error");
+  }
+  button.disabled = false;
+}));
+
+/* Phone dock: shows once the hero is passed, hides over the contact section */
+(function () {
+  const dock = document.querySelector(".dock");
+  const hero = document.querySelector(".hero");
+  const contact = document.querySelector("#contact");
+  if (!dock || !hero || !("IntersectionObserver" in window)) return;
+  let pastHero = false, atContact = false;
+  const update = () => dock.classList.toggle("on", pastHero && !atContact);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
+  if (contact) new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(contact);
+})();

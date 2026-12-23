@@ -1,6 +1,70 @@
 # brahmsells.com
 
-Website for Brahm Josan, real estate associate with LPT Realty (Greater Edmonton).
+Plain HTML, CSS and JavaScript. No build step, no libraries, no dependencies.
 
-- `index.html`, `legal.html`: the live site (GitHub Pages)
-- `_source/`: the design files and the build script that produces the site
+    index.html        the site
+    legal.html        terms, privacy and disclosures (wording unchanged)
+    css/site.css      all styles, with a numbered contents list at the top
+    js/site.js        all behaviour, with settings at the top
+    assets/           photographs, portrait, monogram
+
+## Go live
+
+1. Back up the current site.
+2. Set `formEndpoint` in `js/site.js` (see below) and send yourself one test from each form.
+3. Upload everything in this folder to the site root, replacing `index.html` and `legal.html`.
+   If your original files are to hand, use your own `logo.png` (as `assets/monogram.png`)
+   and `headshot.jpg`. The copies here were captured from the live site.
+4. Ask LPT Realty to approve the page before it is public, as with any advertising.
+
+## Settings (top of js/site.js)
+
+- `formEndpoint`: URL from your form service or CRM. It receives a standard form POST.
+  While empty, forms open the visitor's email app with the message already written.
+- `idxUrl`: your live IDX results page. When set, the search sentence sends visitors there with
+  `?type=&area=&max=`. Rename those in the search handler to match your provider.
+  Then remove the "Live MLS search is coming" line in `index.html`.
+
+## IDX embed
+
+Paste the provider's code inside `<div id="idx-mount">` in `index.html`. Colours and type
+come from the variables at the top of `css/site.css`. Keep the provider's required listing brokerage
+and board attribution visible.
+
+## Calculators
+
+Insurance premium tiers and minimum down payment rules sit together in `js/site.js`.
+Review them once a year.
+
+## Photographs
+
+All under the Unsplash License (free for commercial use), colour graded for this site.
+Homes and interiors are illustrative, not listings. Replace with your own shoots over time.
+
+| File | Photographer | Unsplash photo ID |
+|---|---|---|
+| hero, hero-1600 | Justin Hu | kczeUEAhDZI |
+| hero-mobile | Alex Pugliese | u2tSj5H3rXQ |
+| river-valley | Darby P. | KShlB8T3Omo |
+| southwest-valley | Darby P. | a5A4ShidRPg |
+| fountains | Darin Wicentowich | 5mOJg39hQHA |
+| skyline-east | Derek Otway | PrmS75_I2QI |
+| skyline-autumn | Redd Francisco | XfpSr1OBtio |
+| bridge | Condor Wei | l_C_R1cULnA |
+| house-dusk | George Barros | t4FMbSdmeR0 |
+| interior-kitchen | Monaz Hastam | lkgWqhHbhwI |
+| interior-hearth | Franco Debartolo | 7xA4Pe7sWLY |
+| interior-dining | Franco Debartolo | jt-Pld5EU2s |
+
+The river line is traced from OpenStreetMap (ODbL). Keep the credit under the map.
+
+## Elevation pass (December 2026)
+
+- Hero: small-caps eyebrow with a gold rule, slow 14-second settle on the photograph, scroll cue (desktop).
+- Numbered section markers (01 Search to 10 Contact) with gold rules that draw in on scroll.
+- New "The practice" statement after the search: Brahm's positioning, a monogram watermark and
+  three true figures (12 communities, 6 guides, 1 person from first call to keys).
+- Reveals now rise slightly as they fade in; photographs ease in under the pointer.
+- Phone: a fixed Call / Text / Book a call bar appears after the hero and steps aside at Contact.
+- Everything new switches off under "reduce motion". New styles are section 18 of css/site.css;
+  the dock script is at the end of js/site.js.
