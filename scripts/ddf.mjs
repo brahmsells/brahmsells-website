@@ -117,6 +117,7 @@ function firstPhoto(p) {
 
 function cleanUrl(u) {
   if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, "");
   try { const x = new URL(u); [...x.searchParams.keys()].filter(k => k.startsWith("utm_")).forEach(k => x.searchParams.delete(k)); return x.toString(); }
   catch { return ""; }
 }
