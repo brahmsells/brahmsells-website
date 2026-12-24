@@ -100,3 +100,13 @@ Section 20 of css/site.css plus two small additions in index.html:
   drop your own file in assets/ under the same name (or change the src) and remove class="stock".
 - Ready for content: a commented slot for your story in the About section, and a commented-out
   "In their words" section (styled, section 23 of css/site.css) for real client reviews.
+
+## Key Notes blog (December 24, 2026)
+
+- notes.html lists every post (newest first); key-notes-1.html is the first post.
+- To add a post: copy key-notes-1.html to key-notes-2.html, change the title, date, description
+  and text, then copy one <li> in notes.html. Add the new page to sitemap.xml.
+- Each post signs off with "Brahm Josan, real estate associate with LPT Realty" (RECA: brokerage
+  named in all advertising). Keep REALTOR® and MLS® only in their proper trademark sense.
+- "Market notes" is in the header, the phone menu and the footer of every page. The header switches
+  to the Menu button below 1408px so the links stay on one line.

@@ -749,3 +749,37 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
   .homes { grid-template-columns: minmax(0, 1fr); }
   .result { position: static; }
 }
+
+/* 25 Key Notes: the list and the reading page --------------------------------
+   One narrow column for reading, serif headings, gold only for the kicker. */
+.note, .notes { padding-top: clamp(9rem, 18vw, 13rem); }
+.note-head { max-width: 46rem; margin-bottom: clamp(3rem, 6vw, 5rem); display: grid; gap: 1.25rem; }
+.note-head h1 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1.08; letter-spacing: .02em; }
+.kicker { font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; color: #7a5b26; }
+.kicker a { color: inherit; }
+.byline { color: var(--ash); max-width: 36em; }
+.note-figure { max-width: 46rem; margin: 0 0 clamp(3rem, 6vw, 4.5rem); }
+.note-figure img { width: 100%; height: auto; }
+.note-figure figcaption { margin-top: .75rem; font-size: .85rem; color: var(--ash); }
+.prose { max-width: 38rem; font-size: 1.1875rem; line-height: 1.8; }
+.prose p { margin: 0 0 1.4em; }
+.prose .lede { font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.35 var(--serif); letter-spacing: .01em; margin-bottom: 1.2em; }
+.prose h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.2; margin: 2.6em 0 .9em; padding-top: 1.4em; border-top: 1px solid var(--line); }
+.prose strong { font-weight: 500; }
+.prose .close { font: 400 clamp(1.4rem, 2vw, 1.8rem)/1.4 var(--serif); margin-top: 2em; }
+.prose .sign-off { font: italic 400 clamp(1.8rem, 2.6vw, 2.4rem)/1.1 var(--serif); color: #7a5b26; display: grid; gap: .5rem; }
+.prose .sign-off span { font: 400 .8rem/1.4 var(--sans); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--ash); }
+.prose .ps { color: var(--ash); font-size: 1rem; }
+.note-foot { max-width: 38rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.note-foot p { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.note-list { list-style: none; margin: 0; padding: 0; max-width: 52rem; border-top: 1px solid var(--line); }
+.note-list a { display: grid; gap: .75rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: padding-left .6s var(--ease); }
+.note-list strong { font: 400 clamp(1.6rem, 2.8vw, 2.4rem)/1.2 var(--serif); letter-spacing: .015em; }
+@media (hover: hover) { .note-list a:hover { padding-left: .5rem; } .note-list a:hover strong { color: #7a5b26; } }
+
+/* Header menu: one line, even with Market notes added */
+.head nav { gap: clamp(1.1rem, 1.5vw, 2.1rem); }
+.head nav a { white-space: nowrap; font-size: .95rem; }
+.head .mark { flex: none; }
+.head { column-gap: 2.5rem; }
+@media (max-width: 88rem) { .head nav { display: none; } .head .menu-open { display: block; } }
