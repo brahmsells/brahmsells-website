@@ -26,6 +26,15 @@
 
   const tagText = l => l.tag === "new" ? "New build" : l.tag === "value" ? `${l.gap}% below similar homes` : "";
 
+  // CREA's official "Powered by REALTOR.ca" logo, linked to the listing. Falls back to text if it can't load.
+  const BADGE = "https://www.realtor.ca/images/en-ca/powered_by_realtor.svg";
+  function badge(url, label) {
+    const a = el("a", "realtor-ca"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+    const img = new Image(); img.src = BADGE; img.width = 110; img.alt = label; img.className = "realtor-badge";
+    img.onerror = () => { img.remove(); a.textContent = "REALTOR.ca"; a.setAttribute("aria-label", label); };
+    a.append(img); return a;
+  }
+
   function card(l) {
     const art = el("article", "listing");
     const open = el("button", "listing-open");
@@ -42,9 +51,7 @@
     open.addEventListener("click", () => show(l));
     const foot = el("p", "listing-foot");
     foot.append(el("span", "listing-office", `Listed by ${l.office}`));
-    const rc = el("a", "realtor-ca", "REALTOR.ca"); rc.href = l.url; rc.target = "_blank"; rc.rel = "noopener";
-    rc.setAttribute("aria-label", `View ${l.address} on REALTOR.ca`);
-    foot.append(rc);
+    foot.append(badge(l.url, `View ${l.address} on REALTOR.ca`));
     art.append(open, foot);
     return art;
   }
@@ -102,7 +109,8 @@
     .then(r => (r.ok ? r.json() : Promise.reject()))
     .then(d => {
       all = d.listings || [];
-      if (!all.length) throw 0;
+      // CREA allows listings at most 24 hours old. If a refresh fails, take them down rather than show old ones.
+      if (!all.length || Date.now() - Date.parse(d.updated) > 24 * 3600e3) throw 0;
       [...new Set(all.map(l => l.city))].sort().forEach(c => ui.city.add(new Option(c, c)));
       ui.updated.textContent = `Updated ${new Date(d.updated).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.`;
       render();

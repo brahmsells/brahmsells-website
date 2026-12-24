@@ -1,5 +1,5 @@
 // Pulls Greater Edmonton listings from the REALTOR.ca DDF® Web API and writes
-// data/listings.json for homes.html. Runs once a day on GitHub Actions
+// data/listings.json for homes.html. Runs every hour on GitHub Actions
 // (.github/workflows/listings.yml). Node 20+, no packages.
 //
 // Credentials come only from the repository secrets DDF_USERNAME and
@@ -11,6 +11,7 @@
 // every 24 hours, and listings that may not be shown online are left out.
 
 import { writeFile, readFile, mkdir } from "node:fs/promises";
+import path from "node:path";
 
 const TOKEN_URL = "https://identity.crea.ca/connect/token";
 const API = "https://ddfapi.realtor.ca/odata/v1";
@@ -30,7 +31,8 @@ const SPECIAL = /\b(mobile home|manufactured home|modular home|pad rent|lot rent
 // Safety limit on how many records one run reads.
 const MAX_READ = 10000;
 
-const OUT = new URL("../data/listings.json", import.meta.url);
+// Written into the published copy of the site only (_site/), never saved in this project.
+const OUT = process.env.LISTINGS_OUT || new URL("../_site/data/listings.json", import.meta.url).pathname;
 
 const { DDF_USERNAME: id, DDF_PASSWORD: secret } = process.env;
 if (!id || !secret) fail("The DDF_USERNAME and DDF_PASSWORD secrets are missing.");
@@ -200,16 +202,12 @@ const listings = picked.map(({ p, tag, gap }) => ({
   lng: p.Longitude ?? null,
   listed: p.OriginalEntryTimestamp || "",
   updated: p.ModificationTimestamp || ""
-})).filter(l => l.office);   // never show a listing without its brokerage name
+})).filter(l => l.office && l.url);   // never show a listing without its brokerage name
 
 if (!listings.length) {
-  // A new feed can take up to 48 hours to fill. Keep the last good file.
-  let had = 0;
-  try { had = JSON.parse(await readFile(OUT, "utf8")).listings.length; } catch {}
-  console.log(`No listings came back yet. Keeping the existing file (${had} listings).`);
-  process.exit(0);
+  fail("No listings came back. Nothing was published, so the last good version stays up.");
 }
 
-await mkdir(new URL("../data/", import.meta.url), { recursive: true });
+await mkdir(path.dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), count: listings.length, listings }));
 console.log(`Wrote ${listings.length} listings.`);

@@ -841,3 +841,5 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .listing-tag { position: absolute; left: .75rem; top: .75rem; padding: .45rem .75rem; background: rgba(43, 31, 23, .88); color: #f3e9d8; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; }
 .listing-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 76rem; }
 @media (max-width: 56rem) { .listing-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.realtor-badge { display: block; height: auto; max-width: 125px; }
+.listing-foot .realtor-badge { max-width: 110px; }
