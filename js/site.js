@@ -546,3 +546,21 @@ function sendSignals() {
   const show = () => { note.hidden = listed.value !== "Yes"; };
   listed.addEventListener("change", show); show();
 })();
+
+/* Photos: if one fails (for example during the hourly republish), try again twice,
+   a few seconds apart, instead of leaving a broken-image icon. */
+(function () {
+  const retry = img => {
+    const n = +(img.dataset.retry || 0);
+    if (n >= 2 || !img.currentSrc && !img.src) return;
+    img.dataset.retry = n + 1;
+    img.style.visibility = "hidden";
+    setTimeout(() => {
+      const base = img.getAttribute("src").split("#")[0].replace(/([?&])r=\d+/, "$1").replace(/[?&]$/, "");
+      if (img.srcset) img.removeAttribute("srcset");
+      img.src = base + (base.includes("?") ? "&" : "?") + "r=" + Date.now();
+    }, 2500 * (n + 1));
+  };
+  document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && !/realtor|listing/i.test(t.className + t.src)) retry(t); }, true);
+  document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.style.visibility = ""; }, true);
+})();
