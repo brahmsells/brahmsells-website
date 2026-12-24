@@ -1166,3 +1166,19 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .day input:checked + span i, .time input:checked + span small { color: #d9b56e; }
 .day input:focus-visible + span, .time input:focus-visible + span { outline: 2px solid #7a5b26; outline-offset: 3px; }
 @media (max-width: 40rem) { .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .day i { display: none; } }
+
+/* 40. Government incentives (index.html) */
+.incentives { background: var(--ink); }
+.inc-head { display: grid; gap: 1rem; max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.inc-head h2 { margin: 0; }
+.inc-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3.5rem); }
+.inc-grid li { padding: 1.75rem 0 2rem; border-top: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); display: grid; gap: .55rem; align-content: start; }
+.inc-grid b { font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--serif); color: var(--gold); letter-spacing: .01em; }
+.inc-grid h3 { font: 500 1.05rem/1.35 var(--sans); margin: .35rem 0 0; color: var(--bone); }
+.inc-grid p { margin: 0; color: color-mix(in srgb, var(--bone) 82%, transparent); line-height: 1.65; }
+.inc-grid .fine { color: var(--ash); } .inc-grid .fine a { color: var(--gold); }
+.inc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.inc-note { margin-top: 1.5rem; max-width: 52rem; color: var(--ash); }
+@media (max-width: 56rem) { .inc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .inc-grid { grid-template-columns: minmax(0, 1fr); } }
+.incentives .kicker { color: var(--gold); }
