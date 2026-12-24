@@ -186,3 +186,8 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Fixed: the guides form never sent, because its guide checkboxes sit outside the form (site.js now reads fields with form.elements).
 - The guides form's marketing consent is now optional, so getting a guide never depends on saying yes to marketing.
 - "Salesperson" replaced by "real estate associate", the RECA licence title, in the CREA operator statement.
+
+## Playbook, 2026 edition (December 24, 2026)
+- Rebuilt in the site's brown-and-gold style: 16 pages, contents page and a new 12-month plan. Facts checked against CRA and federal sources in December 2026 (older GST rebate thresholds and Home Buyers' Plan repayment timing corrected).
+- Source: scripts/playbook/playbook.html (not published). Edit it, then run `node scripts/playbook/render.js` and copy the PDF to assets/guides/home-buying-playbook.pdf.
+- Copyright: Josan Realty Group Ltd. (Brahm's corporation) now owns the site content and brand names; legal.html 10 says it is not a brokerage.
