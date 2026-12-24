@@ -705,3 +705,47 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .words-of-clients figure { max-width: 40em; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding-top: 2rem; border-top: 1px solid var(--line); }
 .words-of-clients blockquote p { font: 400 clamp(1.5rem, 2.4vw, 2.2rem)/1.45 var(--serif); letter-spacing: .01em; }
 .words-of-clients figcaption { margin-top: 1.25rem; color: var(--ash); font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; }
+
+/* 24 Home search request, shortlist and follow-ups ---------------------------- */
+.search-head { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.25rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.search-head p { color: var(--ash); max-width: 30em; }
+.status { white-space: pre-line; }
+
+/* The request form: two columns of quiet fields */
+.homes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 5vw, 4.5rem); max-width: 62rem; }
+.homes .wide { grid-column: 1 / -1; }
+.send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+.send-row .fine { max-width: 30em; margin: 0; }
+.homes .consent { margin-top: -.5rem; }
+
+/* Choices: text options with a thin underline, no pills or boxes */
+.choices { display: flex; flex-wrap: wrap; gap: .5rem 2rem; border: 0; padding: 0; margin: 0; }
+.choices .legend { width: 100%; margin-bottom: .6rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choices span { display: inline-block; padding: .55rem 0; border-bottom: 1px solid transparent; color: var(--ash); transition: color .4s, border-color .5s var(--ease); }
+.choices input:checked + span { color: var(--bone); border-bottom-color: var(--gold); }
+.choices input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) { .choices label:hover span { color: var(--bone); } }
+
+/* Shortlist: three numbered questions, the answer beside them */
+.short { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; }
+.qs { list-style: none; margin: 0; padding: 0; counter-reset: q; }
+.qs li { display: grid; gap: .9rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.qs .q { font: 400 clamp(1.25rem, 1.8vw, 1.6rem)/1.3 var(--serif); letter-spacing: .015em; }
+.qs .q::before { counter-increment: q; content: counter(q, upper-roman) "  "; color: var(--gold); font-size: .85em; letter-spacing: .1em; }
+.qs .choices .legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.result { position: sticky; top: 7rem; display: grid; gap: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--gold); }
+.result ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.result li { font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.25 var(--serif); letter-spacing: .015em; }
+.result .button { justify-self: start; }
+
+/* Calculator follow-up */
+.follow { margin: 1.5rem 0 .25rem; color: var(--ash); }
+[data-homes] { margin-bottom: 1.25rem; }
+
+@media (max-width: 56rem) {
+  .search-head, .short { grid-template-columns: minmax(0, 1fr); }
+  .homes { grid-template-columns: minmax(0, 1fr); }
+  .result { position: static; }
+}

@@ -79,42 +79,44 @@
     </div>
   </section>
 
-  <!-- HOME SEARCH: hands off to your IDX when SITE.idxUrl is set in js/site.js -->
+  <!-- HOME SEARCH: a request to Brahm. When SITE.idxUrl is set in js/site.js,
+       a "browse every listing" link to the live MLS® search appears as well. -->
   <section class="section room-light" id="search">
     <div class="wrap">
-      <h2 class="sr">Search homes</h2>
-      <form id="search-form">
-        <p class="say">I'm looking for
-          <select aria-label="Type of home" id="s-type">
-            <option value="any">any home</option><option value="detached">a detached home</option><option value="duplex">a duplex</option>
-            <option value="townhome">a townhome</option><option value="condo">a condo</option><option value="new">a new build</option><option value="investment">an investment property</option>
-          </select>
-          in
-          <select aria-label="Area" id="s-area">
-            <option>Greater Edmonton</option>
-            <option>Downtown and Wîhkwêntôwin</option>
-            <option>Glenora</option>
-            <option>Windermere</option>
-            <option>Keswick</option>
-            <option>Chappelle</option>
-            <option>Laurel</option>
-            <option>Sherwood Park</option>
-            <option>St. Albert</option>
-            <option>Spruce Grove and Stony Plain</option>
-            <option>Leduc</option>
-            <option>Beaumont</option>
-            <option>Fort Saskatchewan</option>
-          </select>
-          for
-          <select aria-label="Highest price" id="s-max">
-            <option value="">any price</option><option value="300000">up to $300,000</option><option value="400000">up to $400,000</option><option value="500000">up to $500,000</option>
-            <option value="650000" selected>up to $650,000</option><option value="800000">up to $800,000</option><option value="1000000">up to $1,000,000</option><option value="1500000">up to $1,500,000</option>
-          </select>
-        </p>
-        <div class="search-foot">
-          <button class="button" type="submit">Find these homes</button>
-          <p class="quiet">Live MLS® search is coming to this page. Until then, tell me what you want and I'll send you matching homes.</p>
+      <div class="search-head">
+        <h2 class="reveal">Find the right home in Greater Edmonton.</h2>
+        <p class="reveal">Tell me what you're looking for and I'll send matching listings as they come up. No account needed.</p>
+      </div>
+      <form class="form homes" id="homes-form" data-send="Home search request" data-done="Thanks. I'll send matching homes shortly.&#10;If you have a specific address or more details, reply to my email or text me at 587-987-0803." novalidate>
+        <div class="field"><label for="h-min">Price from</label><select id="h-min" name="min" data-label="Price from"><option value="">Any</option><option value="250000">$250k</option><option value="300000">$300k</option><option value="350000">$350k</option><option value="400000">$400k</option><option value="450000">$450k</option><option value="500000">$500k</option><option value="550000">$550k</option><option value="600000">$600k</option><option value="650000">$650k</option><option value="700000">$700k</option><option value="750000">$750k</option><option value="800000">$800k</option><option value="900000">$900k</option><option value="1000000">$1M</option><option value="1250000">$1.25M</option><option value="1500000">$1.5M</option><option value="2000000">$2M</option></select></div>
+        <div class="field"><label for="h-max">Price to</label><select id="h-max" name="max" data-label="Price to"><option value="">Any</option><option value="250000">$250k</option><option value="300000">$300k</option><option value="350000">$350k</option><option value="400000">$400k</option><option value="450000">$450k</option><option value="500000">$500k</option><option value="550000">$550k</option><option value="600000">$600k</option><option value="650000">$650k</option><option value="700000">$700k</option><option value="750000">$750k</option><option value="800000">$800k</option><option value="900000">$900k</option><option value="1000000">$1M</option><option value="1250000">$1.25M</option><option value="1500000">$1.5M</option><option value="2000000">$2M</option></select></div>
+        <fieldset class="choices wide">
+          <legend class="legend">Bedrooms</legend>
+          <label><input type="radio" name="beds" value="Any" data-label="Bedrooms" checked><span>Any</span></label>
+          <label><input type="radio" name="beds" value="2+" data-label="Bedrooms"><span>2+</span></label>
+          <label><input type="radio" name="beds" value="3+" data-label="Bedrooms"><span>3+</span></label>
+          <label><input type="radio" name="beds" value="4+" data-label="Bedrooms"><span>4+</span></label>
+          <label><input type="radio" name="beds" value="5+" data-label="Bedrooms"><span>5+</span></label>
+        </fieldset>
+        <div class="field wide"><label for="h-areas">Neighbourhoods or areas (optional)</label><input id="h-areas" name="areas" data-label="Areas" type="text" placeholder="e.g. Beaumont, Terwillegar, Windermere, or anywhere south"></div>
+        <div class="field wide"><label for="h-must">Must-haves (optional)</label><input id="h-must" name="must" data-label="Must-haves" type="text" placeholder="garage, basement suite, walk to school, etc."></div>
+        <div class="field wide"><label for="h-name">Your name</label><input id="h-name" name="name" data-label="Name" type="text" required autocomplete="name" data-need="Add your name."></div>
+        <div class="field"><label for="h-email">Email</label><input id="h-email" name="email" data-label="Email" type="email" autocomplete="email" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
+        <div class="field"><label for="h-phone">Phone</label><input id="h-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
+        <fieldset class="choices wide">
+          <legend class="legend">Best way to reach you</legend>
+          <label><input type="radio" name="via" value="Email" data-label="Preferred contact" checked><span>Email</span></label>
+          <label><input type="radio" name="via" value="Text" data-label="Preferred contact"><span>Text</span></label>
+          <label><input type="radio" name="via" value="Call" data-label="Preferred contact"><span>Call</span></label>
+        </fieldset>
+        <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent fine wide"><input type="checkbox" name="consent" data-label="Listing alerts consent" value="Yes" required data-need="Tick the box so I'm allowed to send you listings."><span>Yes, Brahm Josan (LPT Realty) may send me matching listings by email or text. I can stop anytime. <a href="legal.html#privacy">Privacy Policy</a></span></label>
+        <div class="wide send-row">
+          <button class="button">Send me homes</button>
+          <p class="fine">I'll review this personally and reply within a few hours with matching homes and any questions. You can reply or text me anytime.</p>
         </div>
+        <p class="status wide" role="status"></p>
+        <p class="fine wide idx-link" hidden><a class="link" id="idx-link" href="#">Or browse every listing on the MLS® System</a></p>
       </form>
       <!-- Place your IDX provider's embed code inside this element -->
       <div class="idx-mount" id="idx-mount"></div>
@@ -191,7 +193,7 @@
       <img decoding="async" src="assets/river-valley-1200.jpg" srcset="assets/river-valley-1200.jpg 1200w, assets/river-valley.jpg 2400w" sizes="(max-width: 56rem) 240vw, 100vw" width="2400" height="990" alt="The North Saskatchewan River bending through Edmonton's river valley in autumn" loading="lazy">
       <div class="wrap">
         <h2 class="reveal">Start with where. The house comes after.</h2>
-        <p class="reveal">Not sure where to begin? Tell me how you live, and I'll shortlist the areas for you.</p>
+        <p class="reveal">Not sure where to begin? <a class="link" href="#shortlist">Answer three questions</a> and I'll shortlist the areas for you.</p>
       </div>
     </div>
 
@@ -240,6 +242,30 @@
           <li><a href="#contact" data-place="beaumont" data-brief="Interested in Beaumont."><strong>Beaumont</strong><span>Small-town feel just southeast of Edmonton.</span></a></li>
           <li><a href="#contact" data-place="fortsask" data-brief="Interested in Fort Saskatchewan."><strong>Fort Saskatchewan</strong><span>Small-city living northeast of Edmonton.</span></a></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- NEIGHBOURHOOD SHORTLIST: three questions, a few areas. The matching
+       rules are in js/site.js under "Neighbourhood shortlist". -->
+  <section class="section room-light" id="shortlist">
+    <div class="wrap">
+      <div class="search-head">
+        <h2 class="reveal">Not sure where to start?</h2>
+        <p class="reveal">Answer three quick questions and I'll suggest a few areas that fit.</p>
+      </div>
+      <form class="short" id="short-form" onsubmit="return false">
+        <ol class="qs">
+          <li><span class="q">What's your rough budget?</span><fieldset class="choices"><legend class="legend">Budget</legend><label><input type="radio" name="budget" value="1" checked><span>Under $450k</span></label><label><input type="radio" name="budget" value="2"><span>$450–600k</span></label><label><input type="radio" name="budget" value="3"><span>$600–800k</span></label><label><input type="radio" name="budget" value="4"><span>$800k+</span></label></fieldset></li>
+          <li><span class="q">What matters most right now?</span><fieldset class="choices"><legend class="legend">What matters most</legend><label><input type="radio" name="want" value="commute" checked><span>Shorter commute</span></label><label><input type="radio" name="want" value="newer"><span>Newer homes and amenities</span></label><label><input type="radio" name="want" value="established"><span>Established neighbourhood</span></label><label><input type="radio" name="want" value="space"><span>Lower price, more space</span></label></fieldset></li>
+          <li><span class="q">Who's moving?</span><fieldset class="choices"><legend class="legend">Who's moving</legend><label><input type="radio" name="who" value="me" checked><span>Just me or a couple</span></label><label><input type="radio" name="who" value="family"><span>Family with kids</span></label><label><input type="radio" name="who" value="invest"><span>Investing or a rental</span></label></fieldset></li>
+        </ol>
+        <div class="result" aria-live="polite">
+          <p>Based on what you selected, these areas are usually a strong fit:</p>
+          <ul id="short-list"></ul>
+          <a class="button" id="short-send" href="#search">Send me homes in these areas</a>
+          <p class="fine">General suggestions from typical prices and housing in each area. Every area has homes at many prices, and I'll show you what's actually available.</p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -315,7 +341,8 @@
             <div class="total"><dt>Down payment and registration</dt><dd id="r-close">$56,165</dd></div>
           </dl>
           <p id="c-note" role="status"></p>
-          <a class="link" id="budget-link" href="#contact">See homes in my budget</a>
+          <p class="follow">Want to see actual homes in this price range?</p>
+          <a class="button" data-homes href="#search">Send me homes around this amount</a>
           <p class="fine">For general information only, not mortgage, financial or legal advice. Brahm Josan and LPT Realty are not mortgage brokers or lenders. Uses Canadian semi-annual compounding; CMHC premiums and down payment rules are estimates and may change. Land title registration is estimated at $50 plus $5 per $5,000, on both the purchase price and the mortgage. Legal fees, inspection, property tax, insurance and other fees not included. Speak with a licensed mortgage professional.</p>
         </div>
       </div>
@@ -336,6 +363,8 @@
             <div><dt>Gross yield</dt><dd id="r-yield">5.7%</dd></div>
             <div><dt>Down payment and registration</dt><dd id="r-cash">$56,165</dd></div>
           </dl>
+          <p class="follow">Want to see actual homes in this price range?</p>
+          <a class="button" data-homes href="#search">Send me homes around this amount</a>
           <a class="link" id="invest-link" href="#contact">Talk investments with me</a>
           <p class="fine">Legal fees and other closing costs are extra. Estimates for comparison, not financial advice. I'll run real numbers on any property with you.</p>
         </div>
@@ -346,7 +375,10 @@
   <!-- GUIDES -->
   <section class="section" id="guides">
     <div class="wrap">
-      <h2 class="reveal">Six free guides. Choose the ones you need.</h2>
+      <div class="search-head">
+        <h2 class="reveal">Free guides for buyers and sellers in Greater Edmonton.</h2>
+        <p class="reveal">Short, practical guides I wrote for people who want clear information without the sales pitch.</p>
+      </div>
       <div class="guides">
         <fieldset>
           <legend class="sr">Guides</legend>
@@ -357,14 +389,14 @@
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Upsizing and downsizing" form="guides-form" id="g4"><strong>Upsizing and downsizing</strong><span>How to time selling one home and buying the next without the stress.</span></label>
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Moving to Edmonton" form="guides-form" id="g5"><strong>Moving to Edmonton</strong><span>Neighbourhoods, schools and what to know before you relocate.</span></label>
         </fieldset>
-        <form class="form" id="guides-form" data-send="Free guides request" data-done="Thank you. Your guides are on their way." novalidate>
+        <form class="form" id="guides-form" data-send="Free guides request" data-done="Check your email. The guides are on the way.&#10;If you want homes that match a specific guide (first-time buyers, new to Edmonton, etc.), reply and tell me a bit about what you're looking for." novalidate>
           <p>The same playbook I give my clients. Members also get matching new listings by email as soon as they're listed, and a short monthly Edmonton market update.</p>
           <div class="field"><label for="g-name">First name</label><input id="g-name" name="name" data-label="First name" type="text" required autocomplete=given-name data-need="Add your first name."></div>
           <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" data-label="Email" type="email" required autocomplete=email data-need="Add an email address so the guides can reach you."></div>
           <div class="field"><label for="g-phone">Phone (optional)</label><input id="g-phone" name="phone" data-label="Phone (optional)" type="tel" autocomplete=tel></div>
           <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
           <label class="consent fine"><input type="checkbox" name="consent" data-label="Email consent" value="Yes" required id="g-consent" data-need="Tick the box so I'm allowed to email you."><span>Yes, Brahm Josan (LPT Realty) may email me the guides, new listings and market updates. I can unsubscribe anytime. <a href="legal.html#privacy">Privacy Policy</a></span></label>
-          <button class="button">Send my guides</button>
+          <button class="button">Send me the guides</button>
           <p class="status" role="status"></p>
         </form>
       </div>

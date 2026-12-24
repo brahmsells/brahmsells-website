@@ -199,7 +199,6 @@ if (calc) {
   };
   calc.addEventListener("input", run);
   run();
-  $("#budget-link").addEventListener("click", () => brief(`Homes around ${money(+f("c-price").value)}, about ${f("r-payment").textContent} a month.`, "Buy a home"));
   $("#invest-link").addEventListener("click", () => brief(`Investment property around ${money(+f("c-price").value)}, renting near ${money(+f("c-rent").value)} a month.`, "Invest"));
 }
 
@@ -246,6 +245,13 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     bad.setAttribute("aria-invalid", "true");
     bad.focus();
     return say(bad.dataset.need || "Please check this field.", "error");
+  }
+  // Some forms need at least one of two fields (email or phone)
+  const oneOf = $$("[data-oneof]", form);
+  if (oneOf.length && !oneOf.some(i => i.value.trim())) {
+    oneOf[0].setAttribute("aria-invalid", "true");
+    oneOf[0].focus();
+    return say(oneOf[0].dataset.need, "error");
   }
   const picks = $$("input[name=guide]", form);
   if (picks.length && !picks.some(p => p.checked)) return say("Choose at least one guide from the list.", "error");
@@ -294,3 +300,77 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
 
 /* The House: "Ask me about this" picks the room in the form -------------------------- */
 $$("[data-room]").forEach(a => a.addEventListener("click", () => { $("#h-room").value = a.dataset.room; }));
+
+
+/* Home search request ---------------------------------------------------------
+   Price from/to are kept in order, and the live MLS® search link appears once
+   SITE.idxUrl is set. */
+const homes = $("#homes-form");
+if (homes) {
+  const lo = homes.elements.min, hi = homes.elements.max;
+  const order = () => { if (lo.value && hi.value && +lo.value > +hi.value) [lo.value, hi.value] = [hi.value, lo.value]; };
+  lo.addEventListener("change", order); hi.addEventListener("change", order);
+  if (SITE.idxUrl) { $("#idx-link").href = SITE.idxUrl; $(".idx-link", homes).hidden = false; }
+}
+
+/* Fill the home search form from elsewhere on the page, then bring it into view */
+function fillHomes({ min, max, areas } = {}) {
+  if (!homes) return;
+  const nearest = (sel, v, dir) => {
+    const vals = [...sel.options].map(o => +o.value).filter(Boolean);
+    const pick = dir < 0 ? vals.filter(x => x <= v).pop() ?? vals[0] : vals.find(x => x >= v) ?? vals[vals.length - 1];
+    sel.value = String(pick);
+  };
+  if (min) nearest(homes.elements.min, min, -1);
+  if (max) nearest(homes.elements.max, max, 1);
+  if (areas) homes.elements.areas.value = areas;
+  setTimeout(() => homes.elements.name.focus({ preventScroll: true }), calm ? 0 : 700);
+}
+
+/* Calculators: "Send me homes around this amount" uses the price above, plus or minus 10% */
+$$("[data-homes]").forEach(a => a.addEventListener("click", () => {
+  const price = +document.getElementById("c-price").value;
+  fillHomes({ min: price * 0.9, max: price * 1.1 });
+}));
+
+/* Neighbourhood shortlist ------------------------------------------------------
+   Each area lists the budgets it usually suits (1 under $450k, 2 $450–600k,
+   3 $600–800k, 4 $800k+) and what it is known for. Edit these as the market moves.
+   Picks are scored on budget first, then on what matters most; "Investing"
+   favours areas with condos, suites and rentals. */
+const AREAS = [
+  { name: "Downtown and Wîhkwêntôwin", budgets: [1, 2], known: ["commute"], rental: true },
+  { name: "Glenora", budgets: [3, 4], known: ["established", "commute"] },
+  { name: "Windermere", budgets: [3, 4], known: ["newer"] },
+  { name: "Keswick", budgets: [3, 4], known: ["newer"] },
+  { name: "Terwillegar", budgets: [2, 3], known: ["established", "commute"] },
+  { name: "Chappelle", budgets: [2, 3], known: ["newer"] },
+  { name: "The Orchards and Ellerslie", budgets: [1, 2], known: ["newer", "space"], rental: true },
+  { name: "Laurel", budgets: [1, 2, 3], known: ["newer"], rental: true },
+  { name: "Sherwood Park", budgets: [2, 3, 4], known: ["established", "commute"] },
+  { name: "St. Albert", budgets: [2, 3, 4], known: ["established"] },
+  { name: "Beaumont", budgets: [2, 3], known: ["space", "newer"] },
+  { name: "Spruce Grove and Stony Plain", budgets: [1, 2], known: ["space"] },
+  { name: "Leduc", budgets: [1, 2], known: ["space"], rental: true },
+  { name: "Fort Saskatchewan", budgets: [1, 2], known: ["space"] }
+];
+const short = $("#short-form");
+if (short) {
+  const list = $("#short-list");
+  const pickAreas = () => {
+    const v = n => short.querySelector(`input[name=${n}]:checked`).value;
+    const budget = +v("budget"), want = v("want"), who = v("who");
+    return AREAS
+      .map((a, i) => ({ a, i, score: (a.budgets.includes(budget) ? 4 : 0) + (a.known.includes(want) ? 2 : 0) + (who === "invest" && a.rental ? 2 : 0) }))
+      .sort((x, y) => y.score - x.score || x.i - y.i)
+      .slice(0, 3).map(x => x.a.name);
+  };
+  const show = () => { list.innerHTML = ""; pickAreas().forEach(n => { const li = document.createElement("li"); li.textContent = n; list.append(li); }); };
+  short.addEventListener("change", show);
+  show();
+  $("#short-send").addEventListener("click", () => {
+    const budget = +short.querySelector("input[name=budget]:checked").value;
+    const range = { 1: [0, 450000], 2: [450000, 600000], 3: [600000, 800000], 4: [800000, 0] }[budget];
+    fillHomes({ min: range[0] || undefined, max: range[1] || undefined, areas: pickAreas().join(", ") });
+  });
+}
