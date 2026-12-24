@@ -938,3 +938,12 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .toggle-monthly[aria-pressed="true"] .switch::after { transform: translateX(1.1rem); }
 .detail-monthly { font-size: .95rem; padding: .75rem 1rem; border-left: 2px solid #7a5b26; background: rgba(122, 91, 38, .06); }
 .detail-monthly:empty, html:not(.show-monthly) .detail-monthly { display: none; }
+/* Phones: the logo, name and "LPT Realty" share the bar with Menu, which always stays fully visible */
+@media (max-width: 40rem) {
+  .head { column-gap: .75rem; }
+  .head .mark { flex: 0 1 auto; min-width: 0; overflow: hidden; gap: .5rem; }
+  .head .menu-open { flex: none; margin-left: auto; }
+  .mark b { font-size: clamp(.8rem, 3.7vw, 1rem); letter-spacing: .06em; }
+  .mark span { font-size: clamp(.75rem, 3.3vw, .875rem); padding-left: .5rem; letter-spacing: 0; }
+  .mark img { height: 2rem; }
+}
