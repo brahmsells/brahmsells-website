@@ -110,3 +110,10 @@ Section 20 of css/site.css plus two small additions in index.html:
   named in all advertising). Keep REALTOR® and MLS® only in their proper trademark sense.
 - "Market notes" is in the header, the phone menu and the footer of every page. The header switches
   to the Menu button below 1408px so the links stay on one line.
+
+## Brahm FM podcast page (December 24, 2026)
+
+- podcast.html: introduction, "Episode 1, coming soon" and a sign-up to hear when it goes live.
+- When episodes are published, replace the commented block in podcast.html with the podcast host's
+  player embed (or an <audio> tag) and list episodes newest first.
+- Linked from the phone menu, every footer and the Key Notes page.
