@@ -52,6 +52,20 @@ Homes and interiors are illustrative, not listings. Replace with your own shoots
 | interior-kitchen | Monaz Hastam | lkgWqhHbhwI |
 | interior-hearth | Franco Debartolo | 7xA4Pe7sWLY |
 | interior-dining | Franco Debartolo | jt-Pld5EU2s |
+| skyline, skyline-1200, skyline-1600, skyline-mobile (home page hero) | Justin Hu | kczeUEAhDZI |
+| kitchen | Monaz Hastam | 7oyqLYvnbts |
+| hearth | Franco Debartolo | 7xA4Pe7sWLY |
+| closet (fetched at publish) | Franco Debartolo | CXDLmHqhLmk |
+| living-portrait (fetched at publish) | Franco Debartolo | VB6h-h54qIk |
+| sofa (fetched at publish) | Franco Debartolo | KLEF4bIFvr0 |
+| doorway (fetched at publish) | Franco Debartolo | w4NlzF8N8-8 |
+| lounge, lounge-1200 (fetched at publish) | Franco Debartolo | AEXgOReTzoM |
+| living-1600 (fetched at publish) | Franco Debartolo | Q07PAFaPkB0 |
+| garden (fetched at publish) | João Emanuel | 3dSyKfncVu4 |
+
+Each photo page is unsplash.com/photos/<ID> and says "Free to use under the Unsplash License".
+Photos marked "fetched at publish" are not stored here: .github/workflows/publish.yml downloads them
+from images.unsplash.com into the published site at the sizes the pages use.
 
 The river line is traced from OpenStreetMap (ODbL). Keep the credit under the map.
 
