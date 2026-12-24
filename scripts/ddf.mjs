@@ -35,7 +35,18 @@ const MAX_READ = 10000;
 const OUT = process.env.LISTINGS_OUT || new URL("../_site/data/listings.json", import.meta.url).pathname;
 
 const { DDF_USERNAME: id, DDF_PASSWORD: secret } = process.env;
-if (!id || !secret) fail("The DDF_USERNAME and DDF_PASSWORD secrets are missing.");
+if (!id || !secret) {
+  // Emergency stop: with either secret deleted, publish the site with no listings at all.
+  const { mkdir: mk, writeFile: wf } = await import("node:fs/promises");
+  const { dirname, join } = await import("node:path");
+  const out = process.env.LISTINGS_OUT || new URL("../_site/data/listings.json", import.meta.url).pathname;
+  await mk(dirname(out), { recursive: true });
+  const empty = { updated: new Date().toISOString(), count: 0, listings: [] };
+  await wf(out, JSON.stringify(empty));
+  await wf(join(dirname(out), "featured.json"), JSON.stringify({ updated: empty.updated, collections: [] }));
+  console.log("DDF secrets missing: publishing without listings.");
+  process.exit(0);
+}
 
 function fail(msg) { console.error("::error::" + msg); process.exit(1); }
 
@@ -65,7 +76,7 @@ const FIELDS = [
   "City", "StateOrProvince", "PostalCode", "SubdivisionName", "CityRegion", "BedroomsTotal", "BathroomsTotalInteger",
   "BathroomsPartial", "LivingArea", "LivingAreaUnits", "PropertySubType", "StandardStatus", "YearBuilt", "PublicRemarks",
   "ListOfficeKey", "ListingURL", "Latitude", "Longitude", "OriginalEntryTimestamp", "ModificationTimestamp",
-  "InternetEntireListingDisplayYN", "Media"
+  "InternetEntireListingDisplayYN", "AssociationFee", "AssociationFeeFrequency", "Media"
 ].join(",");
 
 async function readProperties(bearer) {
@@ -175,20 +186,71 @@ const values = eligible.filter(p => !newIds.has(p.ListingKey))
   .sort((a, b) => b.gap - a.gap).slice(0, KEEP_VALUE).map(x => ({ p: x.p, tag: "value", gap: x.gap }));
 const picked = [...newBuilds, ...values];
 console.log(`New builds: ${newBuilds.length}. Best value: ${values.length}.`);
-const shown = picked.map(x => x.p);
 
+/* Featured homes (featured.html): what first-time buyers look for, picked from
+   every listing read, not only the ones above. Each home appears in one collection. */
+const GARAGE = /\b(attached|detached|double|single|oversized|heated|tandem|triple)[- ](car )?garage\b|\bgarage\b/i;
+const NO_GARAGE = /\bno garage\b|\bgarage (pad|potential)\b|\broom for a garage\b/i;
+const SUITE = /\b(legal|secondary|basement|garden|in-law|nanny|mortgage helper) suite\b|\bseparate (side |rear )?entrance\b|\bmortgage helper\b|\btwo kitchens\b|\bsecond kitchen\b|\bsummer kitchen\b/i;
+const clean = p => !SPECIAL.test(p.PublicRemarks || "") && p.ListPrice >= MIN_PRICE;
+const rate = 0.045, years = 30;                     // same example as the site's calculator
+const minimumDown = v => v <= 500000 ? v * .05 : v >= 1500000 ? v * .2 : 25000 + (v - 500000) * .1;
+function payment(v) {
+  const down = minimumDown(v), share = down / v;
+  const premium = share >= .2 ? 0 : (share >= .15 ? .028 : share >= .1 ? .031 : .04) + .002;
+  const loan = (v - down) * (1 + premium), m = Math.pow(1 + rate / 2, 1 / 6) - 1;
+  return loan * m / (1 - Math.pow(1 + m, -years * 12));
+}
+const feeMonthly = p => {
+  const f = +p.AssociationFee || 0; if (!f) return 0;
+  const q = (p.AssociationFeeFrequency || "monthly").toLowerCase();
+  return Math.round(q.startsWith("ann") || q.startsWith("year") ? f / 12 : q.startsWith("quart") ? f / 3 : f);
+};
+const appeal = p => ((p.BedroomsTotal || 0) >= 3 ? 2 : 0) + ((p.BathroomsTotalInteger || 0) >= 2 ? 1 : 0) +
+  (GARAGE.test(p.PublicRemarks || "") && !NO_GARAGE.test(p.PublicRemarks || "") ? 1 : 0) +
+  ((p.YearBuilt || 0) >= 2005 ? 1 : 0) + ((p.Media || []).length >= 15 ? 1 : 0);
+const COLLECTIONS = [
+  { key: "new", title: "Brand new, under $550,000",
+    why: "Nobody has lived here. First-time buyers may get back the full 5% GST on a new home up to $1 million and can choose a 30-year mortgage, and new homes in Alberta come with a warranty required by law.",
+    pick: p => isNew(p) && p.ListPrice <= 550000 && (p.BedroomsTotal || 0) >= 2, sort: (a, b) => (gapOf(b) ?? -1) - (gapOf(a) ?? -1) },
+  { key: "first", title: "A first home under $400,000",
+    why: "Room to grow without stretching: at least two bedrooms, and the most space and features for the price.",
+    pick: p => p.ListPrice <= 400000 && (p.BedroomsTotal || 0) >= 2 && sqft(p) >= 700, sort: (a, b) => appeal(b) - appeal(a) || a.ListPrice - b.ListPrice },
+  { key: "garage", title: "A house with a garage, under $475,000",
+    why: "A detached house, three bedrooms or more, and a garage for Edmonton winters.",
+    pick: p => kind(p) === "house" && p.ListPrice <= 475000 && (p.BedroomsTotal || 0) >= 3 && GARAGE.test(p.PublicRemarks || "") && !NO_GARAGE.test(p.PublicRemarks || ""),
+    sort: (a, b) => (b.YearBuilt || 0) - (a.YearBuilt || 0) || a.ListPrice - b.ListPrice },
+  { key: "helper", title: "Room for a mortgage helper",
+    why: "The listing mentions a suite, a second kitchen or a separate entrance. Rent from part of the home can help with the payment. Always check that a suite is legal and permitted.",
+    pick: p => p.ListPrice <= 650000 && SUITE.test(p.PublicRemarks || ""), sort: (a, b) => a.ListPrice - b.ListPrice },
+  { key: "value", title: "Priced below similar homes",
+    why: "An asking price per square foot at least 15% below similar homes in the same city today.",
+    pick: p => { const g = gapOf(p); return g != null && g >= VALUE_GAP && g <= MAX_GAP; }, sort: (a, b) => gapOf(b) - gapOf(a) },
+  { key: "monthly", title: "The lowest monthly cost",
+    why: "At least two bedrooms and 800 sq ft, sorted by estimated mortgage payment plus any condo fee.",
+    pick: p => (p.BedroomsTotal || 0) >= 2 && sqft(p) >= 800, sort: (a, b) => (payment(a.ListPrice) + feeMonthly(a)) - (payment(b.ListPrice) + feeMonthly(b)) }
+];
+const PER_ROW = 12, usedIds = new Set();
+const featured = COLLECTIONS.map(c => {
+  const homes = eligible.filter(p => clean(p) && !usedIds.has(p.ListingKey) && (p.Media || []).length && c.pick(p)).sort(c.sort).slice(0, PER_ROW);
+  homes.forEach(p => usedIds.add(p.ListingKey));
+  return { ...c, homes };
+});
+console.log("Featured: " + featured.map(c => `${c.key} ${c.homes.length}`).join(", "));
+
+const shown = [...picked.map(x => x.p), ...featured.flatMap(c => c.homes)];
 const offices = await officeNames(shown.map(p => p.ListOfficeKey), bearer);
 
-const listings = picked.map(({ p, tag, gap }) => ({
-  tag,
-  gap: gap != null ? Math.round(gap * 100) : null,
+const record = (p, extra = {}) => ({
+  ...extra,
   id: p.ListingKey,
   mls: p.ListingId || "",
   url: cleanUrl(p.ListingURL),
   price: p.ListPrice,
+  fee: feeMonthly(p) || null,
   address: address(p),
   city: p.City || "",
-  area: p.SubdivisionName || p.CityRegion || "",
+  area: [p.SubdivisionName, p.CityRegion].find(a => a && !/^(none|n\/a|unknown)$/i.test(a.trim())) || "",
   beds: p.BedroomsTotal ?? null,
   baths: (p.BathroomsTotalInteger ?? 0) + (p.BathroomsPartial ? p.BathroomsPartial * 0.5 : 0) || null,
   size: p.LivingArea ? Math.round(p.LivingArea) : null,
@@ -197,17 +259,26 @@ const listings = picked.map(({ p, tag, gap }) => ({
   year: p.YearBuilt || null,
   photos: firstPhoto(p),
   office: offices[p.ListOfficeKey] || "",
-  remarks: (p.PublicRemarks || "").slice(0, 900),
+  remarks: p.PublicRemarks || "",   // shown whole: listing content is never shortened or changed
   lat: p.Latitude ?? null,
   lng: p.Longitude ?? null,
   listed: p.OriginalEntryTimestamp || "",
   updated: p.ModificationTimestamp || ""
-})).filter(l => l.office && l.url);   // never show a listing without its brokerage name
+});
+const ok = l => l.office && l.url;   // never show a listing without its brokerage name
+
+const listings = picked.map(({ p, tag, gap }) => record(p, { tag, gap: gap != null ? Math.round(gap * 100) : null })).filter(ok);
+const collections = featured.map(c => ({
+  key: c.key, title: c.title, why: c.why,
+  homes: c.homes.map(p => { const g = gapOf(p); return record(p, { tag: isNew(p) ? "new" : g != null && g >= VALUE_GAP && g <= MAX_GAP ? "value" : null, gap: g != null ? Math.round(g * 100) : null }); }).filter(ok)
+})).filter(c => c.homes.length >= 3);
 
 if (!listings.length) {
   fail("No listings came back. Nothing was published, so the last good version stays up.");
 }
 
 await mkdir(path.dirname(OUT), { recursive: true });
-await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), count: listings.length, listings }));
+const stamp = new Date().toISOString();
+await writeFile(OUT, JSON.stringify({ updated: stamp, count: listings.length, listings }));
+await writeFile(path.join(path.dirname(OUT), "featured.json"), JSON.stringify({ updated: stamp, rate, years, collections }));
 console.log(`Wrote ${listings.length} listings.`);

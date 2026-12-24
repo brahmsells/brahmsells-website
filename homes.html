@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612231600">
+  <link rel="stylesheet" href="css/site.css?v=202612241040">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -23,10 +23,10 @@
 <header class="head">
   <a class="mark" href="index.html" aria-label="Brahm Sells, LPT Realty, home"><img src="assets/logo-mark.svg" width="46" height="50" alt=""><b>BRAHM SELLS</b><span>LPT Realty</span></a>
   <nav aria-label="Main">
-    <a href="index.html#search">Homes</a>
+    <a class="nav-homes" href="featured.html">Homes for sale</a>
     <a href="index.html#neighbourhoods">Neighbourhoods</a>
     <a href="index.html#services">Services</a>
-    <a href="index.html#plan">Selling and buying</a>
+    <a href="index.html#plan">Buy or sell</a>
     <a href="house.html">The House</a>
     <a href="index.html#guides">Guides</a>
     <a href="notes.html">Market notes</a>
@@ -39,7 +39,9 @@
 <dialog class="menu" aria-label="Menu">
   <button class="menu-open" type="button">Close</button>
   <ul>
-    <li><a href="index.html#search">Homes</a></li>
+    <li><a href="featured.html">Featured homes</a></li>
+    <li><a href="homes.html">New builds and best value</a></li>
+    <li><a href="index.html#search">Home search</a></li>
     <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="index.html#plan">Selling and buying</a></li>
@@ -72,6 +74,7 @@
         <div class="field"><label for="f-max">Price to</label><select id="f-max"><option value="">Any</option></select></div>
         <div class="field"><label for="f-beds">Bedrooms</label><select id="f-beds"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
       </form>
+      <p class="monthly-bar"><button class="toggle-monthly" type="button" data-show-monthly aria-pressed="false"><span class="switch" aria-hidden="true"></span>Show estimated monthly payments</button></p>
       <p class="listing-count" id="count" role="status" aria-live="polite"></p>
 
       <div class="listing-grid" id="grid"></div>
@@ -84,11 +87,14 @@
       <div class="listing-more">
         <p>Not seeing the right one? Most of the best homes are the ones I find for you.</p>
         <a class="button" href="index.html#search">Send me homes</a>
+        <a class="link" href="featured.html">See featured homes for first-time buyers</a>
       </div>
 
       <footer class="listing-legal fine">
         <p id="updated"></p>
+        <p><strong>*Estimated monthly payment</strong> (shown when you turn it on) is added by Brahm Josan, is not part of the listing, and is an example only: the minimum down payment, mortgage default insurance added to the loan, a 4.50% interest rate compounded twice a year and a 30-year amortization. It leaves out property tax, insurance, utilities and, unless shown, condo fees. Not a quote or a pre-approval.</p>
         <p>How homes are chosen: a <strong>new build</strong> was built this year or last, or its listing describes it as new construction. A <strong>best value</strong> home has an asking price per square foot at least 15% below the median of similar homes in the same city (apartment, townhouse or detached house, with the same number of bedrooms) in today's listings, leaving out special sales such as mobile homes on rented land, part interests and court sales. This is a simple price comparison, not an appraisal or an opinion of value; condition, lot, location and other features also affect price.</p>
+        <p><strong>By using this page you accept the <a href="legal.html#listings">terms of use for listings</a>.</strong> This website is operated by Brahm Josan, a salesperson (real estate associate) with LPT Realty, who is a member of The Canadian Real Estate Association (CREA). The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association, who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy.</p>
         <p>Listing data is provided by REALTOR.ca through CREA's Data Distribution Facility (DDF®). It is deemed reliable but is not guaranteed and should be confirmed independently. Each listing shows the brokerage that listed it. Brahm Josan and LPT Realty are not the listing brokerage unless stated.</p>
         <p>The listing content on this website is protected by copyright and other laws, and is intended solely for the private, non-commercial use by individuals. Any other reproduction, distribution or use of the content, in whole or in part, is specifically forbidden. The prohibited uses include commercial use, "screen scraping", "database scraping", and any other activity intended to collect, store, reorganize or manipulate data on the pages produced by or displayed on this website. <a href="legal.html#listings">Terms of use for listings</a>.</p>
         <p>The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA.</p>
@@ -105,6 +111,7 @@
       <h2 id="d-address"></h2>
       <p class="quiet" id="d-facts"></p>
       <p id="d-remarks"></p>
+      <p class="detail-monthly" id="d-monthly"></p>
       <p class="fine" id="d-office"></p>
       <p class="detail-actions">
         <a class="button" id="d-ask" href="index.html#contact">Ask me about this home</a>
@@ -143,6 +150,7 @@
         <p class="quiet">Real estate associate, LPT Realty<br>Greater Edmonton, Alberta</p>
       </div>
       <nav aria-label="Explore"><h2>Explore</h2><ul>
+        <li><a href="featured.html">Featured homes</a></li>
         <li><a href="index.html#search">Search homes</a></li>
         <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
         <li><a href="index.html#plan">Selling and buying</a></li>
@@ -173,7 +181,7 @@
   </div>
 </footer>
 
-<script src="js/homes.js?v=4" defer></script>
+<script src="js/homes.js?v=6" defer></script>
 <script src="js/site.js?v=202612240300" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

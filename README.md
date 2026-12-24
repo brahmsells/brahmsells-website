@@ -140,3 +140,16 @@ Section 20 of css/site.css plus two small additions in index.html:
 - To take listings down at once, delete the DDF_PASSWORD secret and run the workflow.
 - GitHub pauses hourly jobs after 60 days with no changes to the project; if that happens, turn the
   workflow back on under Actions.
+
+## CREA DDF compliance pass (December 24, 2026)
+- CREA Analytics Web Service: js/homes.js sends a "view" event to analytics.crea.ca when a listing
+  opens (DestinationID 68545, per-browser UUID ending in -68545). Required by DDF rule 5(c).
+- Terms of use (legal.html 4.4) hold the four DDF notices (trademarks, liability, operated by a CREA
+  member, copyright); listing pages say "By using this page you accept the terms of use".
+- Photos are shown whole (object-fit: contain, no rounding or overlays) so CREA's watermark is never hidden.
+- Added information (collections, price comparisons, payment estimates) is labelled "Added by Brahm
+  Josan, not part of the listing"; payment estimates show only when the visitor turns on the switch.
+- Public remarks are shown in full. Deleting DDF_PASSWORD publishes the site with no listings.
+- Home page: quick search bar in the hero and "Homes for sale today"; header "Homes for sale".
+- Full audit documentation: the "brahmsells.com: technical and compliance documentation" doc.
+- Still to do: the LPT Realty logo on every page (rule 6(c)).

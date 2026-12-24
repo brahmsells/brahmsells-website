@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Featured Homes for First-Time Buyers in Edmonton | Brahm Josan, LPT Realty</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The most appealing homes for sale in Greater Edmonton for first-time buyers, picked every hour: brand-new builds, a first home under $400,000, houses with a garage, mortgage-helper suites and homes priced below similar ones, each with an estimated monthly payment. Brahm Josan, real estate associate with LPT Realty.">
+  <meta name="theme-color" content="#2b1f17">
+  <link rel="canonical" href="https://brahmsells.com/featured.html">
+  <meta property="og:title" content="Featured homes for first-time buyers in Greater Edmonton">
+  <meta property="og:image" content="https://brahmsells.com/assets/skyline-1600.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=202612241040">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="mark" href="index.html" aria-label="Brahm Sells, LPT Realty, home"><img src="assets/logo-mark.svg" width="46" height="50" alt=""><b>BRAHM SELLS</b><span>LPT Realty</span></a>
+  <nav aria-label="Main">
+    <a class="nav-homes" href="featured.html">Homes for sale</a>
+    <a href="index.html#neighbourhoods">Neighbourhoods</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#plan">Buy or sell</a>
+    <a href="house.html">The House</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="notes.html">Market notes</a>
+    <a href="index.html#about">About</a>
+    <a href="tel:+15879870803">587-987-0803</a>
+  </nav>
+  <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="menu-open" type="button">Close</button>
+  <ul>
+    <li><a href="featured.html">Featured homes</a></li>
+    <li><a href="homes.html">New builds and best value</a></li>
+    <li><a href="index.html#search">Home search</a></li>
+    <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#plan">Selling and buying</a></li>
+    <li><a href="index.html#tools">Calculators</a></li>
+    <li><a href="index.html#value">Home value</a></li>
+    <li><a href="house.html">The House</a></li>
+    <li><a href="index.html#guides">Guides</a></li>
+    <li><a href="notes.html">Market notes</a></li>
+    <li><a href="podcast.html">Podcast</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <div class="actions"><a class="link" href="sms:+15879870803">Text 587-987-0803</a><a class="link" href="index.html#contact">Contact</a></div>
+</dialog>
+
+<main id="main">
+  <!-- FEATURED HOMES: data/featured.json is built every hour by scripts/ddf.mjs
+       from all current DDF listings. js/homes.js draws one row per collection. -->
+  <section class="section room-light homes-page featured-page" aria-labelledby="homes-title">
+    <div class="wrap">
+      <header class="note-head">
+        <p class="kicker">Featured homes</p>
+        <h1 id="homes-title">The homes first-time buyers dream about.</h1>
+        <p class="byline">Picked every hour from every home for sale in Greater Edmonton, with what matters most when you're buying your first: something new, a garage, a suite that helps pay the mortgage, a price below similar homes, and a monthly payment you can actually picture.</p>
+      </header>
+
+      <nav class="collection-jump" id="jump" aria-label="Jump to a collection"></nav>
+      <p class="monthly-bar"><button class="toggle-monthly" type="button" data-show-monthly aria-pressed="false"><span class="switch" aria-hidden="true"></span>Show estimated monthly payments</button></p>
+
+      <ul class="first-facts" aria-label="Good to know as a first-time buyer">
+        <li><b>5% down</b><span>is the minimum on the first $500,000 of the price, and 10% on the part above it.</span></li>
+        <li><b>30 years</b><span>to pay off an insured mortgage is open to first-time buyers and buyers of new builds, for a lower payment.</span></li>
+        <li><b>No GST</b><span>on a new home up to $1 million for eligible first-time buyers, through the federal first-time home buyers' rebate.</span></li>
+        <li><b>$40,000</b><span>can grow tax-free in a First Home Savings Account, and up to $60,000 can come from your RRSP through the Home Buyers' Plan.</span></li>
+      </ul>
+
+      <div id="collections"></div>
+
+      <div class="listing-empty" id="empty" hidden>
+        <p class="pod-title">Today's picks are on their way.</p>
+        <p>The featured homes refresh every hour and will be back shortly. In the meantime, <a class="link" href="index.html#search">tell me what you're looking for</a> and I'll send you matches myself.</p>
+      </div>
+
+      <div class="listing-more">
+        <p>Buying your first home? I'll walk you through every step, from pre-approval to the keys, and after.</p>
+        <a class="button" href="index.html#search">Send me homes like these</a>
+        <a class="link" href="homes.html">See all new builds and best-value homes</a>
+      </div>
+
+      <footer class="listing-legal fine">
+        <p id="updated"></p>
+        <p><strong>*Estimated monthly payment</strong> (shown when you turn it on) is added by Brahm Josan, is not part of the listing, and is an example only, not a quote or a pre-approval: the minimum down payment, mortgage default insurance added to the loan, a 4.50% interest rate compounded twice a year and a 30-year amortization (open to first-time buyers and new builds). It leaves out property tax, home insurance, utilities and, unless shown, condo fees. Your rate and payment depend on your lender and your situation. <a href="index.html#tools">Try your own numbers</a>.</p>
+        <p><strong>How homes are picked:</strong> each collection uses a simple rule on today's listings, and each home appears in one collection only. A <strong>new build</strong> was built this year or last, or its listing describes it as new construction. A garage, a suite, a second kitchen or a separate entrance is shown when the listing mentions it; confirm these, and that any suite is legal and permitted, before you rely on them. <strong>Priced below similar homes</strong> means an asking price per square foot at least 15% below the median of similar homes (same city, type and number of bedrooms) in today's listings; this is a price comparison, not an appraisal or an opinion of value. Special sales such as mobile homes on rented land, part interests and court sales are left out. Tax rebates, account limits and mortgage rules are set by the Government of Canada, have conditions and can change; check your eligibility with your lender, the Canada Revenue Agency or a tax professional.</p>
+        <p><strong>By using this page you accept the <a href="legal.html#listings">terms of use for listings</a>.</strong> This website is operated by Brahm Josan, a salesperson (real estate associate) with LPT Realty, who is a member of The Canadian Real Estate Association (CREA). The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association, who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy.</p>
+        <p>Listing data is provided by REALTOR.ca through CREA's Data Distribution Facility (DDF®). It is deemed reliable but is not guaranteed and should be confirmed independently. Each listing shows the brokerage that listed it. Brahm Josan and LPT Realty are not the listing brokerage unless stated.</p>
+        <p>The listing content on this website is protected by copyright and other laws, and is intended solely for the private, non-commercial use by individuals. Any other reproduction, distribution or use of the content, in whole or in part, is specifically forbidden. The prohibited uses include commercial use, "screen scraping", "database scraping", and any other activity intended to collect, store, reorganize or manipulate data on the pages produced by or displayed on this website. <a href="legal.html#listings">Terms of use for listings</a>.</p>
+        <p>The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA.</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- One home, opened from a card -->
+  <dialog class="listing-dialog room-light" id="detail" aria-labelledby="d-address">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">Close</button></form>
+    <div class="detail-photos" id="d-photos"></div>
+    <div class="detail-body">
+      <p class="detail-price" id="d-price"></p>
+      <h2 id="d-address"></h2>
+      <p class="quiet" id="d-facts"></p>
+      <p id="d-remarks"></p>
+      <p class="detail-monthly" id="d-monthly"></p>
+      <p class="fine" id="d-office"></p>
+      <p class="detail-actions">
+        <a class="button" id="d-ask" href="index.html#contact">Ask me about this home</a>
+        <a class="link realtor-ca" id="d-url" href="#" target="_blank" rel="noopener"><img class="realtor-badge" src="https://www.realtor.ca/images/en-ca/powered_by_realtor.svg" width="125" alt="Powered by REALTOR.ca: view this listing on REALTOR.ca" onerror="this.replaceWith('View on REALTOR.ca')"></a>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- After a few homes: a gentle sign-up -->
+  <dialog class="listing-dialog gate room-light" id="gate" aria-labelledby="g-title">
+    <div class="detail-body">
+      <p class="kicker">Keep looking</p>
+      <h2 id="g-title">Want the homes that aren't on here?</h2>
+      <p>Tell me where to send them. I'll pick out the ones worth your time, including homes that aren't shown here.</p>
+      <form class="form" id="gate-form" data-send="Listings page sign-up" data-done="Thanks. I'll be in touch shortly with homes that fit." novalidate>
+        <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" data-label="Name" type="text" required autocomplete="name" data-need="Add your name."></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" data-label="Email" type="email" autocomplete="email" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
+        <div class="field"><label for="g-phone">Phone</label><input id="g-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
+        <input type="hidden" name="viewed" data-label="Homes viewed" id="g-viewed" value="">
+        <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent fine"><input type="checkbox" name="consent" data-label="Listing alerts consent" value="Yes" required data-need="Tick the box so I'm allowed to send you listings."><span>Yes, Brahm Josan (LPT Realty) may send me listings by email or text. I can stop anytime. <a href="legal.html#privacy">Privacy Policy</a></span></label>
+        <button class="button">Send me homes</button>
+        <p class="status" role="status"></p>
+      </form>
+      <form method="dialog"><button class="link gate-later">Not now, keep browsing</button></form>
+    </div>
+  </dialog>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo.svg" alt="Brahm Sells logo" width="176" height="192" loading="lazy">
+        <p>Brahm Josan</p>
+        <p class="quiet">Real estate associate, LPT Realty<br>Greater Edmonton, Alberta</p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul>
+        <li><a href="featured.html">Featured homes</a></li>
+        <li><a href="index.html#search">Search homes</a></li>
+        <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
+        <li><a href="index.html#plan">Selling and buying</a></li>
+        <li><a href="house.html">The House: home ideas</a></li>
+        <li><a href="index.html#guides">Free guides</a></li>
+        <li><a href="notes.html">Key Notes</a></li>
+        <li><a href="podcast.html">Podcast: Brahm FM</a></li></ul></nav>
+      <nav aria-label="Tools"><h2>Tools</h2><ul>
+        <li><a href="index.html#tools">Mortgage calculator</a></li>
+        <li><a href="index.html#invest">Rental calculator</a></li>
+        <li><a href="index.html#value">Home value</a></li>
+        <li><a href="index.html#value">Sold prices</a></li></ul></nav>
+      <nav aria-label="Follow"><h2>Home tours</h2><ul>
+        <li><a href="https://instagram.com/brahmsells">Instagram</a></li>
+        <li><a href="https://tiktok.com/@brahmsells">TikTok</a></li>
+        <li><a href="https://facebook.com/brahmsells">Facebook</a></li>
+        <li><a href="https://x.com/brahmsells">X</a></li></ul></nav>
+    </div>
+    <div class="foot-legal fine">
+      <p>© 2026 Brahm Josan. Brokerage: LPT Realty</p>
+      <ul>
+        <li><a href="legal.html#terms">Terms of Use</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li>
+        <li><a href="legal.html#listings">Disclaimers</a></li><li><a href="legal.html#accessibility">Accessibility</a></li>
+      </ul>
+      <p>The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by The Canadian Real Estate Association (CREA) and identify the quality of services provided by real estate professionals who are members of CREA. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by CREA and identify real estate professionals who are members of CREA.</p>
+      <p>Listing data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/homes.js?v=6" defer></script>
+<script src="js/site.js?v=202612240300" defer></script>
+<script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

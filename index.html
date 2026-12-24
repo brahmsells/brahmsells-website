@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612231600">
+  <link rel="stylesheet" href="css/site.css?v=202612241040">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -32,10 +32,10 @@
 <header class="head">
   <a class="mark" href="#top" aria-label="Brahm Sells, LPT Realty, home"><img src="assets/logo-mark.svg" width="46" height="50" alt=""><b>BRAHM SELLS</b><span>LPT Realty</span></a>
   <nav aria-label="Main">
-    <a href="#search">Homes</a>
+    <a class="nav-homes" href="featured.html">Homes for sale</a>
     <a href="#neighbourhoods">Neighbourhoods</a>
     <a href="#services">Services</a>
-    <a href="#plan">Selling and buying</a>
+    <a href="#plan">Buy or sell</a>
     <a href="house.html">The House</a>
     <a href="#guides">Guides</a>
     <a href="notes.html">Market notes</a>
@@ -48,7 +48,9 @@
 <dialog class="menu" aria-label="Menu">
   <button class="menu-open" type="button">Close</button>
   <ul>
-    <li><a href="#search">Homes</a></li>
+    <li><a href="featured.html">Featured homes</a></li>
+    <li><a href="homes.html">New builds and best value</a></li>
+    <li><a href="#search">Home search</a></li>
     <li><a href="#neighbourhoods">Neighbourhoods</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#plan">Selling and buying</a></li>
@@ -77,8 +79,29 @@
       <h1>Before the keys.<br> After the keys.<br> Always the same&nbsp;person.</h1></div>
       <div class="hero-foot">
         <p>I'm Brahm Josan, real estate associate with LPT Realty. Buying, selling, investing or moving here, you work with me directly, start to finish.</p>
-        <div class="actions"><a class="button" href="#search">Find a home</a><a class="link" href="#contact">Talk to me</a></div>
+        <div class="actions"><a class="link" href="featured.html">See featured homes</a><a class="link" href="#contact">Talk to me</a></div>
       </div>
+      <!-- QUICK SEARCH: opens homes.html with ?city=&max=&beds=. No sign-up. -->
+      <form class="quick" action="homes.html" method="get" role="search" aria-label="Search homes for sale">
+        <label><span>Where</span><select name="city"><option value="">All of Greater Edmonton</option><option value="Edmonton">Edmonton</option><option value="St. Albert">St. Albert</option><option value="Sherwood Park">Sherwood Park</option><option value="Spruce Grove">Spruce Grove</option><option value="Stony Plain">Stony Plain</option><option value="Leduc">Leduc</option><option value="Beaumont">Beaumont</option><option value="Fort Saskatchewan">Fort Saskatchewan</option></select></label>
+        <label><span>Up to</span><select name="max"><option value="">Any price</option><option value="300000">$300k</option><option value="350000">$350k</option><option value="400000">$400k</option><option value="450000">$450k</option><option value="500000">$500k</option><option value="600000">$600k</option><option value="700000">$700k</option><option value="800000">$800k</option><option value="1000000">$1M</option><option value="1500000">$1.5M</option></select></label>
+        <label><span>Bedrooms</span><select name="beds"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+        <button type="submit">Search homes</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOMES FOR SALE TODAY: one home from each featured collection (data/featured.json). Hidden until loaded. -->
+  <section class="section room-light today" aria-labelledby="today-title" hidden>
+    <div class="wrap">
+      <header class="today-head">
+        <p class="kicker">Live listings</p>
+        <h2 id="today-title">Homes for sale today.</h2>
+        <p>New builds, first homes and standout prices across Greater Edmonton. Updated every hour.</p>
+        <p class="today-links"><a class="chev" href="featured.html">See featured homes</a><a class="chev" href="homes.html">Search all listings</a></p>
+      </header>
+      <div class="today-grid" id="home-strip"></div>
+      <p class="fine today-fine">Listings from REALTOR.ca DDF®. Each home shows its listing brokerage. By using these listings you accept the <a href="legal.html#listings">terms of use for listings</a>. This website is operated by Brahm Josan, a salesperson with LPT Realty and a member of CREA.</p>
     </div>
   </section>
 
@@ -119,7 +142,7 @@
           <p class="fine">I'll review this personally and reply within a few hours with matching homes and any questions. You can reply or text me anytime.</p>
         </div>
         <p class="status wide" role="status"></p>
-        <p class="fine wide idx-link" hidden><a class="link" id="idx-link" href="homes.html">Or browse the newest listings in Greater Edmonton</a></p>
+        <p class="fine wide idx-link" hidden><a class="link" id="idx-link" href="featured.html">Or browse today's featured homes</a></p>
       </form>
       <!-- Place your IDX provider's embed code inside this element -->
       <div class="idx-mount" id="idx-mount"></div>
@@ -488,6 +511,7 @@
         <p class="quiet">Real estate associate, LPT Realty<br>Greater Edmonton, Alberta</p>
       </div>
       <nav aria-label="Explore"><h2>Explore</h2><ul>
+        <li><a href="featured.html">Featured homes</a></li>
         <li><a href="#search">Search homes</a></li>
         <li><a href="#neighbourhoods">Neighbourhoods</a></li>
         <li><a href="#plan">Selling and buying</a></li>
@@ -519,9 +543,10 @@
 </footer>
 
 <nav class="dock" aria-label="Quick contact">
-  <a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a href="#contact">Book a call</a>
+  <a href="featured.html">Homes</a><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a href="#contact">Book a call</a>
 </nav>
 
+<script src="js/homes.js?v=6" defer></script>
 <script src="js/site.js?v=202612240300" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
