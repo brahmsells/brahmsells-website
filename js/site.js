@@ -15,7 +15,13 @@ const SITE = {
   idxUrl: "homes.html",
 
   phone: "+15879870803",
-  email: "brahmsells@gmail.com"
+  email: "brahmsells@gmail.com",
+
+  // Meta (Facebook and Instagram) ads: paste the Pixel ID from Meta Events
+  // Manager, digits only, e.g. "123456789012345". While empty, the site sets
+  // no ad cookies and shows no cookie banner. Once set, the pixel loads only
+  // for visitors who press "Accept" in the banner.
+  metaPixel: ""
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -286,6 +292,7 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     form.reset();
     if (form === contactForm) brief("");
     say(form.dataset.done);
+    adEvent("Lead");
   } catch {
     say("That didn't go through. Try again, or text 587-987-0803.", "error");
   }
@@ -382,3 +389,49 @@ if (short) {
     fillHomes({ min: range[0] || undefined, max: range[1] || undefined, areas: pickAreas().join(", ") });
   });
 }
+
+
+/* Ad cookies (Meta Pixel) --------------------------------------------------------
+   Off until SITE.metaPixel is set. Then a banner asks each visitor once; the pixel
+   loads only after "Accept". It sends page views, and a "Lead" event when a form
+   is sent. It never sends what people type, and no listing details from the
+   REALTOR.ca feed. "Cookie choices" in the footer lets a visitor change their mind. */
+function adEvent(name) { if (window.fbq && consent() === "yes") window.fbq("track", name); }
+function consent() { try { return localStorage.getItem("bsAds"); } catch { return null; } }
+(function ads() {
+  const id = String(SITE.metaPixel || "").replace(/\D/g, "");
+  if (!id) return;
+  const load = () => {
+    if (window.fbq) return;
+    /* Meta's standard pixel loader */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", id);
+    window.fbq("track", "PageView");
+  };
+  const set = v => { try { localStorage.setItem("bsAds", v); } catch {} };
+  function ask() {
+    if (document.querySelector(".cookie-ask")) return;
+    const box = document.createElement("div");
+    box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
+    box.innerHTML = `<p>With your OK, this site uses Meta cookies so I can show you my homes and tips on Facebook and Instagram, and see which ads help. <a href="legal.html#cookies">How cookies are used</a></p>
+      <div class="cookie-actions"><button type="button" class="cookie-no">Decline</button><button type="button" class="cookie-yes">Accept</button></div>`;
+    box.querySelector(".cookie-yes").addEventListener("click", () => { set("yes"); box.remove(); load(); });
+    box.querySelector(".cookie-no").addEventListener("click", () => {
+      const had = consent() === "yes"; set("no"); box.remove();
+      if (had) location.reload();   // stop a pixel that is already running
+    });
+    document.body.append(box);
+    box.querySelector(".cookie-no").focus({ preventScroll: true });
+  }
+  const c = consent();
+  if (c === "yes") load(); else if (c !== "no") ask();
+  // "Cookie choices" in every footer
+  const list = document.querySelector(".foot-legal ul");
+  if (list) {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "cookie-choices"; b.textContent = "Cookie choices";
+    b.addEventListener("click", ask); li.append(b); list.append(li);
+  }
+})();

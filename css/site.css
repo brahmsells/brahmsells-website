@@ -1030,3 +1030,16 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 
 /* Mortgage calculator page */
 .calc-page .note-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* 33. Cookie choices (only when the Meta Pixel is switched on in js/site.js) */
+.cookie-ask { position: fixed; z-index: 60; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(40rem, calc(100% - 2rem));
+  display: flex; align-items: center; gap: 1rem 1.5rem; padding: 1.1rem 1.35rem; background: #1a120c; color: #fbf8f2; border: 1px solid rgba(217, 181, 110, .45);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35); font-size: .9rem; line-height: 1.5; }
+.cookie-ask p { margin: 0; flex: 1; }
+.cookie-ask a { color: #d9b56e; }
+.cookie-actions { display: flex; gap: .6rem; flex: none; }
+.cookie-actions button { all: unset; cursor: pointer; padding: .55rem 1.1rem; border: 1px solid rgba(217, 181, 110, .6); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.cookie-actions .cookie-yes { background: #d9b56e; color: #1f150e; border-color: #d9b56e; }
+.cookie-actions button:focus-visible { outline: 2px solid #fbf8f2; outline-offset: 2px; }
+@media (max-width: 34rem) { .cookie-ask { flex-direction: column; align-items: stretch; } .cookie-actions button { flex: 1; text-align: center; } }
+.cookie-choices { all: unset; cursor: pointer; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
