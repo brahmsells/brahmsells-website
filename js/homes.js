@@ -195,7 +195,7 @@
           const head = el("div", "collection-head");
           const words = el("div");
           const h = el("h2", null, c.title); h.id = `c-${c.key}`;
-          words.append(el("p", "kicker", String(i + 1).padStart(2, "0")), h, el("p", "collection-why", c.why));
+          words.append(h, el("p", "collection-why", c.why));
           const arrows = el("div", "collection-arrows");
           const track = el("div", "collection-track"); track.tabIndex = 0; track.setAttribute("aria-label", c.title);
           [["Previous", -1, "←"], ["Next", 1, "→"]].forEach(([label, dir, sym]) => {

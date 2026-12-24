@@ -947,3 +947,27 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
   .mark span { font-size: clamp(.75rem, 3.3vw, .875rem); padding-left: .5rem; letter-spacing: 0; }
   .mark img { height: 2rem; }
 }
+
+/* 31. Quieter, hand-set finish: plain numbers, no watermark, a hairline search */
+.sides li::before { content: counter(step); font: 400 .95rem/1 var(--sans); letter-spacing: 0; }
+.qs .q::before { content: counter(q) ".  "; letter-spacing: 0; }
+.contact::before { display: none; }
+.quick { display: flex; flex-wrap: wrap; align-items: end; gap: 1.25rem 2rem; max-width: 52rem; padding: 0; border: 0; border-radius: 0; background: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.quick label { flex: 1 1 9rem; margin: 0; padding: 0 0 .5rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.quick label:first-of-type { flex-basis: 14rem; grid-column: auto; }
+.quick label:focus-within { border-bottom-color: var(--gold); }
+.quick span { font-size: .62rem; }
+.quick select { font-size: .95rem; padding-right: 1rem; }
+.quick button { flex: none; grid-column: auto; padding: .45rem 0; border-radius: 0; background: none; color: var(--gold); border-bottom: 1px solid var(--gold);
+  font-size: .76rem; letter-spacing: .2em; text-align: left; }
+.quick button::after { content: "→"; margin-left: .6em; display: inline-block; transition: transform .3s var(--ease); }
+.quick button:hover { background: none; color: var(--bone); border-color: var(--bone); transform: none; }
+.quick button:hover::after { transform: translateX(4px); }
+@media (max-width: 56rem) {
+  .quick { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 1.1rem 1rem; padding: 0; border-radius: 0; }
+  .quick label { border-bottom: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); padding: 0 0 .45rem; }
+  .quick label:first-of-type { grid-column: auto; }
+  .quick select { font-size: .9rem; }
+  .quick button { grid-column: 1 / -1; justify-self: start; text-align: left; padding: .4rem 0; }
+}
