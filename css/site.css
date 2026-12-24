@@ -937,4 +937,4 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .toggle-monthly[aria-pressed="true"] .switch { background: #7a5b26; }
 .toggle-monthly[aria-pressed="true"] .switch::after { transform: translateX(1.1rem); }
 .detail-monthly { font-size: .95rem; padding: .75rem 1rem; border-left: 2px solid #7a5b26; background: rgba(122, 91, 38, .06); }
-.detail-monthly:empty { display: none; }
+.detail-monthly:empty, html:not(.show-monthly) .detail-monthly { display: none; }
