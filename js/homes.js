@@ -255,6 +255,7 @@
     f("d-url").href = l.url;
     const msg = `Hi Brahm, I'm interested in ${l.address}, ${l.city}${l.mls ? ` (MLS® ${l.mls})` : ""}.`;
     f("d-ask").href = `sms:+15879870803?&body=${encodeURIComponent(msg)}`;
+    const book = f("d-book"); if (book) book.href = `account.html?home=${encodeURIComponent(l.id)}#showings`;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     count(l);
   }
@@ -283,6 +284,7 @@
     const reach = [...form.querySelectorAll("[data-oneof]")].some(i => i.value.trim());
     if (form.checkValidity() && reach) {
       store.set("bsJoined", true);
+      store.set("bsProfile", { name: f("g-name").value.trim(), email: f("g-email").value.trim(), phone: f("g-phone").value.trim() });
       setTimeout(() => { gate.close?.(); if (pending) { const l = pending; pending = null; show(l); } }, 1600);
     }
   });
@@ -329,6 +331,13 @@
         if (params.has("sort")) setValue(ui.sort, params.get("sort"));
         if (["type", "baths", "size", "fee", "built", "q", "garage", "suite", "sort"].some(k => params.has(k))) f("more").open = true;
         stamp(d); presets(); savedCount(); render();
+        const want = params.get("home"), home = want && all.find(l => String(l.id) === want);
+        if (home) show(home);
+        f("v-save")?.addEventListener("click", e => {
+          const c = current(), q = new URLSearchParams(c).toString(), list = store.get("bsSearches", []);
+          if (!list.some(x => x.q === q)) { list.unshift({ name: describe(c), q, at: Date.now() }); store.set("bsSearches", list.slice(0, 12)); }
+          e.currentTarget.textContent = "Search saved ✓";
+        });
       })
       .catch(() => { ui.empty.hidden = false; f("filters").hidden = true; ["presets", "alerts"].forEach(id => f(id) && (f(id).hidden = true)); document.querySelector(".listing-bar")?.setAttribute("hidden", ""); });
   } else {

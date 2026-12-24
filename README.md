@@ -202,3 +202,8 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Cookie banner (shows only once a Meta Pixel or Google Ads ID is set): Accept all, Essential only, or Manage choices with switches (Essential and Statistics always on, Advertising off by default). "Cookie choices" in every footer reopens it.
 - After consent, Google and Meta also get audience signals: the kind of page (seller, first-time buyer, home search, calculator), call/text taps and use of the search. Never listing details or form contents.
 - Homes: the first 2 homes open freely; the 3rd asks for a free account (name plus email or phone). Marketing consent is optional. Cards, prices, brokerages and REALTOR.ca links stay visible to everyone.
+
+## My homes profile (December 24, 2026)
+- account.html (noindex): showing availability (tap days and times, sent by email as "Showing availability"), top picks (matched to saved homes, recent views and saved searches), saved homes, saved searches, recently viewed, my details (sent as "Profile update"), privacy and settings (cookie choices, clear my data).
+- Stored in the visitor's browser only. True sign-in across devices needs a login service (for example Supabase or Firebase, free tiers); Brahm creates that account, then it can be connected.
+- Find My Home: "Save this search", "My homes" link; each home's dialog has "Book a showing" (prefills that home).

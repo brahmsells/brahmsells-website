@@ -1125,3 +1125,44 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
   .lp-call span { display: none; }
   .lp-call { font-size: .8rem; }
 }
+
+/* 39. My homes (account.html) */
+.me { padding: clamp(3rem, 7vw, 6rem) 0; }
+.me-head h1 { font: 400 clamp(2.4rem, 5vw, 4rem)/1.08 var(--serif); margin: .5rem 0 .6rem; }
+.me-tabs { display: flex; gap: .5rem; overflow-x: auto; margin: 2rem 0 0; padding-bottom: .25rem; scrollbar-width: none; }
+.me-tabs::-webkit-scrollbar { display: none; }
+.me-tabs a { flex: none; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-size: .85rem; }
+.me-tabs a:hover { border-color: var(--gold); }
+.me-sec { padding: clamp(2.5rem, 5vw, 4rem) 0 0; scroll-margin-top: 6rem; }
+.me-sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; border-top: 1px solid #7a5b26; padding-top: 1.25rem; margin-bottom: 1.5rem; }
+.me-sec-head h2 { font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--serif); margin: 0; }
+.me-sec-head p { margin: 0; color: var(--ash); max-width: 34rem; }
+.me-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.75rem 1.5rem; }
+.me-card { display: grid; gap: .5rem; }
+.me-open { color: inherit; text-decoration: none; display: grid; gap: .25rem; }
+.me-open img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e9dfcf; margin-bottom: .5rem; }
+.me-price { font: 400 1.35rem/1.2 var(--serif); margin: 0; } .me-addr { font-weight: 500; margin: 0; } .me-facts { color: var(--ash); font-size: .9rem; margin: 0; }
+.me-foot { display: flex; justify-content: space-between; gap: 1rem; font-size: .78rem; color: var(--ash); border-top: 1px solid var(--line); padding-top: .5rem; margin: 0; }
+.me-foot a { color: #7a5b26; }
+.me-empty { color: var(--ash); grid-column: 1 / -1; }
+.me-list { list-style: none; padding: 0; margin: 0; }
+.me-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.me-list li a { color: inherit; } .me-list .link { all: unset; cursor: pointer; color: #7a5b26; font-size: .85rem; }
+.me-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.me-links .link { font-size: .95rem; } .me-links button.link { all: unset; cursor: pointer; color: #7a5b26; border-bottom: 1px solid currentColor; }
+.me-links .danger { color: #9a3b2a !important; }
+/* Showing availability: tap the days and times */
+.show-form { gap: 1.75rem; }
+.days, .times { border: 0; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.days { grid-template-columns: repeat(7, minmax(0, 1fr)); } .times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.days legend, .times legend { margin-bottom: .75rem; grid-column: 1 / -1; }
+.day input, .time input { position: absolute; opacity: 0; pointer-events: none; }
+.day span, .time span { display: grid; place-items: center; gap: .2rem; padding: 1.1rem .4rem; border: 1px solid rgba(43, 31, 23, .22); border-radius: 1rem; cursor: pointer; text-align: center; background: #fbf8f2;
+  transition: background .25s, border-color .25s, color .25s, transform .2s var(--ease); user-select: none; }
+.day b { font: 400 1.35rem/1 var(--serif); } .day i { font-style: normal; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
+.time span { font-size: .95rem; } .time small { font-size: .75rem; color: var(--ash); }
+.day:hover span, .time:hover span { border-color: #7a5b26; }
+.day input:checked + span, .time input:checked + span { background: #2b1f17; border-color: #2b1f17; color: #f3e9d8; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(43, 31, 23, .18); }
+.day input:checked + span i, .time input:checked + span small { color: #d9b56e; }
+.day input:focus-visible + span, .time input:focus-visible + span { outline: 2px solid #7a5b26; outline-offset: 3px; }
+@media (max-width: 40rem) { .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .day i { display: none; } }

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612241530">
+  <link rel="stylesheet" href="css/site.css?v=202612241600">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -43,6 +43,7 @@
   <ul>
     <li><a href="featured.html">Featured homes</a></li>
     <li><a href="homes.html">Find My Home</a></li>
+    <li><a href="account.html">My homes</a></li>
     <li><a href="index.html#search">Home search</a></li>
     <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
     <li><a href="index.html#services">Services</a></li>
@@ -96,7 +97,9 @@
       <div class="listing-bar">
         <p class="listing-count" id="count" role="status" aria-live="polite"></p>
         <div class="listing-views">
+          <button class="view" type="button" id="v-save">Save this search</button>
           <button class="view" type="button" id="v-saved" aria-pressed="false">Saved <span id="saved-n">0</span></button>
+          <a class="view" href="account.html">My homes</a>
           <button class="view" type="button" id="v-list" aria-pressed="true">List</button>
           <button class="view" type="button" id="v-map" aria-pressed="false">Map</button>
           <button class="view" type="button" data-show-monthly aria-pressed="false">Brahm's estimates</button>
@@ -160,7 +163,8 @@
       <p class="detail-monthly" id="d-monthly"></p>
       <p class="fine" id="d-office"></p>
       <p class="detail-actions">
-        <a class="button" id="d-ask" href="index.html#contact">Ask me about this home</a>
+        <a class="button" id="d-book" href="account.html#showings">Book a showing</a>
+        <a class="link" id="d-ask" href="index.html#contact">Ask me about this home</a>
         <a class="link realtor-ca" id="d-url" href="#" target="_blank" rel="noopener"><img class="realtor-badge" src="https://www.realtor.ca/images/en-ca/powered_by_realtor.svg" width="125" alt="Powered by REALTOR.ca: view this listing on REALTOR.ca" onerror="this.replaceWith('View on REALTOR.ca')"></a>
       </p>
     </div>
@@ -228,7 +232,7 @@
   </div>
 </footer>
 
-<script src="js/homes.js?v=10" defer></script>
+<script src="js/homes.js?v=11" defer></script>
 <script src="js/site.js?v=202612241530" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
