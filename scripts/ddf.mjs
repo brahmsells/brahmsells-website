@@ -24,7 +24,9 @@ const CITIES = [
 //  - New builds: built this year or last, or described as new construction.
 //  - Best value: price per square foot at least VALUE_GAP below the median for
 //    similar homes (same city, condo or house, same bedroom count) in the feed.
-const KEEP_NEW = 150, KEEP_VALUE = 150, VALUE_GAP = 0.15, MIN_GROUP = 8;
+const KEEP_NEW = 150, KEEP_VALUE = 150, VALUE_GAP = 0.15, MAX_GAP = 0.45, MIN_PRICE = 150000, MIN_GROUP = 8;
+// Special sales that only look cheap: mobile homes on rented land, part interests, court sales.
+const SPECIAL = /\b(mobile home|manufactured home|modular home|pad rent|lot rent|site rent|land lease|leased land|judicial sale|court ordered|1\/2 interest|half interest|50% interest|undivided interest|fractional|co-?op(erative)? (unit|share)|life lease|rent to own)\b/i;
 // Safety limit on how many records one run reads.
 const MAX_READ = 10000;
 
@@ -138,7 +140,7 @@ if (!rows.length) {
 }
 
 const thisYear = new Date().getFullYear();
-const NEW_WORDS = /\b(new construction|newly built|brand[- ]new (home|build|house|townhouse|condo|duplex)|new build|never (been )?lived in|show ?home|builder'?s? warranty|new home warranty|to be built|under construction|pre-?construction)\b/i;
+const NEW_WORDS = /\b(new construction|newly built|brand[- ]new (home|build|house|townhouse|condo|duplex)|new build|never (been )?lived in|builder'?s? warranty|new home warranty|to be built|under construction|pre-?construction)\b/i;
 const sqft = p => !p.LivingArea ? 0 : (/met|m2|m²/i.test(p.LivingAreaUnits || "") ? p.LivingArea * 10.7639 : p.LivingArea);
 const kind = p => (p.UnitNumber || /^#|\bunit\b/i.test(p.UnparsedAddress || "")) ? "condo" : "house";
 const group = p => `${p.City}|${kind(p)}|${Math.min(p.BedroomsTotal ?? 0, 4)}`;
@@ -160,7 +162,8 @@ const gapOf = p => { const m = medians[group(p)], a = sqft(p); return m && a >= 
 const newBuilds = eligible.filter(isNew).slice(0, KEEP_NEW).map(p => ({ p, tag: "new" }));
 const newIds = new Set(newBuilds.map(x => x.p.ListingKey));
 const values = eligible.filter(p => !newIds.has(p.ListingKey))
-  .map(p => ({ p, gap: gapOf(p) })).filter(x => x.gap != null && x.gap >= VALUE_GAP)
+  .filter(p => p.ListPrice >= MIN_PRICE && !SPECIAL.test(p.PublicRemarks || ""))
+  .map(p => ({ p, gap: gapOf(p) })).filter(x => x.gap != null && x.gap >= VALUE_GAP && x.gap <= MAX_GAP)
   .sort((a, b) => b.gap - a.gap).slice(0, KEEP_VALUE).map(x => ({ p: x.p, tag: "value", gap: x.gap }));
 const picked = [...newBuilds, ...values];
 console.log(`New builds: ${newBuilds.length}. Best value: ${values.length}.`);
