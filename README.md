@@ -61,11 +61,12 @@ Homes and interiors are illustrative, not listings. Replace with your own shoots
 | doorway (fetched at publish) | Franco Debartolo | w4NlzF8N8-8 |
 | lounge, lounge-1200 (fetched at publish) | Franco Debartolo | AEXgOReTzoM |
 | living-1600 (fetched at publish) | Franco Debartolo | Q07PAFaPkB0 |
-| garden (fetched at publish) | João Emanuel | 3dSyKfncVu4 |
+| garden (fetched at publish) | Yael Yañez | Uuz7lCQWpyo |
 
 Each photo page is unsplash.com/photos/<ID> and says "Free to use under the Unsplash License".
 Photos marked "fetched at publish" are not stored here: .github/workflows/publish.yml downloads them
-from images.unsplash.com into the published site at the sizes the pages use.
+from images.unsplash.com into the published site at the sizes the pages use, with one warm, moody
+colour grade (the MOOD settings in the workflow) so the real photos match the site.
 
 The river line is traced from OpenStreetMap (ODbL). Keep the credit under the map.
 

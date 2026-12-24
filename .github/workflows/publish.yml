@@ -38,18 +38,21 @@ jobs:
       - name: Add licensed photos (Unsplash License; credits in README.md)
         run: |
           set -e
+          # Real photographs, given one warm, moody grade so they match the site
+          MOOD="exp=-20&con=32&sat=-12&sepia=18&shad=-40&vib=15"
+          DUSK="con=15&sepia=10&vib=10"
           get() {
-            curl -fsSL --retry 3 "https://images.unsplash.com/$1?w=$2&h=$3&fit=crop&q=80&fm=jpg" -o "_site/assets/$4"
+            curl -fsSL --retry 3 "https://images.unsplash.com/$1?w=$2&h=$3&fit=crop&q=82&fm=jpg&$5" -o "_site/assets/$4"
             test "$(stat -c%s "_site/assets/$4")" -gt 20000
           }
-          get photo-1778731660303-1fa5ede75477 1200 1500 closet.jpg
-          get photo-1778731525538-3bbeaac46ece 1200 1500 living-portrait.jpg
-          get photo-1778731525276-3d026f4ad45d 1200 1500 sofa.jpg
-          get photo-1778731660340-301b17d36c76 1200 1500 doorway.jpg
-          get photo-1779361525614-2daa01ed2607 1200 1500 garden.jpg
-          get photo-1759238136854-a43787126db7 2400 1600 lounge.jpg
-          get photo-1759238136854-a43787126db7 1200 800 lounge-1200.jpg
-          get photo-1773867567782-c247a9fe469c 1600 900 living-1600.jpg
+          get photo-1778731660303-1fa5ede75477 1200 1500 closet.jpg "$MOOD"
+          get photo-1778731525538-3bbeaac46ece 1200 1500 living-portrait.jpg "$MOOD"
+          get photo-1778731525276-3d026f4ad45d 1200 1500 sofa.jpg "$MOOD"
+          get photo-1778731660340-301b17d36c76 1200 1500 doorway.jpg "$MOOD"
+          get photo-1579197647896-90e794118293 1200 1500 garden.jpg "$DUSK"
+          get photo-1759238136854-a43787126db7 2400 1600 lounge.jpg "$MOOD"
+          get photo-1759238136854-a43787126db7 1200 800 lounge-1200.jpg "$MOOD"
+          get photo-1773867567782-c247a9fe469c 1600 900 living-1600.jpg "$MOOD"
       - name: Add current listings
         env:
           DDF_USERNAME: ${{ secrets.DDF_USERNAME }}
