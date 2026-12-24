@@ -142,7 +142,13 @@ if (!rows.length) {
 const thisYear = new Date().getFullYear();
 const NEW_WORDS = /\b(new construction|newly built|brand[- ]new (home|build|house|townhouse|condo|duplex)|new build|never (been )?lived in|builder'?s? warranty|new home warranty|to be built|under construction|pre-?construction)\b/i;
 const sqft = p => !p.LivingArea ? 0 : (/met|m2|m²/i.test(p.LivingAreaUnits || "") ? p.LivingArea * 10.7639 : p.LivingArea);
-const kind = p => (p.UnitNumber || /^#|\bunit\b/i.test(p.UnparsedAddress || "")) ? "condo" : "house";
+// Compare like with like: apartments, attached homes (townhouses, duplexes) and detached houses.
+const kind = p => {
+  const text = `${p.UnparsedAddress || ""} ${p.PublicRemarks || ""}`;
+  if (p.UnitNumber || /^#/.test(p.UnparsedAddress || "") || /\b(apartment|condo(minium)? unit|suite in (a|the) building)\b/i.test(text)) return "condo";
+  if (/\b(town ?house|town ?home|row ?house|half[- ]duplex|duplex|attached home|villa)\b/i.test(text)) return "attached";
+  return "house";
+};
 const group = p => `${p.City}|${kind(p)}|${Math.min(p.BedroomsTotal ?? 0, 4)}`;
 
 const eligible = rows

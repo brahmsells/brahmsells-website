@@ -8,7 +8,7 @@ const SITE = {
   // (Formspree, Basin, Follow Up Boss via Zapier, and so on).
   // While this is empty, a finished form offers text, WhatsApp or email,
   // each with the message already written.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xeakrwbl",
 
   // Your live IDX results page. When set, the search sentence sends visitors
   // there with ?type=&area=&max= added. While empty, it becomes a request to you.
