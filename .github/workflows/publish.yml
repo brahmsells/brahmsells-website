@@ -53,6 +53,16 @@ jobs:
           get photo-1759238136854-a43787126db7 2400 1600 lounge.jpg "$MOOD"
           get photo-1759238136854-a43787126db7 1200 800 lounge-1200.jpg "$MOOD"
           get photo-1773867567782-c247a9fe469c 1600 900 living-1600.jpg "$MOOD"
+      - name: Add the LPT Realty logo (brokerage logo on every page, CREA DDF rule 6(c))
+        run: |
+          # Official logo from LPT Realty's own agent newsletter. If it can't be fetched,
+          # the footer shows the words "LPT Realty" instead, and publishing carries on.
+          if curl -fsSL --retry 3 "https://mcusercontent.com/d881112715afe7a2f636c31bf/images/de856061-68d6-a2e7-32fa-df00f24a6aef.png" -o /tmp/lpt.png \
+             && [ "$(stat -c%s /tmp/lpt.png)" -gt 5000 ]; then
+            if command -v convert >/dev/null; then convert /tmp/lpt.png -resize 640x _site/assets/lpt-realty-logo.png; else cp /tmp/lpt.png _site/assets/lpt-realty-logo.png; fi
+          else
+            echo "::warning::LPT Realty logo could not be fetched; the footer shows the brokerage name in words."
+          fi
       - name: Add current listings
         env:
           DDF_USERNAME: ${{ secrets.DDF_USERNAME }}
