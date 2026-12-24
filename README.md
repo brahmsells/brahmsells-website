@@ -175,3 +175,8 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Home alerts arrive by email through Formspree with the search in words and its link. Brahm sends the matching homes himself; nothing is sent automatically.
 - scripts/ddf.mjs adds kind (house, attached, condo), garage and suite to each listing.
 - mortgage-calculator.html: the calculator on its own page; "See homes around this price" opens Find My Home at that price.
+
+## Home value page (December 24, 2026)
+- home-value.html: detailed seller form (address, community, type, beds, baths, size, condition, garage/basement/suite, timeline, listed-with-a-brokerage note, contact, optional market-updates consent). Arrives by email through Formspree as "Home value request (detailed)".
+- The page promises a reply "usually within one business day". Change that line in home-value.html if it doesn't suit.
+- Linked from the menu, every footer (Tools > Home value) and the home page's value section.

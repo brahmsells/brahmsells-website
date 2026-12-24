@@ -435,3 +435,11 @@ function consent() { try { return localStorage.getItem("bsAds"); } catch { retur
     b.addEventListener("click", ask); li.append(b); list.append(li);
   }
 })();
+
+/* Home value page: a note for sellers who are already listed with a brokerage */
+(function () {
+  const listed = document.getElementById("hv-listed"), note = document.getElementById("hv-listed-note");
+  if (!listed || !note) return;
+  const show = () => { note.hidden = listed.value !== "Yes"; };
+  listed.addEventListener("change", show); show();
+})();
