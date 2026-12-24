@@ -1,0 +1,59 @@
+# Publishes brahmsells.com, with current DDF listings built in.
+# Listings go straight into the published site and are never committed here.
+name: Publish site and listings
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 6 hours, so one failed run still leaves time inside CREA's 24-hour limit
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build
+        run: node tools/ddf/build.mjs
+        env:
+          DDF_USERNAME: ${{ secrets.DDF_USERNAME }}
+          DDF_PASSWORD: ${{ secrets.DDF_PASSWORD }}
+          DDF_DESTINATION_ID: ${{ vars.DDF_DESTINATION_ID }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      actions: write # only to delete the build bundle below
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Delete the build bundle, so listings can't be downloaded in bulk
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].id' |
+            while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done

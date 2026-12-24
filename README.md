@@ -117,3 +117,10 @@ Section 20 of css/site.css plus two small additions in index.html:
 - When episodes are published, replace the commented block in podcast.html with the podcast host's
   player embed (or an <audio> tag) and list episodes newest first.
 - Linked from the phone menu, every footer and the Key Notes page.
+
+## Homes for sale (REALTOR.ca DDF®)
+- `.github/workflows/publish.yml` publishes the site on every push and every 6 hours, with current listings built in. Listings are never committed here.
+- Needs: secrets `DDF_USERNAME` and `DDF_PASSWORD`, variable `DDF_DESTINATION_ID`, `assets/lpt-realty-logo.svg` (or .png, .jpg), the three notices in `tools/ddf/crea-terms.txt`, and Settings > Pages > Source set to "GitHub Actions".
+- Until all of those are in place, the site publishes normally without listings.
+- Listings hide themselves once they are 24 hours old. GitHub pauses scheduled jobs after 60 days without repository activity; if that happens, turn the workflow back on under Actions.
+- To take listings down at once, delete either secret and run the workflow.

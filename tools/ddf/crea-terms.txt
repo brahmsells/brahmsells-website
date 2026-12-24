@@ -1,0 +1,16 @@
+# CREA requires three notices, word for word, before visitors see listings.
+# Open the DDF Policy and Rules (June 2026), rule 6(d)(i):
+# https://us.v-cdn.net/6029909/uploads/WCDHHJMCZ480/ddf-28r-29-policy-and-rules-june-2026-eng.pdf
+# Replace each PASTE HERE line with the matching notice. Listings stay off until all three are in.
+
+[TRADEMARKS]
+# Rule 6(d)(i)(a)
+PASTE HERE
+
+[LIABILITY]
+# Rule 6(d)(i)(b)
+PASTE HERE
+
+[COPYRIGHT]
+# Rule 6(d)(i)(d)
+PASTE HERE
