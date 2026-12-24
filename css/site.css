@@ -1070,3 +1070,14 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .form .ready { display: grid; gap: .9rem; padding: 1.25rem 1.4rem; border: 1px solid var(--gold); }
 .form .ready:focus { outline: none; }
 .form .ready .button { justify-self: start; }
+
+/* 37. What working with Brahm is / is not (index.html, after About) */
+.working { background: var(--charcoal); }
+.working-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3.5rem clamp(3rem, 8vw, 9rem); border-top: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); padding-top: clamp(3rem, 6vw, 4.5rem); }
+.working h2 { margin-bottom: 1.75rem; }
+.working-is p { font-size: 1.1875rem; line-height: 1.75; color: color-mix(in srgb, var(--bone) 90%, transparent); max-width: 38rem; margin: 0 0 1.4rem; }
+.working-not ul { list-style: none; margin: 0; padding: 0; }
+.working-not li { position: relative; padding: 1.1rem 0 1.1rem 2rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.6; color: var(--ash); }
+.working-not li:first-child { border-top: 1px solid var(--line); }
+.working-not li::before { content: ""; position: absolute; left: 0; top: 1.95rem; width: .9rem; height: 1px; background: var(--gold); }
+@media (max-width: 56rem) { .working-grid { grid-template-columns: minmax(0, 1fr); } }
