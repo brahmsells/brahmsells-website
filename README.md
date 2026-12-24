@@ -89,3 +89,14 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Hero: removed the scroll cue; the gold rule over the introduction already leads the eye. The small label above the headline now reads "Brahm Josan · LPT Realty" instead of repeating "Edmonton".
 - Phone bar: also steps aside over the footer, so the legal text ends cleanly.
 - Images: lazy images decode off the main thread (decoding="async"). The JPEGs were already well compressed, so they are unchanged.
+
+## Finishing within the brown and cream design (December 23, 2026)
+
+- Hero: Edmonton at night (skyline and Walterdale Bridge) instead of a stock living room,
+  so the first screen is local and personal. Files: assets/skyline.jpg, skyline-1600.jpg, skyline-mobile.jpg.
+- Calls to action: thin gold lines (deep gold on cream) that fill on hover, in place of the
+  brushed-gold and solid-brown blocks.
+- Stock interiors carry class="stock" and share one quiet colour grade. To replace a photo,
+  drop your own file in assets/ under the same name (or change the src) and remove class="stock".
+- Ready for content: a commented slot for your story in the About section, and a commented-out
+  "In their words" section (styled, section 23 of css/site.css) for real client reviews.

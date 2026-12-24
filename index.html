@@ -11,10 +11,10 @@
   <meta property="og:url" content="https://brahmsells.com/">
   <meta property="og:title" content="Brahm Josan | Edmonton Real Estate | LPT Realty">
   <meta property="og:description" content="Edmonton's middle market, handled like the top of it.">
-  <meta property="og:image" content="https://brahmsells.com/assets/living-1600.jpg">
+  <meta property="og:image" content="https://brahmsells.com/assets/skyline-1600.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="assets/living-mobile.jpg" media="(max-width: 56rem)">
-  <link rel="preload" as="image" imagesrcset="assets/living-1600.jpg 1600w, assets/living.jpg 3000w" imagesizes="100vw" media="(min-width: 56.01rem)">
+  <link rel="preload" as="image" href="assets/skyline-mobile.jpg" media="(max-width: 56rem)">
+  <link rel="preload" as="image" imagesrcset="assets/skyline-1600.jpg 1600w, assets/skyline.jpg 2400w" imagesizes="100vw" media="(min-width: 56.01rem)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
@@ -65,8 +65,9 @@
   <!-- HERO -->
   <section class="hero" aria-label="Introduction">
     <picture>
-      <source media="(max-width: 56rem)" srcset="assets/living-mobile.jpg">
-      <img src="assets/living-1600.jpg" srcset="assets/living-1600.jpg 1600w, assets/living.jpg 3000w" sizes="100vw" width="3000" height="1688" alt="A living room in warm beige, brown and gold, with a chandelier over a curved sofa" fetchpriority="high">
+      <source media="(max-width: 56rem)" srcset="assets/skyline-mobile.jpg">
+      <!-- HERO PHOTO: Edmonton, not a stock interior. Swap for your own night shot of the city when you have one (same three files). -->
+      <img src="assets/skyline-1600.jpg" srcset="assets/skyline-1600.jpg 1600w, assets/skyline.jpg 2400w" sizes="100vw" width="2400" height="1170" alt="Downtown Edmonton at night, with the Walterdale Bridge lit over the river valley" fetchpriority="high">
     </picture>
     <div class="wrap hero-words">
       <div class="hero-top">
@@ -127,6 +128,8 @@
       <h2>You'll always have me, not an assistant.</h2>
       <p>I work in Edmonton's middle market: the first home, the next size up, the next size down, the first rental. These are the homes most people here actually buy and sell, and they deserve the same care as the most expensive house in the city.</p>
       <p>The brand is my own. The brokerage behind it is LPT Realty. The person who answers your first message is the one who walks through the homes with you, writes the offer and handles every condition through to keys.</p>
+      <!-- YOUR STORY: add one or two paragraphs here when ready (why real estate, why Edmonton,
+           one client moment). Use plain <p> tags; the styles are already in place. -->
       <dl class="facts">
         <div><dt>Licensed by</dt><dd>Real Estate Council of Alberta</dd></div>
         <div><dt>Brokerage</dt><dd>LPT Realty</dd></div>
@@ -135,6 +138,19 @@
       <p class="actions"><a class="link" href="#contact">Book a call</a></p>
     </div>
   </section>
+
+  <!-- CLIENT WORDS: ready for real reviews in clients' own words (never written for them).
+       To switch on, remove the comment markers around this section and replace the text.
+  <section class="section words-of-clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 id="clients-title" class="reveal">In their words.</h2>
+      <figure class="reveal">
+        <blockquote><p>The client's own words go here.</p></blockquote>
+        <figcaption>First name, neighbourhood, bought or sold, year</figcaption>
+      </figure>
+    </div>
+  </section>
+  -->
 
   <!-- BACKGROUND: kept general on purpose. No bank name, role, dates or lending claims. -->
   <section class="residence room-light" id="background">
@@ -148,7 +164,7 @@
       </ul>
       <p class="fine">I'm a real estate associate, not a mortgage broker or lender. For financing, I can introduce you to a licensed mortgage professional.</p>
     </div>
-    <figure><img decoding="async" src="assets/sofa.jpg" width="1200" height="1500" alt="A beige sofa with a polished copper end panel" loading="lazy"></figure>
+    <figure><img class="stock" decoding="async" src="assets/sofa.jpg" width="1200" height="1500" alt="A beige sofa with a polished copper end panel" loading="lazy"></figure>
   </section>
 
   <!-- THE HOUSE: teaser for house.html -->
@@ -159,11 +175,11 @@
         <p class="reveal">Ideas for the home you already have: how to make it look better, work better, and where to spend before you sell.</p>
       </div>
       <ul class="doors" tabindex="0" aria-label="Rooms">
-        <li><a href="house.html#luxury"><img src="assets/living-portrait.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Make it look luxurious</strong></a></li>
-        <li><a href="house.html#lively"><img src="assets/sofa.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Make it feel alive</strong></a></li>
-        <li><a href="house.html#organize"><img src="assets/closet.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Get it organized</strong></a></li>
-        <li><a href="house.html#backyard"><img src="assets/garden.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Open up the backyard</strong></a></li>
-        <li><a href="house.html#value"><img src="assets/kitchen.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Spend where it counts</strong></a></li>
+        <li><a href="house.html#luxury"><img class="stock" src="assets/living-portrait.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Make it look luxurious</strong></a></li>
+        <li><a href="house.html#lively"><img class="stock" src="assets/sofa.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Make it feel alive</strong></a></li>
+        <li><a href="house.html#organize"><img class="stock" src="assets/closet.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Get it organized</strong></a></li>
+        <li><a href="house.html#backyard"><img class="stock" src="assets/garden.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Open up the backyard</strong></a></li>
+        <li><a href="house.html#value"><img class="stock" src="assets/kitchen.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async"><strong>Spend where it counts</strong></a></li>
       </ul>
       <p><a class="button" href="house.html">Walk through the house</a></p>
     </div>
@@ -241,16 +257,16 @@
         <a class="link" href="#contact" data-brief="Requesting a private consult.">Request a private consult</a>
       </div>
       <div class="frame" aria-hidden="true">
-        <img class="on" src="assets/doorway.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
-        <img src="assets/kitchen.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
-        <img src="assets/hearth.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
+        <img class="on stock" src="assets/doorway.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
+        <img class="stock" src="assets/kitchen.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
+        <img class="stock" src="assets/hearth.jpg" width="1200" height="1500" alt="" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
 
   <!-- SELLING AND BUYING -->
   <section class="table" id="plan">
-    <img decoding="async" src="assets/lounge-1200.jpg" srcset="assets/lounge-1200.jpg 1200w, assets/lounge.jpg 2400w" sizes="(max-width: 56rem) 160vw, 100vw" width="2400" height="1600" alt="A lounge with walnut panelling, a beige sofa and a marble fireplace wall" loading="lazy">
+    <img class="stock" decoding="async" src="assets/lounge-1200.jpg" srcset="assets/lounge-1200.jpg 1200w, assets/lounge.jpg 2400w" sizes="(max-width: 56rem) 160vw, 100vw" width="2400" height="1600" alt="A lounge with walnut panelling, a beige sofa and a marble fireplace wall" loading="lazy">
     <div class="wrap plan">
       <h2 class="reveal">A clear plan, whichever side you're on.</h2>
       <div class="sides">
