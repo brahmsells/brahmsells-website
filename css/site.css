@@ -676,3 +676,32 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; border-color: rgba(179
   .tour figure img { position: static; height: auto; aspect-ratio: 1; }
   .tour .words { padding: 3.5rem var(--gutter) var(--section); }
 }
+
+/* 23 Finishing within the brown and cream rooms -----------------------------
+   Calls to action become thin lines, stock interiors share one quiet grade,
+   and a style waits for real client words. */
+
+/* Calls to action: a hairline frame; the fill sweeps in only on hover or focus.
+   Gold line on brown, deep-gold line on cream. */
+.button { color: var(--bone); border: 1px solid var(--gold); padding: 1.25rem 2.6rem; font-weight: 500;
+  background: linear-gradient(var(--gold), var(--gold)) 0 0 / 0 100% no-repeat; }
+.button:focus-visible { background-size: 100% 100%; color: var(--ink); }
+@media (hover: hover) { .button:hover { background-size: 100% 100%; color: var(--ink); } }
+.room-light .button { color: #2b1f17; border-color: #7a5b26; background-image: linear-gradient(#2b1f17, #2b1f17); }
+.room-light .button:hover, .room-light .button:focus-visible { color: #fbf8f2; }
+
+/* Temporary stock interiors (class="stock"): slightly quieter colour and
+   contrast so they sit with the Edmonton photography. Remove the class from a
+   photo once it is replaced with your own. */
+img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
+.doors img.stock { filter: saturate(.84) contrast(1.03) brightness(.84); }
+@media (hover: hover) { .doors a:hover img.stock { filter: saturate(.95) contrast(1.03) brightness(1); } }
+
+/* Hero over the night skyline: frame the towers and the bridge */
+.hero picture img { object-position: 12% 62%; }
+@media (max-width: 56rem) { .hero picture img { object-position: 50% 78%; } }
+
+/* Client words, for when real reviews arrive (section is commented out in index.html) */
+.words-of-clients figure { max-width: 40em; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding-top: 2rem; border-top: 1px solid var(--line); }
+.words-of-clients blockquote p { font: 400 clamp(1.5rem, 2.4vw, 2.2rem)/1.45 var(--serif); letter-spacing: .01em; }
+.words-of-clients figcaption { margin-top: 1.25rem; color: var(--ash); font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; }
