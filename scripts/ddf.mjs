@@ -20,10 +20,13 @@ const CITIES = [
   "Edmonton", "St. Albert", "Sherwood Park", "Strathcona County", "Spruce Grove",
   "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"
 ];
-// How many of the newest listings the site shows (Brahm finds the rest).
-const KEEP = 300;
+// The site shows only two kinds of homes (Brahm finds the rest):
+//  - New builds: built this year or last, or described as new construction.
+//  - Best value: price per square foot at least VALUE_GAP below the median for
+//    similar homes (same city, condo or house, same bedroom count) in the feed.
+const KEEP_NEW = 150, KEEP_VALUE = 150, VALUE_GAP = 0.15, MIN_GROUP = 8;
 // Safety limit on how many records one run reads.
-const MAX_READ = 4000;
+const MAX_READ = 10000;
 
 const OUT = new URL("../data/listings.json", import.meta.url);
 
@@ -134,15 +137,40 @@ if (!rows.length) {
   } catch (e) { console.log("Sample check failed:", e.message); }
 }
 
-const shown = rows
+const thisYear = new Date().getFullYear();
+const NEW_WORDS = /\b(new construction|newly built|brand[- ]new (home|build|house|townhouse|condo|duplex)|new build|never (been )?lived in|show ?home|builder'?s? warranty|new home warranty|to be built|under construction|pre-?construction)\b/i;
+const sqft = p => !p.LivingArea ? 0 : (/met|m2|m²/i.test(p.LivingAreaUnits || "") ? p.LivingArea * 10.7639 : p.LivingArea);
+const kind = p => (p.UnitNumber || /^#|\bunit\b/i.test(p.UnparsedAddress || "")) ? "condo" : "house";
+const group = p => `${p.City}|${kind(p)}|${Math.min(p.BedroomsTotal ?? 0, 4)}`;
+
+const eligible = rows
   .filter(p => p.InternetEntireListingDisplayYN !== false)
   .filter(p => !p.StandardStatus || /active/i.test(p.StandardStatus))
-  .filter(p => p.ListPrice > 0 && p.ListingURL)
-  .slice(0, KEEP);
+  .filter(p => p.ListPrice > 0 && p.ListingURL);
+
+// Median price per square foot for each group of similar homes
+const per = {};
+eligible.forEach(p => { const a = sqft(p); if (a >= 400) (per[group(p)] ||= []).push(p.ListPrice / a); });
+const median = arr => { const v = [...arr].sort((a, b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const medians = Object.fromEntries(Object.entries(per).filter(([, v]) => v.length >= MIN_GROUP).map(([k, v]) => [k, median(v)]));
+
+const isNew = p => (p.YearBuilt && p.YearBuilt >= thisYear - 1) || NEW_WORDS.test(p.PublicRemarks || "");
+const gapOf = p => { const m = medians[group(p)], a = sqft(p); return m && a >= 400 ? 1 - (p.ListPrice / a) / m : null; };
+
+const newBuilds = eligible.filter(isNew).slice(0, KEEP_NEW).map(p => ({ p, tag: "new" }));
+const newIds = new Set(newBuilds.map(x => x.p.ListingKey));
+const values = eligible.filter(p => !newIds.has(p.ListingKey))
+  .map(p => ({ p, gap: gapOf(p) })).filter(x => x.gap != null && x.gap >= VALUE_GAP)
+  .sort((a, b) => b.gap - a.gap).slice(0, KEEP_VALUE).map(x => ({ p: x.p, tag: "value", gap: x.gap }));
+const picked = [...newBuilds, ...values];
+console.log(`New builds: ${newBuilds.length}. Best value: ${values.length}.`);
+const shown = picked.map(x => x.p);
 
 const offices = await officeNames(shown.map(p => p.ListOfficeKey), bearer);
 
-const listings = shown.map(p => ({
+const listings = picked.map(({ p, tag, gap }) => ({
+  tag,
+  gap: gap != null ? Math.round(gap * 100) : null,
   id: p.ListingKey,
   mls: p.ListingId || "",
   url: cleanUrl(p.ListingURL),

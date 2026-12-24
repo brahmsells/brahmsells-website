@@ -14,7 +14,7 @@
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
   const f = id => document.getElementById(id);
-  const ui = { city: f("f-city"), min: f("f-min"), max: f("f-max"), beds: f("f-beds"), count: f("count"), empty: f("empty"), updated: f("updated") };
+  const ui = { tag: f("f-tag"), city: f("f-city"), min: f("f-min"), max: f("f-max"), beds: f("f-beds"), count: f("count"), empty: f("empty"), updated: f("updated") };
   let all = [];
 
   const facts = l => [
@@ -23,6 +23,8 @@
     l.size ? `${l.size.toLocaleString("en-CA")} ${/met/i.test(l.sizeUnits) ? "m²" : "sq ft"}` : "",
     l.type
   ].filter(Boolean).join(" · ");
+
+  const tagText = l => l.tag === "new" ? "New build" : l.tag === "value" ? `${l.gap}% below similar homes` : "";
 
   function card(l) {
     const art = el("article", "listing");
@@ -34,6 +36,7 @@
       const img = el("img"); img.src = l.photos[0]; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.width = 800; img.height = 600; frame.append(img);
     }
+    if (l.tag) frame.append(el("span", "listing-tag", tagText(l)));
     open.append(frame, el("p", "listing-price", money(l.price)), el("p", "listing-address", l.address),
       el("p", "listing-place", [l.area, l.city].filter(Boolean).join(", ")), el("p", "listing-facts", facts(l)));
     open.addEventListener("click", () => show(l));
@@ -47,8 +50,8 @@
   }
 
   function render() {
-    const city = ui.city.value, min = +ui.min.value || 0, max = +ui.max.value || Infinity, beds = +ui.beds.value || 0;
-    const list = all.filter(l => (!city || l.city === city) && l.price >= min && l.price <= max && (!beds || (l.beds || 0) >= beds));
+    const tag = ui.tag.value, city = ui.city.value, min = +ui.min.value || 0, max = +ui.max.value || Infinity, beds = +ui.beds.value || 0;
+    const list = all.filter(l => (!tag || l.tag === tag) && (!city || l.city === city) && l.price >= min && l.price <= max && (!beds || (l.beds || 0) >= beds));
     grid.replaceChildren(...list.map(card));
     ui.count.textContent = all.length ? `${list.length} of ${all.length} homes shown` : "";
   }
@@ -60,7 +63,7 @@
     l.photos.forEach((src, i) => { const img = el("img"); img.src = src; img.alt = i ? "" : `Photo of ${l.address}`; img.loading = i ? "lazy" : "eager"; photos.append(img); });
     f("d-price").textContent = money(l.price);
     f("d-address").textContent = `${l.address}, ${l.city}`;
-    f("d-facts").textContent = [facts(l), l.year ? `Built ${l.year}` : "", l.mls ? `MLS® ${l.mls}` : ""].filter(Boolean).join(" · ");
+    f("d-facts").textContent = [tagText(l), facts(l), l.year ? `Built ${l.year}` : "", l.mls ? `MLS® ${l.mls}` : ""].filter(Boolean).join(" · ");
     f("d-remarks").textContent = l.remarks;
     f("d-office").textContent = `Listing brokerage: ${l.office}`;
     f("d-url").href = l.url;
@@ -93,7 +96,7 @@
   /* Filters */
   const prices = [250000, 300000, 350000, 400000, 450000, 500000, 600000, 700000, 800000, 1000000, 1500000];
   prices.forEach(v => { const t = v >= 1e6 ? `$${v / 1e6}M` : `$${v / 1000}k`; ui.min.add(new Option(t, v)); ui.max.add(new Option(t, v)); });
-  [ui.city, ui.min, ui.max, ui.beds].forEach(s => s.addEventListener("change", render));
+  [ui.tag, ui.city, ui.min, ui.max, ui.beds].forEach(s => s.addEventListener("change", render));
 
   fetch("data/listings.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : Promise.reject()))
