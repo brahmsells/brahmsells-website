@@ -1081,3 +1081,37 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .working-not li:first-child { border-top: 1px solid var(--line); }
 .working-not li::before { content: ""; position: absolute; left: 0; top: 1.95rem; width: .9rem; height: 1px; background: var(--gold); }
 @media (max-width: 56rem) { .working-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 38. Ad landing pages (sell.html, first-home.html): one goal, no menu */
+.lp-head { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--gutter); background: #2b1f17; }
+.lp-head .mark { display: flex; align-items: center; gap: .75rem; color: #fbf8f2; text-decoration: none; min-width: 0; }
+.lp-head .mark img { height: 2.4rem; width: auto; }
+.lp-head .mark b { font: 400 1.05rem/1 var(--serif); letter-spacing: .14em; }
+.lp-head .mark span { font-size: .85rem; padding-left: .75rem; border-left: 1px solid #d9b56e; }
+.lp-call { color: #d9b56e; text-decoration: none; font-size: .9rem; letter-spacing: .04em; white-space: nowrap; }
+.lp-hero { padding: clamp(2.5rem, 6vw, 6rem) 0 clamp(3rem, 7vw, 6rem); }
+.lp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 7vw, 7rem); align-items: start; }
+.lp h1 { font: 400 clamp(2.2rem, 4.4vw, 3.8rem)/1.08 var(--serif); margin: .6rem 0 1.1rem; }
+.lp-grid { grid-template-areas: "top form" "more form"; grid-template-rows: auto 1fr; }
+.lp-top { grid-area: top; } .lp-more { grid-area: more; display: grid; gap: 1rem; align-content: start; } .lp-form { grid-area: form; }
+.lp-about { background: var(--charcoal); padding: clamp(3rem, 7vw, 6rem) 0; }
+.lp-about-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.lp-about img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.lp-about h2 { margin-bottom: 1rem; }
+.lp-about p { color: color-mix(in srgb, var(--bone) 88%, transparent); line-height: 1.7; margin: 0 0 1rem; }
+.lp-about .actions { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.lp-foot { background: var(--charcoal); border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--ash); }
+.lp-foot .brokerage { display: flex; align-items: center; gap: .75rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1rem; }
+.lp-foot .brokerage img { width: 148px; height: auto; }
+.lp-foot a { color: inherit; }
+@media (max-width: 56rem) {
+  .lp-grid, .lp-about-grid { grid-template-columns: minmax(0, 1fr); }
+  .lp-grid { grid-template-areas: "top" "form" "more"; grid-template-rows: auto; }
+  .lp-about img { max-width: 20rem; }
+}
+@media (max-width: 34rem) {
+  .lp-head .mark b { font-size: .85rem; letter-spacing: .08em; }
+  .lp-head .mark span { font-size: .75rem; padding-left: .5rem; }
+  .lp-call span { display: none; }
+  .lp-call { font-size: .8rem; }
+}

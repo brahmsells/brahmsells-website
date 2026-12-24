@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://brahmsells.com/</loc></url><url><loc>https://brahmsells.com/legal.html</loc></url><url><loc>https://brahmsells.com/house.html</loc></url><url><loc>https://brahmsells.com/notes.html</loc></url><url><loc>https://brahmsells.com/key-notes-1.html</loc></url><url><loc>https://brahmsells.com/podcast.html</loc></url>  <url><loc>https://brahmsells.com/featured.html</loc><changefreq>hourly</changefreq></url>
-  <url><loc>https://brahmsells.com/homes.html</loc><changefreq>hourly</changefreq></url>
-  <url><loc>https://brahmsells.com/mortgage-calculator.html</loc></url>
-  <url><loc>https://brahmsells.com/home-value.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://brahmsells.com/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq></url>
+  <url><loc>https://brahmsells.com/homes.html</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq></url>
+  <url><loc>https://brahmsells.com/featured.html</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq></url>
+  <url><loc>https://brahmsells.com/home-value.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://brahmsells.com/mortgage-calculator.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://brahmsells.com/house.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://brahmsells.com/notes.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://brahmsells.com/key-notes-1.html</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq></url>
+  <url><loc>https://brahmsells.com/podcast.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://brahmsells.com/legal.html</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq></url>
 </urlset>

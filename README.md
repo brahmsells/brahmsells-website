@@ -191,3 +191,9 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Rebuilt in the site's brown-and-gold style: 16 pages, contents page and a new 12-month plan. Facts checked against CRA and federal sources in December 2026 (older GST rebate thresholds and Home Buyers' Plan repayment timing corrected).
 - Source: scripts/playbook/playbook.html (not published). Edit it, then run `node scripts/playbook/render.js` and copy the PDF to assets/guides/home-buying-playbook.pdf.
 - Copyright: Josan Realty Group Ltd. (Brahm's corporation) now owns the site content and brand names; legal.html 10 says it is not a brokerage.
+
+## Ads and search setup (December 24, 2026)
+- Ad landing pages (not in search results, noindex): sell.html (sellers, home value) and first-home.html (first-time buyers, instant playbook download). One form each, no menu.
+- Every form now carries a hidden "Lead source" line: Google Ads / Meta / utm source, medium, campaign, keyword and first page. Kept 90 days in the visitor's browser only.
+- Google Ads: set SITE.googleAds ("AW-…") and SITE.googleAdsLeadLabel in js/site.js. Loads only after "Accept" in the cookie banner, same as the Meta Pixel. A conversion fires on every successful form.
+- Search: home page title and description aimed at "Edmonton real estate agent"; RealEstateAgent structured data with every community served; FAQ structured data on home-value.html; sitemap with dates.

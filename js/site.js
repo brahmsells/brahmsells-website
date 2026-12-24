@@ -21,7 +21,13 @@ const SITE = {
   // Manager, digits only, e.g. "123456789012345". While empty, the site sets
   // no ad cookies and shows no cookie banner. Once set, the pixel loads only
   // for visitors who press "Accept" in the banner.
-  metaPixel: ""
+  metaPixel: "",
+
+  // Google Ads: paste the conversion ID ("AW-" and digits) and the label of
+  // your "Lead" conversion action from Google Ads > Goals > Conversions.
+  // Like the Meta Pixel, it loads only for visitors who press "Accept".
+  googleAds: "",
+  googleAdsLeadLabel: ""
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -34,7 +40,7 @@ const heroImage = $(".hero picture");
 let ticking = false;
 function onScroll() {
   ticking = false;
-  head.classList.toggle("solid", scrollY > 40 || !heroImage);
+  head?.classList.toggle("solid", scrollY > 40 || !heroImage);
   // Gentle parallax: the city drifts at a tenth of the scroll speed
   if (heroImage && !calm && innerWidth > 896 && scrollY < innerHeight) {
     heroImage.style.transform = `translate3d(0, ${scrollY * 0.1}px, 0)`;
@@ -246,6 +252,31 @@ function offerSend(form, message) {
 }
 
 /* Forms -------------------------------------------------------------------------- */
+/* Lead source -------------------------------------------------------------------
+   Remembers, in this browser only, which ad or site brought the visitor (utm tags,
+   Google or Meta click ids, or the referring site) and adds it to every form as
+   "Lead source", so each lead shows which ad paid for it. Kept 90 days. */
+const leadSource = (() => {
+  const q = new URLSearchParams(location.search), keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"];
+  const now = {}; keys.forEach(k => { if (q.get(k)) now[k] = q.get(k).slice(0, 120); });
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("bsSrc") || "null"); } catch {}
+  if (saved && Date.now() - saved.at > 90 * 864e5) saved = null;
+  const ref = document.referrer && !document.referrer.includes(location.hostname) ? new URL(document.referrer).hostname : "";
+  if (Object.keys(now).length || (!saved && ref)) {
+    saved = { at: Date.now(), page: location.pathname, ref, ...now };
+    try { localStorage.setItem("bsSrc", JSON.stringify(saved)); } catch {}
+  }
+  if (!saved) return "Direct or unknown";
+  const ad = saved.gclid || saved.gbraid || saved.wbraid ? "Google Ads" : saved.fbclid ? "Meta (Facebook/Instagram)" : "";
+  return [ad, saved.utm_source && `source ${saved.utm_source}`, saved.utm_medium && `medium ${saved.utm_medium}`, saved.utm_campaign && `campaign ${saved.utm_campaign}`,
+    saved.utm_term && `keyword ${saved.utm_term}`, !ad && !saved.utm_source && saved.ref && `from ${saved.ref}`, `first page ${saved.page}`].filter(Boolean).join(", ");
+})();
+$$("form[data-send]").forEach(form => {
+  const i = document.createElement("input"); i.type = "hidden"; i.name = "lead_source"; i.dataset.label = "Lead source"; i.value = leadSource;
+  form.append(i);
+});
+
 $$("form[data-send]").forEach(form => form.addEventListener("submit", async e => {
   e.preventDefault();
   const status = $(".status", form);
@@ -293,6 +324,7 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     // Guides with a file (data-file) are handed over right away: a download link appears
     const files = $$("input[data-file]:checked", form.id ? document : form).filter(i => i.form === form);
     form.reset();
+    if (form.elements.lead_source) form.elements.lead_source.value = leadSource;
     if (form === contactForm) brief("");
     say(form.dataset.done);
     if (files.length) {
@@ -410,26 +442,41 @@ if (short) {
    loads only after "Accept". It sends page views, and a "Lead" event when a form
    is sent. It never sends what people type, and no listing details from the
    REALTOR.ca feed. "Cookie choices" in the footer lets a visitor change their mind. */
-function adEvent(name) { if (window.fbq && consent() === "yes") window.fbq("track", name); }
+function adEvent(name) {
+  if (consent() !== "yes") return;
+  if (window.fbq) window.fbq("track", name);
+  const g = String(SITE.googleAds || "").trim(), label = String(SITE.googleAdsLeadLabel || "").trim();
+  if (window.gtag && g && label && (name === "Lead" || name === "CompleteRegistration")) window.gtag("event", "conversion", { send_to: `${g}/${label}` });
+}
 function consent() { try { return localStorage.getItem("bsAds"); } catch { return null; } }
 (function ads() {
   const id = String(SITE.metaPixel || "").replace(/\D/g, "");
-  if (!id) return;
+  const gid = /^AW-\d+$/.test(String(SITE.googleAds || "").trim()) ? SITE.googleAds.trim() : "";
+  if (!id && !gid) return;
   const load = () => {
-    if (window.fbq) return;
-    /* Meta's standard pixel loader */
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", id);
-    window.fbq("track", "PageView");
+    if (id && !window.fbq) {
+      /* Meta's standard pixel loader */
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", id);
+      window.fbq("track", "PageView");
+    }
+    if (gid && !window.gtag) {
+      /* Google's standard tag (gtag.js) for Google Ads conversions */
+      const t = document.createElement("script"); t.async = true; t.src = `https://www.googletagmanager.com/gtag/js?id=${gid}`; document.head.append(t);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", gid);
+    }
   };
   const set = v => { try { localStorage.setItem("bsAds", v); } catch {} };
   function ask() {
     if (document.querySelector(".cookie-ask")) return;
     const box = document.createElement("div");
     box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
-    box.innerHTML = `<p>With your OK, this site uses Meta cookies so I can show you my homes and tips on Facebook and Instagram, and see which ads help. <a href="legal.html#cookies">How cookies are used</a></p>
+    box.innerHTML = `<p>With your OK, this site uses Google and Meta cookies so I can show you my homes and tips on Google, Facebook and Instagram, and see which ads help. <a href="legal.html#cookies">How cookies are used</a></p>
       <div class="cookie-actions"><button type="button" class="cookie-no">Decline</button><button type="button" class="cookie-yes">Accept</button></div>`;
     box.querySelector(".cookie-yes").addEventListener("click", () => { set("yes"); box.remove(); load(); });
     box.querySelector(".cookie-no").addEventListener("click", () => {
