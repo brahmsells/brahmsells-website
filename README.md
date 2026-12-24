@@ -129,3 +129,14 @@ Section 20 of css/site.css plus two small additions in index.html:
 - DDF® rules kept: listing brokerage and REALTOR.ca link on every listing, refreshed every
   24 hours, visitor terms of use on the page and in legal.html section 4.4, no ads.
 - To change the areas or how many homes show, edit CITIES and KEEP at the top of scripts/ddf.mjs.
+
+## Listings, hourly and never stored (December 24, 2026)
+- `.github/workflows/publish.yml` publishes the whole site on every push and every hour, with current
+  REALTOR.ca DDF® listings built into the published copy only. Listings are never saved in this project,
+  and the build bundle is deleted after each publish, so no old or sold listings are kept anywhere.
+- Settings > Pages > Source is "GitHub Actions". If a download fails, nothing is published and the last
+  good version stays up; homes.html hides listings once they are 24 hours old (CREA's limit).
+- Cards and the detail view carry CREA's official "Powered by REALTOR.ca" logo, linked to the listing.
+- To take listings down at once, delete the DDF_PASSWORD secret and run the workflow.
+- GitHub pauses hourly jobs after 60 days with no changes to the project; if that happens, turn the
+  workflow back on under Actions.
