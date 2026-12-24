@@ -783,3 +783,10 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .head .mark { flex: none; }
 .head { column-gap: 2.5rem; }
 @media (max-width: 88rem) { .head nav { display: none; } .head .menu-open { display: block; } }
+
+/* 26 Podcast page: the introduction beside the next episode */
+.pod { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 8vw, 8rem); align-items: start; }
+.pod-next { display: grid; gap: 1.25rem; padding-top: 1.75rem; border-top: 1px solid #7a5b26; }
+.pod-title { font: 400 clamp(2rem, 3.4vw, 3rem)/1.1 var(--serif); letter-spacing: .02em; }
+.pod-next audio { width: 100%; }
+@media (max-width: 56rem) { .pod { grid-template-columns: minmax(0, 1fr); } }
