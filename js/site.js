@@ -12,7 +12,7 @@ const SITE = {
 
   // Your live IDX results page. When set, the search sentence sends visitors
   // there with ?type=&area=&max= added. While empty, it becomes a request to you.
-  idxUrl: "",
+  idxUrl: "homes.html",
 
   phone: "+15879870803",
   email: "brahmsells@gmail.com"

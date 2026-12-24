@@ -117,3 +117,15 @@ Section 20 of css/site.css plus two small additions in index.html:
 - When episodes are published, replace the commented block in podcast.html with the podcast host's
   player embed (or an <audio> tag) and list episodes newest first.
 - Linked from the phone menu, every footer and the Key Notes page.
+
+## Homes for sale from REALTOR.ca DDF® (December 24, 2026)
+
+- homes.html shows the newest Greater Edmonton listings (up to 300) from the brahmsells.com
+  National Shared Pool feed. js/homes.js draws them, filters them, opens a home in a dialog,
+  and asks for a sign-up after three homes.
+- scripts/ddf.mjs pulls the listings; .github/workflows/listings.yml runs it daily (3:17 AM
+  Edmonton) and on demand (Actions > Refresh listings > Run workflow). It uses the repository
+  secrets DDF_USERNAME and DDF_PASSWORD, which are never written to any file.
+- DDF® rules kept: listing brokerage and REALTOR.ca link on every listing, refreshed every
+  24 hours, visitor terms of use on the page and in legal.html section 4.4, no ads.
+- To change the areas or how many homes show, edit CITIES and KEEP at the top of scripts/ddf.mjs.

@@ -1,0 +1,53 @@
+# Refreshes data/listings.json from the REALTOR.ca DDF® Web API every day
+# (DDF® terms require updates at least every 24 hours), then rebuilds the site.
+# Uses the repository secrets DDF_USERNAME and DDF_PASSWORD.
+name: Refresh listings
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 3:17 AM in Edmonton (MST)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/ddf.mjs", ".github/workflows/listings.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: listings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull listings from DDF
+        env:
+          DDF_USERNAME: ${{ secrets.DDF_USERNAME }}
+          DDF_PASSWORD: ${{ secrets.DDF_PASSWORD }}
+        run: node scripts/ddf.mjs
+      - name: Save if changed
+        run: |
+          if git diff --quiet -- data/listings.json 2>/dev/null && [ -z "$(git status --porcelain data/)" ]; then
+            echo "No change in listings."
+            echo "changed=no" >> "$GITHUB_ENV"
+          else
+            git config user.name "brahmsells-listings"
+            git config user.email "brahmsells@users.noreply.github.com"
+            git add data/listings.json
+            git commit -m "Refresh listings from DDF"
+            git push
+            echo "changed=yes" >> "$GITHUB_ENV"
+          fi
+      - name: Rebuild the site
+        if: env.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."

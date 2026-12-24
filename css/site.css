@@ -790,3 +790,50 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .pod-title { font: 400 clamp(2rem, 3.4vw, 3rem)/1.1 var(--serif); letter-spacing: .02em; }
 .pod-next audio { width: 100%; }
 @media (max-width: 56rem) { .pod { grid-template-columns: minmax(0, 1fr); } }
+
+/* 27 Homes for sale (homes.html) ----------------------------------------------
+   Large photographs, quiet text, the brokerage and REALTOR.ca link on every card. */
+.homes-page { padding-top: clamp(9rem, 18vw, 13rem); }
+.listing-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); max-width: 62rem; margin-bottom: 1.5rem; }
+.listing-count { color: var(--ash); font-size: .9rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.listing { display: grid; gap: .75rem; }
+.listing-open { all: unset; cursor: pointer; display: grid; gap: .35rem; }
+.listing-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.listing-photo { aspect-ratio: 4 / 3; overflow: clip; background: rgba(43, 31, 23, .08); margin-bottom: .75rem; }
+.listing-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--ease); }
+@media (hover: hover) { .listing-open:hover .listing-photo img { transform: scale(1.03); } }
+.listing-price { font: 400 1.6rem/1.2 var(--serif); letter-spacing: .015em; }
+.listing-address { font-weight: 500; }
+.listing-place, .listing-facts { color: var(--ash); font-size: .95rem; }
+.listing-foot { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--ash); }
+.realtor-ca { flex: none; font-weight: 600; letter-spacing: .02em; color: #c8102e; text-decoration: none; }
+.realtor-ca:hover { text-decoration: underline; }
+.listing-empty { max-width: 40rem; display: grid; gap: 1rem; padding: 2.5rem 0; border-top: 1px solid #7a5b26; }
+.listing-more { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; align-items: center; margin-top: clamp(4rem, 8vw, 6rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.listing-more p { font: 400 clamp(1.3rem, 2vw, 1.7rem)/1.35 var(--serif); max-width: 26em; margin: 0; }
+.listing-legal { display: grid; gap: .8rem; max-width: 60rem; margin-top: clamp(3rem, 6vw, 4.5rem); color: var(--ash); }
+
+/* Dialogs: one home, and the sign-up */
+.listing-dialog { width: min(60rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; background: #fbf8f2; color: #2b1f17; overflow: auto; }
+.listing-dialog::backdrop { background: rgba(26, 18, 12, .72); backdrop-filter: blur(4px); }
+.listing-dialog > form:first-child { position: sticky; top: 0; height: 0; z-index: 2; display: flex; justify-content: flex-end; }
+.dialog-close { margin: .75rem; padding: .7rem 1rem; min-height: 44px; border: 1px solid #7a5b26; background: #fbf8f2; color: #2b1f17; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; z-index: 2; }
+.detail-photos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 12rem; gap: 4px; }
+.detail-photos img { width: 100%; height: 100%; object-fit: cover; }
+.detail-photos img:first-child { grid-row: span 2; }
+.detail-photos img:nth-child(n+4) { display: none; }
+.detail-body { display: grid; gap: 1rem; padding: clamp(1.75rem, 4vw, 3rem); }
+.detail-price { font: 400 clamp(2rem, 3.4vw, 2.8rem)/1.1 var(--serif); }
+.detail-body h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+.gate { width: min(36rem, calc(100% - 2rem)); }
+.gate .form { display: grid; gap: 1.5rem; }
+.gate-later { background: none; border: 0; cursor: pointer; padding: .75rem 0; }
+
+@media (max-width: 56rem) {
+  .listing-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-photos { grid-template-columns: 1fr; grid-auto-rows: 15rem; }
+  .detail-photos img:first-child { grid-row: auto; }
+  .detail-photos img:nth-child(n+2) { display: none; }
+}
