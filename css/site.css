@@ -1064,3 +1064,9 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .hv-how .kicker { margin-bottom: 1.5rem; font-family: var(--sans); font-size: .75rem; font-weight: 400; }
 .hv-steps { margin-bottom: clamp(3.5rem, 7vw, 5rem); }
 .hv-faq { margin-bottom: clamp(3rem, 6vw, 4rem); }
+
+/* 36. Guides: the Home Buying Playbook, downloadable as soon as the form is sent */
+.guide-feature strong::after { content: "Instant download"; margin-left: .75rem; font: 400 .62rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); vertical-align: middle; }
+.form .ready { display: grid; gap: .9rem; padding: 1.25rem 1.4rem; border: 1px solid var(--gold); }
+.form .ready:focus { outline: none; }
+.form .ready .button { justify-self: start; }

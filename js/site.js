@@ -275,7 +275,8 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   const lines = [];
   for (const key of new Set(data.keys())) {
     const v = data.getAll(key).filter(Boolean).join(", ");
-    if (v) lines.push(`${form.querySelector(`[name="${key}"]`).dataset.label || key}: ${v}`);
+    const el = form.elements.namedItem(key), field = el && (el.dataset ? el : el[0]);
+    if (v) lines.push(`${field?.dataset.label || key}: ${v}`);
   }
 
   if (!SITE.formEndpoint) {
@@ -289,9 +290,22 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     data.append("subject", form.dataset.send);
     const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error(r.status);
+    // Guides with a file (data-file) are handed over right away: a download link appears
+    const files = $$("input[data-file]:checked", form.id ? document : form).filter(i => i.form === form);
     form.reset();
     if (form === contactForm) brief("");
     say(form.dataset.done);
+    if (files.length) {
+      $(".ready", form)?.remove();
+      const box = document.createElement("div"); box.className = "ready"; box.tabIndex = -1;
+      box.innerHTML = "<strong>Your download is ready.</strong>";
+      files.forEach(i => {
+        const a = document.createElement("a"); a.className = "button"; a.href = i.dataset.file; a.download = ""; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Download " + i.value + " (PDF)"; box.append(a);
+      });
+      status.before(box); box.focus();
+      adEvent("CompleteRegistration");
+    }
     adEvent("Lead");
   } catch {
     say("That didn't go through. Try again, or text 587-987-0803.", "error");

@@ -180,3 +180,9 @@ Section 20 of css/site.css plus two small additions in index.html:
 - home-value.html: detailed seller form (address, community, type, beds, baths, size, condition, garage/basement/suite, timeline, listed-with-a-brokerage note, contact, optional market-updates consent). Arrives by email through Formspree as "Home value request (detailed)".
 - The page promises a reply "usually within one business day". Change that line in home-value.html if it doesn't suit.
 - Linked from the menu, every footer (Tools > Home value) and the home page's value section.
+
+## Home Buying Playbook (December 24, 2026)
+- assets/guides/home-buying-playbook.pdf. Picking it in the Free guides form (index.html#guides) shows a download button the moment the form is sent; Brahm also gets the sign-up by email. Other guides are still sent by Brahm.
+- Fixed: the guides form never sent, because its guide checkboxes sit outside the form (site.js now reads fields with form.elements).
+- The guides form's marketing consent is now optional, so getting a guide never depends on saying yes to marketing.
+- "Salesperson" replaced by "real estate associate", the RECA licence title, in the CREA operator statement.

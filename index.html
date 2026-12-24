@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612241315">
+  <link rel="stylesheet" href="css/site.css?v=202612241330">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -104,7 +104,7 @@
         <p class="today-links"><a class="chev" href="featured.html">See featured homes</a><a class="chev" href="homes.html">Find My Home</a></p>
       </header>
       <div class="today-grid" id="home-strip"></div>
-      <p class="fine today-fine">Listings from REALTOR.ca DDF®. Each home shows its listing brokerage. By using these listings you accept the <a href="legal.html#listings">terms of use for listings</a>. This website is operated by Brahm Josan, a salesperson with LPT Realty and a member of CREA.</p>
+      <p class="fine today-fine">Listings from REALTOR.ca DDF®. Each home shows its listing brokerage. By using these listings you accept the <a href="legal.html#listings">terms of use for listings</a>. This website is operated by Brahm Josan, a real estate associate with LPT Realty and a member of CREA.</p>
     </div>
   </section>
 
@@ -411,6 +411,7 @@
       <div class="guides">
         <fieldset>
           <legend class="sr">Guides</legend>
+          <label class="guide guide-feature"><input type="checkbox" name="guide" data-label="Guides" value="The Home Buying Playbook" form="guides-form" id="g-play" data-file="assets/guides/home-buying-playbook.pdf" checked><strong>The Home Buying Playbook</strong><span>From $0 saved to keys in hand on a $500,000 home. 15 pages from my years inside the banks, with worksheets. Download it right away.</span></label>
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Buyer's guide" form="guides-form" id="g0"><strong>Buyer's guide</strong><span>Every step from pre-approval to keys, with the real costs of buying in Alberta.</span></label>
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Seller's guide" form="guides-form" id="g1"><strong>Seller's guide</strong><span>How to prepare, price and present your home to sell for top dollar.</span></label>
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Investor's guide" form="guides-form" id="g2"><strong>Investor's guide</strong><span>Rental math, suites, and which Edmonton areas fit which strategy.</span></label>
@@ -418,14 +419,14 @@
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Upsizing and downsizing" form="guides-form" id="g4"><strong>Upsizing and downsizing</strong><span>How to time selling one home and buying the next without the stress.</span></label>
           <label class="guide"><input type="checkbox" name="guide" data-label="Guides" value="Moving to Edmonton" form="guides-form" id="g5"><strong>Moving to Edmonton</strong><span>Neighbourhoods, schools and what to know before you relocate.</span></label>
         </fieldset>
-        <form class="form" id="guides-form" data-send="Free guides request" data-done="Check your email. The guides are on the way.&#10;If you want homes that match a specific guide (first-time buyers, new to Edmonton, etc.), reply and tell me a bit about what you're looking for." novalidate>
-          <p>The same playbook I give my clients. Members also get matching new listings by email as soon as they're listed, and a short monthly Edmonton market update.</p>
+        <form class="form" id="guides-form" data-send="Free guides request" data-done="Thank you. I'll email you any other guides you picked myself. Want homes that match? Reply and tell me what you're looking for." novalidate>
+          <p>The same playbook I give my clients. The Home Buying Playbook downloads the moment you send this. Tick the box below if you'd also like new listings and a short Edmonton market update by email.</p>
           <div class="field"><label for="g-name">First name</label><input id="g-name" name="name" data-label="First name" type="text" required autocomplete=given-name data-need="Add your first name."></div>
           <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" data-label="Email" type="email" required autocomplete=email data-need="Add an email address so the guides can reach you."></div>
           <div class="field"><label for="g-phone">Phone (optional)</label><input id="g-phone" name="phone" data-label="Phone (optional)" type="tel" autocomplete=tel></div>
           <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
-          <label class="consent fine"><input type="checkbox" name="consent" data-label="Email consent" value="Yes" required id="g-consent" data-need="Tick the box so I'm allowed to email you."><span>Yes, Brahm Josan (LPT Realty) may email me the guides, new listings and market updates. I can unsubscribe anytime. <a href="legal.html#privacy">Privacy Policy</a></span></label>
-          <button class="button">Send me the guides</button>
+          <label class="consent fine"><input type="checkbox" name="consent" data-label="Email consent" value="Yes" id="g-consent"><span>Optional: Brahm Josan (LPT Realty) may also email me new listings and market updates. I can stop anytime by replying "stop". <a href="legal.html#privacy">Privacy Policy</a></span></label>
+          <button class="button">Get my guides</button>
           <p class="status" role="status"></p>
         </form>
       </div>
@@ -552,7 +553,7 @@
 </nav>
 
 <script src="js/homes.js?v=9" defer></script>
-<script src="js/site.js?v=202612241315" defer></script>
+<script src="js/site.js?v=202612241330" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
