@@ -449,6 +449,27 @@ function adEvent(name) {
   if (window.gtag && g && label && (name === "Lead" || name === "CompleteRegistration")) window.gtag("event", "conversion", { send_to: `${g}/${label}` });
 }
 function consent() { try { return localStorage.getItem("bsAds"); } catch { return null; } }
+/* Audience signals for remarketing, only after "Accept". They say what kind of page a
+   visitor looked at or that they tapped call or text. Never listing details, never form contents. */
+function adSignal(name, category) {
+  if (consent() !== "yes") return;
+  if (window.fbq) window.fbq("track", name, category ? { content_category: category } : {});
+  if (window.gtag) window.gtag("event", name === "ViewContent" ? "view_item_list" : name === "Search" ? "search" : "contact", category ? { item_list_name: category } : {});
+}
+const PAGE_TYPE = (() => {
+  const p = location.pathname;
+  if (/home-value|sell\.html/.test(p)) return "Sellers: home value";
+  if (/first-home|featured/.test(p)) return "Buyers: first-time";
+  if (/homes\.html/.test(p)) return "Buyers: home search";
+  if (/mortgage-calculator/.test(p)) return "Buyers: mortgage calculator";
+  return "";
+})();
+function sendSignals() {
+  if (PAGE_TYPE) adSignal("ViewContent", PAGE_TYPE);
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href*="wa.me"]'); if (a) adSignal("Contact", PAGE_TYPE || "Site"); });
+  let searched = false;
+  document.addEventListener("change", e => { if (!searched && e.target.closest("#filters, .quick")) { searched = true; adSignal("Search", "Find My Home"); } });
+}
 (function ads() {
   const id = String(SITE.metaPixel || "").replace(/\D/g, "");
   const gid = /^AW-\d+$/.test(String(SITE.googleAds || "").trim()) ? SITE.googleAds.trim() : "";
@@ -470,21 +491,42 @@ function consent() { try { return localStorage.getItem("bsAds"); } catch { retur
       window.gtag("js", new Date());
       window.gtag("config", gid);
     }
+    if (!window.bsSignals) { window.bsSignals = true; sendSignals(); }
   };
   const set = v => { try { localStorage.setItem("bsAds", v); } catch {} };
-  function ask() {
-    if (document.querySelector(".cookie-ask")) return;
+  function ask(manage) {
+    document.querySelector(".cookie-ask")?.remove();
     const box = document.createElement("div");
     box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
-    box.innerHTML = `<p>With your OK, this site uses Google and Meta cookies so I can show you my homes and tips on Google, Facebook and Instagram, and see which ads help. <a href="legal.html#cookies">How cookies are used</a></p>
-      <div class="cookie-actions"><button type="button" class="cookie-no">Decline</button><button type="button" class="cookie-yes">Accept</button></div>`;
-    box.querySelector(".cookie-yes").addEventListener("click", () => { set("yes"); box.remove(); load(); });
-    box.querySelector(".cookie-no").addEventListener("click", () => {
-      const had = consent() === "yes"; set("no"); box.remove();
-      if (had) location.reload();   // stop a pixel that is already running
-    });
+    box.innerHTML = `<div class="cookie-main">
+        <p class="cookie-t">Your privacy, your choice</p>
+        <p>Essential cookies keep this site working. With your OK, I'd also use advertising cookies from Google and Meta to show you my homes and tips on Google, Facebook and Instagram, and to see which ads help. <a href="legal.html#cookies">Cookie policy</a></p>
+      </div>
+      <div class="cookie-prefs" hidden>
+        <label class="cookie-row"><span><b>Essential</b>Needed for the site to work: forms, your saved homes and this choice. Always on.</span><input type="checkbox" checked disabled aria-label="Essential cookies, always on"></label>
+        <label class="cookie-row"><span><b>Statistics</b>Visit counts by GoatCounter, with no cookies and no profile of you. Always on.</span><input type="checkbox" checked disabled aria-label="Statistics, always on"></label>
+        <label class="cookie-row"><span><b>Advertising</b>Google and Meta, to show you relevant ads and measure them. Off unless you turn it on.</span><input type="checkbox" class="cookie-ads"></label>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-manage">Manage choices</button>
+        <button type="button" class="cookie-save" hidden>Save choices</button>
+        <button type="button" class="cookie-no">Essential only</button>
+        <button type="button" class="cookie-yes">Accept all</button>
+      </div>`;
+    const decide = v => {
+      const had = consent() === "yes"; set(v); box.remove();
+      if (v === "yes") load(); else if (had) location.reload();   // stop tags already running
+    };
+    const prefs = box.querySelector(".cookie-prefs"), ads = box.querySelector(".cookie-ads");
+    ads.checked = consent() === "yes";
+    const open = () => { prefs.hidden = false; box.querySelector(".cookie-manage").hidden = true; box.querySelector(".cookie-save").hidden = false; box.classList.add("open"); };
+    box.querySelector(".cookie-manage").addEventListener("click", open);
+    box.querySelector(".cookie-save").addEventListener("click", () => decide(ads.checked ? "yes" : "no"));
+    box.querySelector(".cookie-yes").addEventListener("click", () => decide("yes"));
+    box.querySelector(".cookie-no").addEventListener("click", () => decide("no"));
     document.body.append(box);
-    box.querySelector(".cookie-no").focus({ preventScroll: true });
+    if (manage) open();
+    box.querySelector(manage ? ".cookie-ads" : ".cookie-no").focus({ preventScroll: true });
   }
   const c = consent();
   if (c === "yes") load(); else if (c !== "no") ask();
@@ -493,7 +535,7 @@ function consent() { try { return localStorage.getItem("bsAds"); } catch { retur
   if (list) {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button"; b.className = "cookie-choices"; b.textContent = "Cookie choices";
-    b.addEventListener("click", ask); li.append(b); list.append(li);
+    b.addEventListener("click", () => ask(true)); li.append(b); list.append(li);
   }
 })();
 

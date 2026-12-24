@@ -197,3 +197,8 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Every form now carries a hidden "Lead source" line: Google Ads / Meta / utm source, medium, campaign, keyword and first page. Kept 90 days in the visitor's browser only.
 - Google Ads: set SITE.googleAds ("AW-…") and SITE.googleAdsLeadLabel in js/site.js. Loads only after "Accept" in the cookie banner, same as the Meta Pixel. A conversion fires on every successful form.
 - Search: home page title and description aimed at "Edmonton real estate agent"; RealEstateAgent structured data with every community served; FAQ structured data on home-value.html; sitemap with dates.
+
+## Cookie choices and free account (December 24, 2026)
+- Cookie banner (shows only once a Meta Pixel or Google Ads ID is set): Accept all, Essential only, or Manage choices with switches (Essential and Statistics always on, Advertising off by default). "Cookie choices" in every footer reopens it.
+- After consent, Google and Meta also get audience signals: the kind of page (seller, first-time buyer, home search, calculator), call/text taps and use of the search. Never listing details or form contents.
+- Homes: the first 2 homes open freely; the 3rd asks for a free account (name plus email or phone). Marketing consent is optional. Cards, prices, brokerages and REALTOR.ca links stay visible to everyone.

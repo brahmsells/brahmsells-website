@@ -8,7 +8,7 @@
   const rowsEl = document.getElementById("collections");   // featured.html
   const strip = document.getElementById("home-strip");     // index.html: a few of today's homes
   if (!grid && !rowsEl && !strip) return;
-  const GATE_AFTER = 3;                      // homes opened before the sign-up appears
+  const GATE_AFTER = 2;                      // homes opened before the sign-up appears
   const money = n => new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(n);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const store = {
@@ -238,6 +238,7 @@
   /* One home */
   const dlg = f("detail");
   function show(l) {
+    if (mustJoin(l)) return;
     const photos = f("d-photos"); photos.replaceChildren();
     l.photos.forEach((src, i) => { const img = el("img"); img.src = src; img.alt = i ? "" : `Photo of ${l.address}`; img.loading = i ? "lazy" : "eager"; photos.append(img); });
     f("d-price").textContent = money(l.price);
@@ -258,24 +259,32 @@
     count(l);
   }
 
-  /* Sign-up after a few homes, once per visitor until they join */
+  /* Sign-up: the first GATE_AFTER homes open freely; the next one asks for a free account first.
+     Cards, prices, brokerages and the REALTOR.ca links stay visible to everyone. */
   const gate = f("gate");
+  let pending = null;
+  function mustJoin(l) {
+    if (!gate || store.get("bsJoined", false)) return false;
+    const seen = store.get("bsSeen", []);
+    if (seen.includes(l.id) || seen.length < GATE_AFTER) return false;
+    pending = l;
+    f("g-viewed").value = all.filter(x => seen.includes(x.id) || x.id === l.id).map(x => `${x.address}, ${x.city}`).slice(-5).join("; ");
+    gate.showModal ? gate.showModal() : gate.setAttribute("open", "");
+    return true;
+  }
   function count(l) {
     if (store.get("bsJoined", false)) return;
     const seen = store.get("bsSeen", []);
     if (!seen.includes(l.id)) seen.push(l.id);
     store.set("bsSeen", seen.slice(-50));
-    const asked = store.get("bsGateAt", 0);
-    if (seen.length >= GATE_AFTER && seen.length >= asked + GATE_AFTER) {
-      store.set("bsGateAt", seen.length);
-      f("g-viewed").value = all.filter(x => seen.includes(x.id)).map(x => `${x.address}, ${x.city}`).slice(-5).join("; ");
-      dlg.addEventListener("close", () => gate.showModal && gate.showModal(), { once: true });
-    }
   }
   f("gate-form")?.addEventListener("submit", e => {
     const form = e.currentTarget;
     const reach = [...form.querySelectorAll("[data-oneof]")].some(i => i.value.trim());
-    if (form.checkValidity() && reach) store.set("bsJoined", true);
+    if (form.checkValidity() && reach) {
+      store.set("bsJoined", true);
+      setTimeout(() => { gate.close?.(); if (pending) { const l = pending; pending = null; show(l); } }, 1600);
+    }
   });
 
   const stale = d => Date.now() - Date.parse(d.updated) > 24 * 3600e3;   // CREA: at most 24 hours old

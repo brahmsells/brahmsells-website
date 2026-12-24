@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612241500">
+  <link rel="stylesheet" href="css/site.css?v=202612241530">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -169,20 +169,20 @@
   <!-- After a few homes: a gentle sign-up -->
   <dialog class="listing-dialog gate room-light" id="gate" aria-labelledby="g-title">
     <div class="detail-body">
-      <p class="kicker">Keep looking</p>
-      <h2 id="g-title">Want the homes that aren't on here?</h2>
-      <p>Tell me where to send them. I'll pick out the ones worth your time, including homes that aren't shown here.</p>
-      <form class="form" id="gate-form" data-send="Listings page sign-up" data-done="Thanks. I'll be in touch shortly with homes that fit." novalidate>
+      <p class="kicker">Free account</p>
+      <h2 id="g-title">Create your free account to keep viewing homes</h2>
+      <p>It takes 20 seconds. You'll see every home in full, and I'll send you new ones that fit, including homes that aren't shown here.</p>
+      <form class="form" id="gate-form" data-send="Free account (homes)" data-done="Thanks. I'll be in touch shortly with homes that fit." novalidate>
         <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" data-label="Name" type="text" required autocomplete="name" data-need="Add your name."></div>
         <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" data-label="Email" type="email" autocomplete="email" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
         <div class="field"><label for="g-phone">Phone</label><input id="g-phone" name="phone" data-label="Phone" type="tel" autocomplete="tel" data-oneof data-need="Add an email or a phone number so I can reach you."></div>
         <input type="hidden" name="viewed" data-label="Homes viewed" id="g-viewed" value="">
         <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent fine"><input type="checkbox" name="consent" data-label="Listing alerts consent" value="Yes" required data-need="Tick the box so I'm allowed to send you listings."><span>Yes, Brahm Josan (LPT Realty) may send me listings by email or text. I can stop anytime. <a href="legal.html#privacy">Privacy Policy</a></span></label>
-        <button class="button">Send me homes</button>
+        <label class="consent fine"><input type="checkbox" name="consent" data-label="Listing alerts consent" value="Yes"><span>Optional: Brahm Josan (LPT Realty) may send me new listings by email or text. I can stop anytime by replying "stop". <a href="legal.html#privacy">Privacy Policy</a></span></label>
+        <button class="button">Create my free account</button>
         <p class="status" role="status"></p>
       </form>
-      <form method="dialog"><button class="link gate-later">Not now, keep browsing</button></form>
+      <form method="dialog"><button class="link gate-later">Back to the list</button></form>
     </div>
   </dialog>
 </main>
@@ -228,8 +228,8 @@
   </div>
 </footer>
 
-<script src="js/homes.js?v=9" defer></script>
-<script src="js/site.js?v=202612241500" defer></script>
+<script src="js/homes.js?v=10" defer></script>
+<script src="js/site.js?v=202612241530" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1031,17 +1031,27 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 /* Mortgage calculator page */
 .calc-page .note-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
 
-/* 33. Cookie choices (only when the Meta Pixel is switched on in js/site.js) */
-.cookie-ask { position: fixed; z-index: 60; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(40rem, calc(100% - 2rem));
-  display: flex; align-items: center; gap: 1rem 1.5rem; padding: 1.1rem 1.35rem; background: #1a120c; color: #fbf8f2; border: 1px solid rgba(217, 181, 110, .45);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, .35); font-size: .9rem; line-height: 1.5; }
-.cookie-ask p { margin: 0; flex: 1; }
+/* 33. Cookie choices (only when the Meta Pixel or Google Ads is switched on in js/site.js) */
+.cookie-ask { position: fixed; z-index: 60; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(44rem, calc(100% - 2rem)); max-height: calc(100vh - 2rem); overflow: auto;
+  display: grid; gap: 1rem; padding: 1.4rem 1.5rem; background: #1a120c; color: #fbf8f2; border: 1px solid rgba(217, 181, 110, .45);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45); font-size: .9rem; line-height: 1.55; }
+.cookie-ask p { margin: 0; } .cookie-main { display: grid; gap: .4rem; }
+.cookie-t { font: 400 1.25rem/1.2 var(--serif); letter-spacing: .02em; }
 .cookie-ask a { color: #d9b56e; }
-.cookie-actions { display: flex; gap: .6rem; flex: none; }
-.cookie-actions button { all: unset; cursor: pointer; padding: .55rem 1.1rem; border: 1px solid rgba(217, 181, 110, .6); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
-.cookie-actions .cookie-yes { background: #d9b56e; color: #1f150e; border-color: #d9b56e; }
+.cookie-prefs { display: grid; border-top: 1px solid rgba(217, 181, 110, .25); }
+.cookie-row { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding: .85rem 0; border-bottom: 1px solid rgba(217, 181, 110, .18); cursor: pointer; }
+.cookie-row span { color: #d8ccb6; font-size: .84rem; } .cookie-row b { display: block; color: #fbf8f2; font-weight: 500; font-size: .9rem; }
+.cookie-row input { appearance: none; -webkit-appearance: none; flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; background: rgba(251, 248, 242, .22); position: relative; cursor: pointer; transition: background .3s; margin: 0; }
+.cookie-row input::after { content: ""; position: absolute; left: .2rem; top: .2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fbf8f2; transition: transform .3s var(--ease); }
+.cookie-row input:checked { background: #b08d57; } .cookie-row input:checked::after { transform: translateX(1.1rem); }
+.cookie-row input:disabled { opacity: .55; cursor: default; }
+.cookie-row input:focus-visible { outline: 2px solid #fbf8f2; outline-offset: 2px; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; }
+.cookie-actions button { all: unset; cursor: pointer; padding: .6rem 1.1rem; border: 1px solid rgba(217, 181, 110, .6); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+.cookie-actions .cookie-manage { border-color: transparent; text-decoration: underline; text-underline-offset: .25em; margin-right: auto; padding-left: 0; }
+.cookie-actions .cookie-yes, .cookie-actions .cookie-save { background: #d9b56e; color: #1f150e; border-color: #d9b56e; }
 .cookie-actions button:focus-visible { outline: 2px solid #fbf8f2; outline-offset: 2px; }
-@media (max-width: 34rem) { .cookie-ask { flex-direction: column; align-items: stretch; } .cookie-actions button { flex: 1; text-align: center; } }
+@media (max-width: 34rem) { .cookie-actions button { flex: 1 1 40%; } .cookie-actions .cookie-manage { flex-basis: 100%; text-align: left; } }
 .cookie-choices { all: unset; cursor: pointer; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 
 /* 34. Brokerage logo in every footer (LPT Realty's own colours, kept small so it sits quietly on brown) */
