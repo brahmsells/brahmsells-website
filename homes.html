@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=202612241125">
+  <link rel="stylesheet" href="css/site.css?v=202612241200">
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add("js")</script>
@@ -47,7 +47,7 @@
     <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
     <li><a href="index.html#services">Services</a></li>
     <li><a href="index.html#plan">Selling and buying</a></li>
-    <li><a href="index.html#tools">Calculators</a></li>
+    <li><a href="mortgage-calculator.html">Mortgage calculator</a></li>
     <li><a href="index.html#value">Home value</a></li>
     <li><a href="house.html">The House</a></li>
     <li><a href="index.html#guides">Guides</a></li>
@@ -69,17 +69,61 @@
         <p class="byline">Only two kinds of homes make this page: new builds, and homes priced well below similar homes nearby. Updated every hour. Looking for something specific? <a class="link" href="index.html#search">Tell me</a>, and I'll find the homes that aren't shown here.</p>
       </header>
 
+      <nav class="presets" id="presets" aria-label="Quick searches"></nav>
+
       <form class="listing-filters" id="filters" onsubmit="return false" aria-label="Filter homes">
         <div class="field"><label for="f-tag">Show</label><select id="f-tag"><option value="">New builds and best value</option><option value="new">New builds</option><option value="value">Best value</option></select></div>
         <div class="field"><label for="f-city">Area</label><select id="f-city"><option value="">All of Greater Edmonton</option></select></div>
         <div class="field"><label for="f-min">Price from</label><select id="f-min"><option value="">Any</option></select></div>
         <div class="field"><label for="f-max">Price to</label><select id="f-max"><option value="">Any</option></select></div>
-        <div class="field"><label for="f-beds">Bedrooms</label><select id="f-beds"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+        <div class="field"><label for="f-beds">Bedrooms</label><select id="f-beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></div>
+        <details class="more-filters" id="more">
+          <summary>More filters <span id="more-count"></span></summary>
+          <div class="more-grid">
+            <div class="field"><label for="f-kind">Type of home</label><select id="f-kind"><option value="">Any</option><option value="house">House</option><option value="attached">Townhouse or duplex</option><option value="condo">Condo or apartment</option></select></div>
+            <div class="field"><label for="f-baths">Bathrooms</label><select id="f-baths"><option value="">Any</option><option value="1.5">1.5+</option><option value="2">2+</option><option value="2.5">2.5+</option><option value="3">3+</option></select></div>
+            <div class="field"><label for="f-size">Size</label><select id="f-size"><option value="">Any</option><option value="700">700+ sq ft</option><option value="1000">1,000+ sq ft</option><option value="1500">1,500+ sq ft</option><option value="2000">2,000+ sq ft</option><option value="2500">2,500+ sq ft</option></select></div>
+            <div class="field"><label for="f-fee">Condo fee</label><select id="f-fee"><option value="">Any</option><option value="0">No condo fee</option><option value="250">Up to $250/month</option><option value="400">Up to $400/month</option><option value="600">Up to $600/month</option></select></div>
+            <div class="field"><label for="f-year">Built</label><select id="f-year"><option value="">Any year</option><option value="2020">2020 or newer</option><option value="2010">2010 or newer</option><option value="2000">2000 or newer</option></select></div>
+            <div class="field"><label for="f-sort">Sort by</label><select id="f-sort"><option value="">Newest listings</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="big">Biggest</option><option value="ppsf">Lowest price per sq ft</option></select></div>
+            <div class="field wide"><label for="f-q">Keyword</label><input id="f-q" type="search" placeholder="Street, neighbourhood, walkout, fireplace…" autocomplete="off"></div>
+            <label class="check"><input type="checkbox" id="f-garage"> Garage mentioned in the listing</label>
+            <label class="check"><input type="checkbox" id="f-suite"> Suite or second kitchen mentioned</label>
+            <button class="link reset" type="button" id="f-reset">Clear all filters</button>
+          </div>
+        </details>
       </form>
-      <p class="monthly-bar"><button class="toggle-monthly" type="button" data-show-monthly aria-pressed="false"><span class="switch" aria-hidden="true"></span>Show Brahm's estimates and comparisons</button></p>
-      <p class="listing-count" id="count" role="status" aria-live="polite"></p>
+      <div class="listing-bar">
+        <p class="listing-count" id="count" role="status" aria-live="polite"></p>
+        <div class="listing-views">
+          <button class="view" type="button" id="v-saved" aria-pressed="false">Saved <span id="saved-n">0</span></button>
+          <button class="view" type="button" id="v-list" aria-pressed="true">List</button>
+          <button class="view" type="button" id="v-map" aria-pressed="false">Map</button>
+          <button class="view" type="button" data-show-monthly aria-pressed="false">Brahm's estimates</button>
+        </div>
+      </div>
 
+      <div class="listing-map" id="map" hidden aria-label="Map of the homes shown"></div>
       <div class="listing-grid" id="grid"></div>
+
+      <section class="alerts" id="alerts" aria-labelledby="a-title">
+        <div>
+          <p class="kicker">Home alerts</p>
+          <h2 id="a-title">Get new homes like these first</h2>
+          <p>I'll send you new listings that match this search: <strong id="a-summary">all of Greater Edmonton</strong>. Change the filters above first if you like.</p>
+        </div>
+        <form class="form" id="alert-form" data-send="Home alert sign-up" data-done="You're set. When a new home matches, I'll send it to you." novalidate>
+          <div class="field"><label for="a-name">Your name</label><input id="a-name" name="name" data-label="Name" type="text" required autocomplete="name" data-need="Add your name."></div>
+          <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" data-label="Email" type="email" required autocomplete="email" data-need="Add your email so I can send the homes."></div>
+          <div class="field"><label for="a-often">How often</label><select id="a-often" name="often" data-label="How often"><option>As soon as they're listed</option><option>Once a day</option><option>Once a week</option></select></div>
+          <input type="hidden" name="search" data-label="Search" id="a-search" value="">
+          <input type="hidden" name="link" data-label="Search link" id="a-link" value="">
+          <div class="trap" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent fine"><input type="checkbox" name="consent" data-label="Listing alerts consent" value="Yes" required data-need="Tick the box so I'm allowed to send you listings."><span>Yes, Brahm Josan (LPT Realty) may email me listings that match this search. I can stop anytime by replying "stop". <a href="legal.html#privacy">Privacy Policy</a></span></label>
+          <button class="button">Start my alerts</button>
+          <p class="status" role="status"></p>
+        </form>
+      </section>
 
       <div class="listing-empty" id="empty" hidden>
         <p class="pod-title">New listings are on their way.</p>
@@ -161,7 +205,7 @@
         <li><a href="notes.html">Key Notes</a></li>
         <li><a href="podcast.html">Podcast: Brahm FM</a></li></ul></nav>
       <nav aria-label="Tools"><h2>Tools</h2><ul>
-        <li><a href="index.html#tools">Mortgage calculator</a></li>
+        <li><a href="mortgage-calculator.html">Mortgage calculator</a></li>
         <li><a href="index.html#invest">Rental calculator</a></li>
         <li><a href="index.html#value">Home value</a></li>
         <li><a href="index.html#value">Sold prices</a></li></ul></nav>
@@ -183,8 +227,8 @@
   </div>
 </footer>
 
-<script src="js/homes.js?v=7" defer></script>
-<script src="js/site.js?v=202612240300" defer></script>
+<script src="js/homes.js?v=8" defer></script>
+<script src="js/site.js?v=202612241200" defer></script>
 <script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

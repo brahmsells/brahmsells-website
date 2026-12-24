@@ -256,6 +256,9 @@ const record = (p, extra = {}) => ({
   size: p.LivingArea ? Math.round(p.LivingArea) : null,
   sizeUnits: p.LivingAreaUnits || "",
   type: p.PropertySubType || "",
+  kind: kind(p),                                                     // house, attached or condo, for the Type filter
+  garage: GARAGE.test(p.PublicRemarks || "") && !NO_GARAGE.test(p.PublicRemarks || ""),   // the listing mentions a garage
+  suite: SUITE.test(p.PublicRemarks || ""),                          // the listing mentions a suite or second kitchen
   year: p.YearBuilt || null,
   photos: firstPhoto(p),
   office: offices[p.ListOfficeKey] || "",

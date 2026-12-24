@@ -977,3 +977,56 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
 .quick .quick-name span { font: 400 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-left: .5rem; }
 
 .tm { font-size: .55em; vertical-align: super; line-height: 0; letter-spacing: 0; margin-left: .05em; }
+
+/* 32. Find My Home™ search tools: quick searches, more filters, saved homes, map, alerts */
+.presets { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 clamp(2rem, 4vw, 2.75rem); }
+.preset { all: unset; cursor: pointer; font-size: .85rem; padding: .5rem .95rem; border: 1px solid var(--line); border-radius: 999px; transition: border-color .3s, background .3s; }
+.preset:hover { border-color: var(--gold); }
+.preset:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.more-filters { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1rem; }
+.more-filters summary { cursor: pointer; list-style: none; font-size: .9rem; letter-spacing: .04em; color: var(--gold); width: max-content; }
+.more-filters summary::-webkit-details-marker { display: none; }
+.more-filters summary::after { content: "+"; margin-left: .5em; }
+.more-filters[open] summary::after { content: "−"; }
+.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); padding-top: 1.5rem; align-items: end; }
+.more-grid .wide { grid-column: span 3; }
+.more-grid .check { display: flex; gap: .6rem; align-items: center; font-size: .95rem; cursor: pointer; }
+.more-grid .check input { width: 1.1rem; height: 1.1rem; accent-color: #7a5b26; }
+.more-grid .reset { all: unset; cursor: pointer; justify-self: start; font-size: .9rem; color: var(--gold); border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+.more-grid .reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.field input[type="search"] { width: 100%; }
+.listing-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.listing-bar .listing-count { margin: 0; }
+.listing-views { display: flex; flex-wrap: wrap; gap: .5rem; }
+.view { all: unset; cursor: pointer; font-size: .85rem; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; }
+.view[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.view:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.listing-map { height: min(70vh, 34rem); margin-bottom: clamp(2rem, 4vw, 3rem); background: #e9dfcf; border: 1px solid var(--line); }
+.map-pop { display: grid; gap: .2rem; font: 400 .9rem/1.4 var(--sans); color: #2b1f17; }
+.map-pop strong { font: 400 1.2rem/1.2 var(--serif); }
+.map-pop .link { all: unset; cursor: pointer; color: #7a5b26; border-bottom: 1px solid currentColor; width: max-content; margin-top: .3rem; }
+.listing { position: relative; }
+.save { all: unset; cursor: pointer; position: absolute; right: .6rem; top: .6rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(251, 248, 242, .92); color: #7a5b26; font-size: 1.25rem; line-height: 1; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); z-index: 1; }
+.save[aria-pressed="true"] { background: #2b1f17; color: #e2c17d; }
+.save:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(4rem, 8vw, 6rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid #7a5b26; }
+.alerts h2 { font: 400 clamp(1.8rem, 3vw, 2.6rem)/1.15 var(--serif); margin: .4rem 0 1rem; }
+.alerts .form { display: grid; gap: 1.25rem; }
+@media (max-width: 56rem) {
+  .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-grid .wide { grid-column: span 2; }
+  .alerts { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .presets { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) .25rem; scrollbar-width: none; }
+  .presets::-webkit-scrollbar { display: none; }
+  .preset { flex: none; }
+  .more-grid { gap: 1.25rem 1rem; }
+  .more-grid .check, .more-grid .reset { grid-column: span 2; }
+  .listing-views .view { padding: .45rem .75rem; }
+}
+.calc-page #tools h1 { font: 400 clamp(2.4rem, 5vw, 4.2rem)/1.08 var(--serif); margin: .6rem 0 1.25rem; max-width: 18ch; }
+
+/* Mortgage calculator page */
+.calc-page .note-head { margin-bottom: clamp(2rem, 4vw, 3rem); }

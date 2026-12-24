@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <title>Mortgage Calculator for Edmonton and Alberta | Brahm Josan, LPT Realty</title>
+  <meta name="copyright" content="© 2026 Brahm Josan. All rights reserved.">
+  <meta name="author" content="Brahm Josan">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work out your monthly mortgage payment, minimum down payment, CMHC insurance and Alberta land title costs. Free calculator from Brahm Josan, real estate associate with LPT Realty.">
+  <meta name="theme-color" content="#2b1f17">
+  <link rel="canonical" href="https://brahmsells.com/mortgage-calculator.html">
+  <meta property="og:title" content="Mortgage calculator for Edmonton and Alberta">
+  <meta property="og:image" content="https://brahmsells.com/assets/skyline-1600.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=202612241200">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="mark" href="index.html" aria-label="Brahm Sells, LPT Realty, home"><img src="assets/logo-mark.svg?v=6" width="46" height="50" alt=""><b>BRAHM SELLS</b><span>LPT Realty</span></a>
+  <nav aria-label="Main">
+    <a class="nav-homes" href="featured.html">Homes for sale</a>
+    <a href="index.html#neighbourhoods">Neighbourhoods</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#plan">Buy or sell</a>
+    <a href="house.html">The House</a>
+    <a href="index.html#guides">Guides</a>
+    <a href="notes.html">Market notes</a>
+    <a href="index.html#about">About</a>
+    <a href="tel:+15879870803">587-987-0803</a>
+  </nav>
+  <button class="menu-open" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="menu-open" type="button">Close</button>
+  <ul>
+    <li><a href="featured.html">Featured homes</a></li>
+    <li><a href="homes.html">Find My Home</a></li>
+    <li><a href="index.html#search">Home search</a></li>
+    <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#plan">Selling and buying</a></li>
+    <li><a href="mortgage-calculator.html">Mortgage calculator</a></li>
+    <li><a href="index.html#value">Home value</a></li>
+    <li><a href="house.html">The House</a></li>
+    <li><a href="index.html#guides">Guides</a></li>
+    <li><a href="notes.html">Market notes</a></li>
+    <li><a href="podcast.html">Podcast</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+  <div class="actions"><a class="link" href="sms:+15879870803">Text 587-987-0803</a><a class="link" href="index.html#contact">Contact</a></div>
+</dialog>
+
+<main id="main" class="calc-page">
+  <section class="section charcoal room-light" id="tools" aria-labelledby="calc-title">
+    <form class="wrap" id="calc" onsubmit="return false">
+      <p class="kicker">Mortgage calculator</p>
+      <h1 id="calc-title">What can you afford in Edmonton?</h1>
+      <p class="lead">Move the price, down payment and rate to see your monthly payment, the minimum down payment, CMHC insurance and the Alberta land title fee. Alberta has no land transfer tax, so these are most of your costs to buy.</p>
+      <div class="calc">
+        <div class="knobs">
+          <div class="knob"><label for="c-price">Home price <output id="o-price" for="c-price">$550,000</output></label><input id="c-price" type="range" min="150000" max="1500000" step="5000" value="550000"></div>
+          <div class="knob"><label for="c-down">Down payment <output id="o-down" for="c-down">10%</output></label><input id="c-down" type="range" min="5" max="50" step="1" value="10"></div>
+          <div class="knob"><label for="c-rate">Interest rate (example) <output id="o-rate" for="c-rate">4.50%</output></label><input id="c-rate" type="range" min="2" max="9" step="0.05" value="4.5"></div>
+          <div class="field"><label for="c-years">Amortization</label><select id="c-years"><option value="25">25 years</option><option value="30">30 years (first-time buyers and new builds)</option></select></div>
+        </div>
+        <div>
+          <p class="quiet">Estimated monthly payment</p>
+          <p class="big" id="r-payment" aria-live="polite">$2,825</p>
+          <dl class="sums">
+            <div><dt>Down payment</dt><dd id="r-down">$55,000</dd></div>
+            <div><dt>CMHC insurance</dt><dd id="r-insurance">$15,345</dd></div>
+            <div><dt>Total mortgage</dt><dd id="r-loan">$510,345</dd></div>
+            <div><dt>Alberta land title registration</dt><dd id="r-title">$1,165</dd></div>
+            <div class="total"><dt>Down payment and registration</dt><dd id="r-close">$56,165</dd></div>
+          </dl>
+          <p id="c-note" role="status"></p>
+          <p class="follow">Want to see actual homes in this price range?</p>
+          <a class="button" id="calc-homes" href="homes.html">See homes around this price</a>
+          <p class="fine">For general information only, not mortgage, financial or legal advice. Brahm Josan and LPT Realty are not mortgage brokers or lenders. Uses Canadian semi-annual compounding; CMHC premiums and down payment rules are estimates and may change. Land title registration is estimated at $50 plus $5 per $5,000, on both the purchase price and the mortgage. Legal fees, inspection, property tax, insurance and other fees not included. Speak with a licensed mortgage professional.</p>
+        </div>
+      </div>
+      <div class="calc" id="invest">
+        <div>
+          <h3>Does it work as a rental?</h3>
+          <p class="quiet">Uses the price, down payment and rate above. Set the rent to see the numbers.</p>
+          <div class="knobs">
+            <div class="knob"><label for="c-rent">Monthly rent <output id="o-rent" for="c-rent">$2,600</output></label><input id="c-rent" type="range" min="800" max="6000" step="50" value="2600"></div>
+            <div class="knob"><label for="c-costs">Costs (tax, insurance, upkeep, vacancy) <output id="o-costs" for="c-costs">25% of rent</output></label><input id="c-costs" type="range" min="10" max="50" step="1" value="25"></div>
+          </div>
+        </div>
+        <div>
+          <p class="quiet">Monthly cash flow</p>
+          <p class="big" id="r-flow">−$875</p>
+          <dl class="sums">
+            <div><dt>Cap rate</dt><dd id="r-cap">4.3%</dd></div>
+            <div><dt>Gross yield</dt><dd id="r-yield">5.7%</dd></div>
+            <div><dt>Down payment and registration</dt><dd id="r-cash">$56,165</dd></div>
+          </dl>
+          <p class="follow">Want to see actual homes in this price range?</p>
+          <a class="button" href="index.html#search">Send me homes that fit</a>
+          <a class="link" id="invest-link" href="index.html#contact">Talk investments with me</a>
+          <p class="fine">Legal fees and other closing costs are extra. Estimates for comparison, not financial advice. I'll run real numbers on any property with you.</p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="section room-light" aria-labelledby="calc-facts">
+    <div class="wrap">
+      <h2 id="calc-facts" class="kicker">Good to know in Alberta</h2>
+      <ul class="first-facts">
+        <li><b>5%</b><span>The minimum down payment on the first $500,000 of the price, then 10% on the part from $500,000 to $1.5 million.</span></li>
+        <li><b>20%</b><span>With 20% or more down, you skip mortgage default insurance (CMHC).</span></li>
+        <li><b>30 years</b><span>First-time buyers, and anyone buying a new build, can choose a 30-year insured mortgage for a lower payment.</span></li>
+        <li><b>$0</b><span>Alberta has no land transfer tax. You pay a land title registration fee instead, shown above.</span></li>
+      </ul>
+      <p class="fine">These rules are set by the federal government and can change. Confirm the details with a licensed mortgage professional.</p>
+      <div class="listing-more"><p>Want real numbers on a real home?</p><a class="button" href="homes.html">Find My Home</a><a class="link" href="index.html#contact">Talk to me</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="assets/logo.svg" alt="Brahm Sells logo" width="176" height="192" loading="lazy">
+        <p>Brahm Josan</p>
+        <p class="quiet">Real estate associate, LPT Realty<br>Greater Edmonton, Alberta</p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul>
+        <li><a href="featured.html">Featured homes</a></li>
+        <li><a href="homes.html">Find My Home</a></li>
+        <li><a href="index.html#neighbourhoods">Neighbourhoods</a></li>
+        <li><a href="index.html#plan">Selling and buying</a></li>
+        <li><a href="house.html">The House: home ideas</a></li>
+        <li><a href="index.html#guides">Free guides</a></li>
+        <li><a href="notes.html">Key Notes</a></li>
+        <li><a href="podcast.html">Podcast: Brahm FM</a></li></ul></nav>
+      <nav aria-label="Tools"><h2>Tools</h2><ul>
+        <li><a href="mortgage-calculator.html">Mortgage calculator</a></li>
+        <li><a href="index.html#invest">Rental calculator</a></li>
+        <li><a href="index.html#value">Home value</a></li>
+        <li><a href="index.html#value">Sold prices</a></li></ul></nav>
+      <nav aria-label="Follow"><h2>Home tours</h2><ul>
+        <li><a href="https://instagram.com/brahmsells">Instagram</a></li>
+        <li><a href="https://tiktok.com/@brahmsells">TikTok</a></li>
+        <li><a href="https://facebook.com/brahmsells">Facebook</a></li>
+        <li><a href="https://x.com/brahmsells">X</a></li></ul></nav>
+    </div>
+    <div class="foot-legal fine">
+      <p>© 2026 Brahm Josan. All rights reserved. Brahm Sells™, Find My Home™, Brahm FM™ and the BS monogram are trademarks of Brahm Josan. Brokerage: LPT Realty. <a href="legal.html#copyright">Copyright &amp; credits</a></p>
+      <ul>
+        <li><a href="legal.html#terms">Terms of Use</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li>
+        <li><a href="legal.html#listings">Disclaimers</a></li><li><a href="legal.html#accessibility">Accessibility</a></li>
+      </ul>
+      <p>The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by The Canadian Real Estate Association (CREA) and identify the quality of services provided by real estate professionals who are members of CREA. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by CREA and identify real estate professionals who are members of CREA.</p>
+      <p>Listing data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js?v=202612241200" defer></script>
+<script data-goatcounter="https://brahmsells.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -197,9 +197,17 @@ if (calc) {
     f("c-note").textContent = down > asked + 1 ? `The minimum down payment at this price is ${money(down)}, so that is what we used.` : "";
     $$("input[type=range]", calc).forEach(r => r.style.setProperty("--fill", (r.value - r.min) / (r.max - r.min) * 100 + "%"));
   };
-  calc.addEventListener("input", run);
-  run();
-  $("#invest-link").addEventListener("click", () => brief(`Investment property around ${money(+f("c-price").value)}, renting near ${money(+f("c-rent").value)} a month.`, "Invest"));
+  // On the calculator page: "See homes around this price" opens Find My Home at the price, plus or minus about 10%
+  const steps = [150000, 200000, 250000, 300000, 350000, 400000, 450000, 500000, 600000, 700000, 800000, 1000000, 1500000, 2000000];
+  const toHomes = () => {
+    const a = f("calc-homes"); if (!a) return;
+    const p = +f("c-price").value;
+    const lo = [...steps].reverse().find(v => v <= p * .9), hi = steps.find(v => v >= p * 1.1);
+    a.href = "homes.html?" + new URLSearchParams(Object.assign({}, lo ? { min: lo } : {}, hi ? { max: hi } : {}));
+  };
+  calc.addEventListener("input", () => { run(); toHomes(); });
+  run(); toHomes();
+  $("#invest-link")?.addEventListener("click", () => brief(`Investment property around ${money(+f("c-price").value)}, renting near ${money(+f("c-rent").value)} a month.`, "Invest"));
 }
 
 /* Send panel: the details are complete, so let the visitor pick the app they

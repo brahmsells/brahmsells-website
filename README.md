@@ -168,3 +168,10 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Home page: quick search bar in the hero and "Homes for sale today"; header "Homes for sale".
 - Full audit documentation: the "brahmsells.com: technical and compliance documentation" doc.
 - Still to do: the LPT Realty logo on every page (rule 6(c)).
+
+## Find My Home™ search tools (December 24, 2026)
+- homes.html: quick searches (shown only when 2+ homes fit), More filters (type, baths, size, condo fee, year built, keyword, garage, suite, sort), saved homes (♡, kept in the visitor's browser only), a map view (Leaflet from cdnjs, OpenStreetMap tiles, loaded only when the visitor opens the map), and a Home alerts sign-up.
+- The web address follows the filters (homes.html?city=Edmonton&type=house&beds=3&garage=1), so any search can be bookmarked or texted.
+- Home alerts arrive by email through Formspree with the search in words and its link. Brahm sends the matching homes himself; nothing is sent automatically.
+- scripts/ddf.mjs adds kind (house, attached, condo), garage and suite to each listing.
+- mortgage-calculator.html: the calculator on its own page; "See homes around this price" opens Find My Home at that price.
