@@ -279,7 +279,7 @@
   });
 
   const stale = d => Date.now() - Date.parse(d.updated) > 24 * 3600e3;   // CREA: at most 24 hours old
-  const stamp = d => { ui.updated.textContent = `Updated ${new Date(d.updated).toLocaleString("en-CA", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}.`; };
+  const stamp = d => { ui.updated.textContent = `Updated ${new Date(d.updated).toLocaleString("en-CA", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}.`.replace("..", "."); };
 
   // On the homes page, the home page's quick search arrives as ?city=&max=&beds=
   const params = new URLSearchParams(location.search);
@@ -315,7 +315,7 @@
       .then(d => {
         all = d.listings || [];
         if (!all.length || stale(d)) throw 0;
-        [...new Set(all.map(l => l.city))].sort().forEach(c => ui.city.add(new Option(c, c)));
+        [...new Set(all.map(l => l.city).filter(Boolean))].sort().forEach(c => ui.city.add(new Option(c, c)));
         Object.entries(FILTERS).forEach(([k, [s]]) => { if (params.has(k)) setValue(s, params.get(k)); });
         if (params.has("sort")) setValue(ui.sort, params.get("sort"));
         if (["type", "baths", "size", "fee", "built", "q", "garage", "suite", "sort"].some(k => params.has(k))) f("more").open = true;
