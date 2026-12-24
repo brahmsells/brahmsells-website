@@ -971,3 +971,7 @@ img.stock { filter: saturate(.84) contrast(1.03) brightness(.97); }
   .quick select { font-size: .9rem; }
   .quick button { grid-column: 1 / -1; justify-self: start; text-align: left; padding: .4rem 0; }
 }
+
+/* Find My Home™ name over the hero search */
+.quick .quick-name { flex: 1 0 100%; grid-column: 1 / -1; margin: 0 0 -.25rem; font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.2 var(--serif); letter-spacing: .02em; color: var(--bone); }
+.quick .quick-name span { font: 400 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-left: .5rem; }
