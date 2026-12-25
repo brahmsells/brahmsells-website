@@ -169,7 +169,7 @@ const group = p => `${p.City}|${kind(p)}|${Math.min(p.BedroomsTotal ?? 0, 4)}`;
 // business, industrial, office, retail, farm, vacant land, parking, recreational and multi-family
 // buildings are all left out. A listing with no type is left out too.
 const RESIDENTIAL = /^single[- ]family$/i;
-const COMMERCIAL_WORDS = /\b(business for sale|commercial (property|building|space|unit)|industrial (property|building|bay|unit|land)|warehouse (for sale|space)|retail (space|unit|bay)|office (space|building)|restaurant for sale|franchise|investment property with \d{2,} units|shop space|bay for (sale|lease)|zoned (commercial|industrial)|cm\d? zoning)\b/i;
+const COMMERCIAL_WORDS = /\b(business for sale|turn-?key business|franchise opportunity|restaurant for sale|commercial (property|building) for sale|industrial (property|building|bay|land)|warehouse for sale|zoned (commercial|industrial))\b/i;
 const typeCount = {};
 rows.forEach(p => { const t = p.PropertySubType || "(none)"; typeCount[t] = (typeCount[t] || 0) + 1; });
 console.log("Property types in the feed: " + Object.entries(typeCount).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).join(", "));
