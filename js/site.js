@@ -320,7 +320,9 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   button.disabled = true;
   say("Sending…");
   try {
-    data.append("subject", form.dataset.send);
+    const who = [data.get("name"), data.get("phone") || data.get("email")].filter(Boolean).join(" · ");
+    const subj = `${form.dataset.send}${who ? " · " + who : ""} (brahmsells.com)`;
+    data.append("subject", subj); data.append("_subject", subj);
     const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error(r.status);
     const alertSignup = SITE.alertsForm && /alert|home search request/i.test(form.dataset.send || "") && data.get("email");
