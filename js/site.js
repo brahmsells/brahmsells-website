@@ -321,7 +321,9 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
   say("Sending…");
   try {
     const who = [data.get("name"), data.get("phone") || data.get("email")].filter(Boolean).join(" · ");
-    const subj = `${form.dataset.send}${who ? " · " + who : ""} (brahmsells.com)`;
+    let src = {}; try { src = JSON.parse(localStorage.getItem("bsSrc") || "{}") || {}; } catch {}
+    const via = { tiktok: "TikTok", "facebook-marketplace": "Marketplace", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google" }[src.utm_source] || (src.gclid ? "Google Ads" : "");
+    const subj = `${form.dataset.send}${who ? " · " + who : ""} (brahmsells.com${via ? " · via " + via : ""})`;
     data.append("subject", subj); data.append("_subject", subj);
     const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error(r.status);
