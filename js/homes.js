@@ -118,7 +118,7 @@
 
   function describe(c) {
     const kinds = { house: "houses", attached: "townhouses and duplexes", condo: "condos" };
-    const pre = c.show === "new" ? "new " : c.show === "value" ? "best-value " : "";
+    const pre = c.show === "new" ? "new " : c.show === "value" ? "value-pick " : "";
     const head = c.type ? pre + kinds[c.type] : c.show === "new" ? "new builds" : pre + "homes";
     const rest = [
       c.min && c.max ? `${short(+c.min)} to ${short(+c.max)}` : c.max ? `under ${short(+c.max)}` : c.min ? `over ${short(+c.min)}` : "",
