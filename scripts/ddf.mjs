@@ -164,7 +164,17 @@ const kind = p => {
 };
 const group = p => `${p.City}|${kind(p)}|${Math.min(p.BedroomsTotal ?? 0, 4)}`;
 
+// Residential only (Brahm is a residential real estate associate). CREA's DDF® gives each listing a
+// PropertySubType: only "Single Family" (houses, townhouses, duplexes, condos) is kept. Commercial,
+// business, industrial, office, retail, farm, vacant land, parking, recreational and multi-family
+// buildings are all left out. A listing with no type is left out too.
+const RESIDENTIAL = /^single[- ]family$/i;
+const COMMERCIAL_WORDS = /\b(business for sale|commercial (property|building|space|unit)|industrial (property|building|bay|unit|land)|warehouse (for sale|space)|retail (space|unit|bay)|office (space|building)|restaurant for sale|franchise|investment property with \d{2,} units|shop space|bay for (sale|lease)|zoned (commercial|industrial)|cm\d? zoning)\b/i;
+const typeCount = {};
+rows.forEach(p => { const t = p.PropertySubType || "(none)"; typeCount[t] = (typeCount[t] || 0) + 1; });
+console.log("Property types in the feed: " + Object.entries(typeCount).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).join(", "));
 const eligible = rows
+  .filter(p => RESIDENTIAL.test((p.PropertySubType || "").trim()) && !COMMERCIAL_WORDS.test(p.PublicRemarks || ""))
   .filter(p => p.InternetEntireListingDisplayYN !== false)
   .filter(p => !p.StandardStatus || /active/i.test(p.StandardStatus))
   .filter(p => p.ListPrice > 0 && p.ListingURL);
