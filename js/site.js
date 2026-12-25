@@ -10,7 +10,7 @@ const SITE = {
   // each with the message already written.
   formEndpoint: "https://formspree.io/f/xeakrwbl",
   // Automatic daily home alerts (shared with HouseHop): the Brevo sign-up form address. Empty = alerts off.
-  alertsForm: "",
+  alertsForm: "https://ac36601b.sibforms.com/serve/MUIFADREUGMi0Jidw7oUvo0vW_1N-4B4TWog6z0_4rFUYh-7YhECjz2on0b66aPbpMbrsMdS4gQWCLesW4JmatHQIJ3TAfHDW5zavtOVZUHcr9bB-KNeVylyB0OlNes9G4RX3RKC_51b1nP3UVsXHSyyQvQTRtsOaYiJBh0vPOxjhHj9zUbcf73xQ8YqXrRFrqyXcWspYzaGKDw2GQ",
 
   // Your live IDX results page. When set, the search sentence sends visitors
   // there with ?type=&area=&max= added. While empty, it becomes a request to you.
@@ -330,7 +330,7 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     form.reset();
     if (form.elements.lead_source) form.elements.lead_source.value = leadSource;
     if (form === contactForm) brief("");
-    say(form.dataset.done + (alertSignup ? " Check your inbox and confirm your email to switch on daily alerts." : ""));
+    say(form.dataset.done + (alertSignup ? " Check your inbox and tap the confirm link. New matches come each morning from alerts@househop.ca." : ""));
     if (files.length) {
       $(".ready", form)?.remove();
       const box = document.createElement("div"); box.className = "ready"; box.tabIndex = -1;
@@ -578,13 +578,14 @@ function alertQuery(data) {
   const get = k => (from && from.get(k)) || String(data.get(k) || "");
   const place = from ? get("city") : String(data.get("areas") || "").split(/\s*(?:,|\/|\bor\b|\band\b)\s*/i).filter(Boolean).join("|");
   if (place && !/anywhere/i.test(place)) out.set("place", place);
-  ["min", "max", "beds", "baths", "size", "fee", "built", "q"].forEach(k => { const v = get(k); if (v) out.set(k, v); });
+  ["min", "max", "beds", "baths", "size", "fee", "built"].forEach(k => { const v = get(k).replace(/\D/g, ""); if (v) out.set(k, v); });
+  if (get("q")) out.set("q", get("q"));
   const type = get("type"); if (type) out.set("kind", type === "apartment" ? "condo" : type);
   return out.toString();
 }
 function sendToAlerts(data) {
   const b = new FormData();
   b.append("EMAIL", data.get("email") || ""); b.append("FIRSTNAME", String(data.get("name") || "").split(" ")[0]);
-  b.append("SEARCH", alertQuery(data)); b.append("SITE", "brahmsells"); b.append("email_address_check", ""); b.append("locale", "en");
+  b.append("SEARCH", alertQuery(data)); b.append("SITE", "brahmsells"); b.append("email_address_check", ""); b.append("locale", "en"); b.append("html_type", "simple");
   fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
 }
