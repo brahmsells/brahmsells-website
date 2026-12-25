@@ -9,6 +9,8 @@ const SITE = {
   // While this is empty, a finished form offers text, WhatsApp or email,
   // each with the message already written.
   formEndpoint: "https://formspree.io/f/xeakrwbl",
+  // Automatic daily home alerts (shared with HouseHop): the Brevo sign-up form address. Empty = alerts off.
+  alertsForm: "",
 
   // Your live IDX results page. When set, the search sentence sends visitors
   // there with ?type=&area=&max= added. While empty, it becomes a request to you.
@@ -321,12 +323,14 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     data.append("subject", form.dataset.send);
     const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error(r.status);
+    const alertSignup = SITE.alertsForm && /alert|home search request/i.test(form.dataset.send || "") && data.get("email");
+    if (alertSignup) sendToAlerts(data);
     // Guides with a file (data-file) are handed over right away: a download link appears
     const files = $$("input[data-file]:checked", form.id ? document : form).filter(i => i.form === form);
     form.reset();
     if (form.elements.lead_source) form.elements.lead_source.value = leadSource;
     if (form === contactForm) brief("");
-    say(form.dataset.done);
+    say(form.dataset.done + (alertSignup ? " Check your inbox and confirm your email to switch on daily alerts." : ""));
     if (files.length) {
       $(".ready", form)?.remove();
       const box = document.createElement("div"); box.className = "ready"; box.tabIndex = -1;
@@ -564,3 +568,23 @@ function sendSignals() {
   document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && !/realtor|listing/i.test(t.className + t.src)) retry(t); }, true);
   document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.style.visibility = ""; }, true);
 })();
+
+/* Automatic alerts: the sign-up also joins the shared alert list (Brevo, double opt-in), with the search
+   written as HouseHop filters. Each morning, people who confirmed get a count of new matching homes. */
+function alertQuery(data) {
+  const out = new URLSearchParams();
+  let from = null;
+  try { from = new URL(String(data.get("link") || "")).searchParams; } catch {}
+  const get = k => (from && from.get(k)) || String(data.get(k) || "");
+  const place = from ? get("city") : String(data.get("areas") || "").split(/\s*(?:,|\/|\bor\b|\band\b)\s*/i).filter(Boolean).join("|");
+  if (place && !/anywhere/i.test(place)) out.set("place", place);
+  ["min", "max", "beds", "baths", "size", "fee", "built", "q"].forEach(k => { const v = get(k); if (v) out.set(k, v); });
+  const type = get("type"); if (type) out.set("kind", type === "apartment" ? "condo" : type);
+  return out.toString();
+}
+function sendToAlerts(data) {
+  const b = new FormData();
+  b.append("EMAIL", data.get("email") || ""); b.append("FIRSTNAME", String(data.get("name") || "").split(" ")[0]);
+  b.append("SEARCH", alertQuery(data)); b.append("SITE", "brahmsells"); b.append("email_address_check", ""); b.append("locale", "en");
+  fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
+}
