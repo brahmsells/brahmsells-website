@@ -116,7 +116,7 @@ Section 20 of css/site.css plus two small additions in index.html:
 - Ready for content: a commented slot for your story in the About section, and a commented-out
   "In their words" section (styled, section 23 of css/site.css) for real client reviews.
 
-## Hop Notes blog (December 24, 2026)
+## Home Notes blog (December 24, 2026)
 
 - notes.html lists every post (newest first); key-notes-1.html is the first post.
 - To add a post: copy key-notes-1.html to key-notes-2.html, change the title, date, description
@@ -131,7 +131,7 @@ Section 20 of css/site.css plus two small additions in index.html:
 - podcast.html: introduction, "Episode 1, coming soon" and a sign-up to hear when it goes live.
 - When episodes are published, replace the commented block in podcast.html with the podcast host's
   player embed (or an <audio> tag) and list episodes newest first.
-- Linked from the phone menu, every footer and the Hop Notes page.
+- Linked from the phone menu, every footer and the Home Notes page.
 
 ## Homes for sale from REALTOR.ca DDF® (December 24, 2026)
 

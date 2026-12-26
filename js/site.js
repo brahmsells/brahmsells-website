@@ -9,7 +9,7 @@ const SITE = {
   // While this is empty, a finished form offers text, WhatsApp or email,
   // each with the message already written.
   formEndpoint: "https://formspree.io/f/xeakrwbl",
-  // Automatic daily home alerts (shared with HouseHop): the Brevo sign-up form address. Empty = alerts off.
+  // Automatic daily home alerts (shared with Home Sweet YEG): the Brevo sign-up form address. Empty = alerts off.
   alertsForm: "https://ac36601b.sibforms.com/serve/MUIFADREUGMi0Jidw7oUvo0vW_1N-4B4TWog6z0_4rFUYh-7YhECjz2on0b66aPbpMbrsMdS4gQWCLesW4JmatHQIJ3TAfHDW5zavtOVZUHcr9bB-KNeVylyB0OlNes9G4RX3RKC_51b1nP3UVsXHSyyQvQTRtsOaYiJBh0vPOxjhHj9zUbcf73xQ8YqXrRFrqyXcWspYzaGKDw2GQ",
 
   // Your live IDX results page. When set, the search sentence sends visitors
@@ -334,7 +334,7 @@ $$("form[data-send]").forEach(form => form.addEventListener("submit", async e =>
     form.reset();
     if (form.elements.lead_source) form.elements.lead_source.value = leadSource;
     if (form === contactForm) brief("");
-    say(form.dataset.done + (alertSignup ? " Check your inbox and tap the confirm link. New matches come each morning from alerts@househop.ca." : ""));
+    say(form.dataset.done + (alertSignup ? " Check your inbox and tap the confirm link. New matches come each morning from alerts@homesweetyeg.ca." : ""));
     if (files.length) {
       $(".ready", form)?.remove();
       const box = document.createElement("div"); box.className = "ready"; box.tabIndex = -1;
@@ -574,7 +574,7 @@ function sendSignals() {
 })();
 
 /* Automatic alerts: the sign-up also joins the shared alert list (Brevo, double opt-in), with the search
-   written as HouseHop filters. Each morning, people who confirmed get a count of new matching homes. */
+   written as Home Sweet YEG filters. Each morning, people who confirmed get a count of new matching homes. */
 function alertQuery(data) {
   const out = new URLSearchParams();
   let from = null;
